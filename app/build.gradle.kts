@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "tech.debuggingmadejoyful.anddaaven"
+    namespace = "tech.debuggingmadejoyful.davening"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "tech.debuggingmadejoyful.anddaaven"
+        applicationId = "tech.debuggingmadejoyful.davening"
         minSdk = 33
         targetSdk = 34
         versionCode = 1
