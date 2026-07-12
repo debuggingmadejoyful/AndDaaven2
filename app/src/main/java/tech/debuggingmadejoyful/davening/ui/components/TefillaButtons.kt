@@ -14,8 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.glance.action.Action
 import androidx.glance.appwidget.action.actionStartActivity
-import androidx.navigation.compose.rememberNavController
-import tech.debuggingmadejoyful.davening.DaveningApplication.Companion.ANDDAAVEN_APP_URI
+import tech.debuggingmadejoyful.davening.DaveningApplication.Companion.DAVENING_APP_URI
 import tech.debuggingmadejoyful.davening.data.tefilla.TefillaType
 import tech.debuggingmadejoyful.davening.ui.MainActivity
 
@@ -23,8 +22,6 @@ import tech.debuggingmadejoyful.davening.ui.MainActivity
 fun TefillaButtons(
     onTefillaSelected: (TefillaType) -> Unit,
     modifier: Modifier = Modifier) {
-    val onClick: () -> Unit = {}
-    val navController = rememberNavController()
     Column(modifier = modifier) {
         Button(onClick = { onTefillaSelected(TefillaType.SHACHARIT) },
             Modifier
@@ -62,7 +59,7 @@ private fun openTefilla(context: Context, tefillaType: TefillaType): Action {
     return actionStartActivity(
         Intent(
             Intent.ACTION_VIEW,
-            "$ANDDAAVEN_APP_URI/tefilla?tefillaId=${tefillaType.name}".toUri(),
+            "$DAVENING_APP_URI/tefilla?tefillaId=${tefillaType.name}".toUri(),
             context,
             MainActivity::class.java
         )

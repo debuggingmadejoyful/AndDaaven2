@@ -34,11 +34,17 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val tefillaRepository = (application as DaveningApplication).tefillaRepository
-        val preferencesRepository = (application as DaveningApplication).preferencesRepository
+        val daveningApplication = application as DaveningApplication
 
         setContent {
-            DaveningApp(tefillaRepository, preferencesRepository)
+            DaveningApp(
+                tefillaRepository = daveningApplication.tefillaRepository,
+                preferencesRepository = daveningApplication.preferencesRepository,
+                sefariaRepository = daveningApplication.sefariaRepository,
+                jewishDateProvider = daveningApplication.jewishDateProvider,
+                locationRepository = daveningApplication.locationRepository,
+                applyTextSettings = daveningApplication::applyTextSettings
+            )
         }
     }
 }

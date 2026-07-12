@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import tech.debuggingmadejoyful.davening.data.preferences.TranslationLayout
 
 @Composable
 fun TefillaRoute(
@@ -11,17 +12,18 @@ fun TefillaRoute(
     openDrawer: () -> Unit,
     saveTextSize: (Float) -> Unit,
     textSize: Float,
+    showTranslation: Boolean,
+    toggleTranslation: (Boolean) -> Unit,
+    translationLayout: TranslationLayout,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    TefillaRoute(uiState, openDrawer, saveTextSize, textSize)
-}
-
-@Composable
-fun TefillaRoute(
-    uiState: TefillaUiState,
-    openDrawer: () -> Unit,
-    saveTextSize: (Float) -> Unit,
-    textSize: Float,
-) {
-    TefillaScreen(uiState, openDrawer, saveTextSize, textSize)
+    TefillaScreen(
+        uiState,
+        openDrawer,
+        saveTextSize,
+        textSize,
+        showTranslation,
+        toggleTranslation,
+        translationLayout
+    )
 }

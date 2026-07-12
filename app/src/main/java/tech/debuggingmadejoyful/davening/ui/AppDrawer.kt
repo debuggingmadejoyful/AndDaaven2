@@ -8,8 +8,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
@@ -30,20 +33,26 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
 import tech.debuggingmadejoyful.davening.DaveningDestinations
 import tech.debuggingmadejoyful.davening.R
 import tech.debuggingmadejoyful.davening.R.array.TefillaNameEnum
+import tech.debuggingmadejoyful.davening.TefillaUri
 import tech.debuggingmadejoyful.davening.ui.theme.DaveningTheme
 import tech.debuggingmadejoyful.davening.data.tefilla.TefillaType
 
 @Composable
 fun AppDrawer(
     drawerState: DrawerState,
-    currentRoute: String,
+    currentDestination: NavDestination?,
     modifier: Modifier = Modifier,
     currentTefilla: TefillaType? = null,
+    hebrewDate: String? = null,
     navigateToHome: () -> Unit,
     navigateToTefilla: (TefillaType) -> Unit,
+    navigateToZmanim: () -> Unit = {},
+    navigateToPreferences: () -> Unit,
     closeDrawer: () -> Unit,
 ) {
     ModalDrawerSheet(
@@ -52,12 +61,14 @@ fun AppDrawer(
     ) {
         val context = LocalContext.current
         DaveningLogo(
+            hebrewDate = hebrewDate,
             modifier = Modifier.padding(horizontal = 28.dp, vertical = 24.dp)
         )
         NavigationDrawerItem(
             label = { Text(stringResource(id = R.string.home_title)) },
             icon = { Icon(Icons.Filled.Home, null) },
-            selected = currentRoute == DaveningDestinations.HOME_ROUTE,
+            selected = currentDestination == null ||
+                currentDestination.route == DaveningDestinations.HOME_ROUTE,
             onClick = { navigateToHome(); closeDrawer() },
             modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
         )
@@ -72,17 +83,31 @@ fun AppDrawer(
                     Spacer(Modifier.weight(4f))
                     Text(tefillaNamesHebrew[index], style = TextStyle(textDirection = TextDirection.Rtl))
                 } },
-                selected = currentRoute == "tech.debuggingmadejoyful.davening.TefillaUri/{tefillaType}" && currentTefilla != null && currentTefilla == tefillaType,
+                selected = currentDestination?.hasRoute<TefillaUri>() == true && currentTefilla == tefillaType,
                 onClick = { navigateToTefilla(tefillaType); closeDrawer() },
                 modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
             )
         }
+        NavigationDrawerItem(
+            label = { Text(stringResource(id = R.string.zmanim_title)) },
+            icon = { Icon(Icons.Filled.DateRange, null) },
+            selected = currentDestination?.route == DaveningDestinations.ZMANIM_ROUTE,
+            onClick = { navigateToZmanim(); closeDrawer() },
+            modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+        )
+        NavigationDrawerItem(
+            label = { Text(stringResource(id = R.string.preferences_title)) },
+            icon = { Icon(Icons.Filled.Settings, null) },
+            selected = currentDestination?.route == DaveningDestinations.PREFERENCES_ROUTE,
+            onClick = { navigateToPreferences(); closeDrawer() },
+            modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+        )
 
     }
 }
 
 @Composable
-private fun DaveningLogo(modifier: Modifier = Modifier) {
+private fun DaveningLogo(modifier: Modifier = Modifier, hebrewDate: String? = null) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Image(
             painter = painterResource(
@@ -92,10 +117,21 @@ private fun DaveningLogo(modifier: Modifier = Modifier) {
             modifier = Modifier.size(44.dp)
         )
         Spacer(Modifier.width(12.dp))
-        Text(
-            stringResource(R.string.app_name),
-            style = MaterialTheme.typography.titleMedium
-        )
+        Column {
+            Text(
+                stringResource(R.string.app_name),
+                style = MaterialTheme.typography.titleMedium
+            )
+            if (hebrewDate != null) {
+                // The liturgical (sunset-rolled) Hebrew date.
+                Text(
+                    hebrewDate,
+                    style = MaterialTheme.typography.bodySmall
+                        .copy(textDirection = TextDirection.Rtl),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
 }
 
@@ -106,9 +142,10 @@ fun PreviewAppDrawer() {
     DaveningTheme {
         AppDrawer(
             drawerState = rememberDrawerState(initialValue = DrawerValue.Open),
-            currentRoute = DaveningDestinations.HOME_ROUTE,
+            currentDestination = null,
             navigateToHome = {},
             navigateToTefilla = {},
+            navigateToPreferences = {},
             closeDrawer = { }
         )
     }

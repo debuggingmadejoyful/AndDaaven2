@@ -1,24 +1,38 @@
 <resources>
     <string name="app_name">Davening Made Joyful</string>
     <string name="home_title">Home</string>
+    <string name="preferences_title">Preferences</string>
+    <string name="zmanim_title">Zmanim</string>
     <string name="cd_open_navigation_drawer">Open navigation drawer</string>
     <string-array name="TefillaNameEnglish">
         <item>Shacharit</item>
         <item>Mincha</item>
+        <item>@string/mincha_fast_day_english</item>
         <item>Maariv</item>
         <item>B\'rachot</item>
+        <item>@string/kiddush_levana_english</item>
+        <item>@string/chanuka_english</item>
+        <item>@string/esther_english</item>
     </string-array>
     <string-array name="TefillaNameHebrew">
         <item>שחרית</item>
         <item>מנחה</item>
+        <item>@string/mincha_fast_day_hebrew</item>
         <item>מעריב</item>
         <item>ברכות</item>
+        <item>@string/kiddush_levana_hebrew</item>
+        <item>@string/chanuka_hebrew</item>
+        <item>@string/esther_hebrew</item>
     </string-array>
     <string-array name="TefillaNameEnum">
         <item>SHACHARIT</item>
         <item>MINCHA</item>
+        <item>MINCHA_FAST</item>
         <item>MAARIV</item>
         <item>BERACHOT</item>
+        <item>KIDDUSH_LEVANA</item>
+        <item>CHANUKKA</item>
+        <item>ESTHER</item>
     </string-array>
     <string name="mincha_fast_day_english">Mincha (fast days)</string>
     <string name="mincha_fast_day_hebrew">מנחה לתענית ציבור</string>

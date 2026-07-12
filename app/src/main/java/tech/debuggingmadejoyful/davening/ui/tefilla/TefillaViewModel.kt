@@ -1,6 +1,5 @@
 package tech.debuggingmadejoyful.davening.ui.tefilla
 
-import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -40,7 +39,7 @@ class TefillaViewModel(
                 when (tefilla) {
                     is Result.Success -> it.copy(tefilla = tefilla.data, loading = false)
                     is Result.Error -> {
-                        it.copy(error = "error", loading = false)
+                        it.copy(error = "Could not load tefilla", loading = false)
                     }
                 }
             }

@@ -13,10 +13,16 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import tech.debuggingmadejoyful.davening.data.preferences.TranslationLayout
 import tech.debuggingmadejoyful.davening.data.tefilla.TefillaSection
 
 @Composable
-fun TefillaSectionComponent(section: TefillaSection, fontSize: Float) {
+fun TefillaSectionComponent(
+    section: TefillaSection,
+    fontSize: Float,
+    showTranslation: Boolean = true,
+    translationLayout: TranslationLayout = TranslationLayout.BELOW
+) {
     Column {
         Row {
             Spacer(Modifier.weight(1f))
@@ -33,6 +39,6 @@ fun TefillaSectionComponent(section: TefillaSection, fontSize: Float) {
         }
     }
     section.paragraphs.forEach {
-        TefillaParagraphComponent(it.text, fontSize)
+        TefillaParagraphComponent(it, fontSize, showTranslation, translationLayout)
     }
 }

@@ -24,7 +24,7 @@ lives at `C:\repos\anddaaven` for reference only.
 ```bash
 ./gradlew.bat assembleDebug          # build debug APK -> app/build/outputs/apk/debug/
 ./gradlew.bat installDebug           # build + install on a connected device/emulator
-./gradlew.bat testDebugUnitTest      # JVM unit tests (only the template ExampleUnitTest exists)
+./gradlew.bat testDebugUnitTest      # JVM unit tests (TefillaParserTest + template ExampleUnitTest)
 ./gradlew.bat connectedDebugAndroidTest   # instrumented tests (needs a device)
 ```
 On this Windows machine use `gradlew.bat` (the Bash tool is git-bash). Gradle 8.11.1.
@@ -47,29 +47,120 @@ ui/AppDrawer.kt            Navigation drawer + the branded logo header
 ui/home/                   HomeRoute + HomeViewModel
 ui/tefilla/                TefillaRoute/Screen + ViewModel + Component composables
 ui/preferences/            PreferencesRoute/Screen + ViewModel
-ui/components/             Shared composables (TefillaButtons)
+ui/zmanim/                 ZmanimRoute/Screen + ViewModel (Hebrew date, parasha, zmanim table)
+ui/components/             Shared composables (TefillaButtons, TextSourceOnboardingDialog)
 ui/theme/                  Color.kt (brand palette), Theme.kt, Type.kt
 data/tefilla/              Tefilla domain model + TefillaRepository(Impl) + TefillaType enum
-data/preferences/          PreferencesRepository (DataStore)
+                           + TextSourceTefillaRepository (routes built-in vs Sefaria)
+data/preferences/          PreferencesRepository (DataStore) + TextSource enum
+data/sefaria/              Sefaria API client + download-and-cache repository (see below)
+data/calendar/             Zmanim + Hebrew calendar foundation (see below): JewishDateProvider
+                           (the sunset-rolled "liturgical today"), LocationRepository, CityPreset
 ```
 
 ### Prayer content model
 
 Prayer texts are **bundled assets** in `app/src/main/assets/` as `*.utf8` files
-(e.g. `shacharit-ashkenaz.utf8`). `TefillaRepositoryImpl` parses them:
+(e.g. `shacharit-ashkenaz.utf8`). `TefillaRepositoryImpl.parseSections` parses them:
 - split the file on the **vertical-tab** char `` → **sections**
 - split each section on `\n`; the first line is the section name, the rest are paragraphs
-- result is a `Tefilla(name, List<TefillaSection(name, List<paragraph>)>)`
+- a separator followed by a **blank line** continues the previous section (no new name)
+- the assets use **CRLF** line endings, so every line is trimmed before inspection —
+  regression-tested in `app/src/test/.../TefillaParserTest.kt`, which parses all bundled assets
+- result is a `Tefilla(name, List<TefillaSection(name, List<paragraph>)>)`; loading is a
+  `suspend` call on `Dispatchers.IO` returning `Result.Success`/`Result.Error`
 
 `TefillaType` (enum) is the single source of truth for which prayers exist and which asset
-each maps to (`getTefillaPath`). Text is rendered **RTL / justified** in a `LazyColumn`.
+each maps to (`getTefillaPath`). All 8 types (incl. Kiddush Levana, fast-day Mincha, Chanuka,
+Esther) are listed in the nav drawer. Text is rendered **RTL / justified** in a `LazyColumn`
+(positional item keys — section names such as Kaddish can repeat, so they must not be keys).
 
-**Nusach: Ashkenaz only.** Every asset is `*-ashkenaz.utf8` and the repo hardcodes them.
-The legacy app supported three nusachim (Ashkenaz, Edot HaMizrach, Ari/Chabad) — multi-nusach
-is heritage but **not yet ported**.
+**Nusach: built-in assets are Ashkenaz only** (`*-ashkenaz.utf8`, hardcoded). **Multi-nusach
+is available via the Sefaria source**: a `Nusach` enum (Ashkenaz / Sefard / Edot HaMizrach)
+maps to Sefaria's three siddurim. Each siddur has a *different* index tree, so
+`SefariaTefillaRepository.sefariaRefs(type, nusach)` keeps a per-nusach table of node refs
+(a tefilla can span several nodes, e.g. Sefard Shacharit = "Upon Arising" + "Weekday
+Shacharit"). Non-Ashkenaz nusachim have no built-in counterpart — unmapped tefillot fall
+back to the built-in Ashkenaz text.
+
+### Sefaria text source (`data/sefaria/`)
+
+Besides the bundled assets, tefillot can be served from the **Sefaria library**
+(free API, no key — https://developers.sefaria.org), chosen on a **first-launch dialog**
+(`TextSourceOnboardingDialog`, gated by the `onboarding_done` preference) or in Preferences.
+Strategy is **download-and-cache**: texts are fetched once into
+`filesDir/sefaria/<TefillaType>.json` and everything afterwards is offline.
+
+- `SefariaApi` — thin `HttpURLConnection` client; v2 index (node tree), versions list, and
+  v3 texts (`version=source` + optional translation selector, `return_format=strip_only_footnotes`).
+  Parsing lives in pure companion functions, unit-tested in `SefariaApiParsingTest`.
+- `SefariaTefillaRepository` — maps a `TefillaType` to a Sefaria ref (`sefariaRef`; null for
+  Kiddush Levana / fast-day Mincha / Esther, which Sefaria lacks), walks the index tree,
+  fetches all leaf nodes (4-way concurrency, per-type mutex against duplicate downloads),
+  and caches. Cache is keyed to the translation selector — changing translation re-downloads.
+  Section names use the leaf `heTitle`.
+- `TextSourceTefillaRepository` — the `TefillaRepository` the app actually uses; routes by the
+  `TextSource` preference and **falls back to bundled assets on any Sefaria failure**
+  (offline with no cache, unmapped tefilla), so the user always gets text.
+- Translation selectors: `""` = Hebrew only, `"translation"` = Sefaria's default (English
+  Metsudah), or `"<languageFamilyName>|<versionTitle>"` for a specific version. The
+  Preferences picker lists only versions with **redistributable licenses** (Public Domain /
+  CC0 / CC-BY(-SA) — `SefariaApi.isPermissiveLicense`); "Powered by Sefaria" attribution is
+  shown in Preferences.
+- Sefaria segments carry inline HTML (`<b>`, `<small>` instructions) — rendered via
+  `AnnotatedString.fromHtml` when `TefillaSectionParagraph.isHtml` is true. Translations
+  render at 0.75× the text size in one of three layouts (`TranslationLayout` preference:
+  below the Hebrew, or side-by-side with Hebrew right/left) and can be toggled on/off from
+  the tefilla top-bar overflow menu (shown only when the tefilla has any translation) or a
+  Preferences switch — both write the same `show_translation` preference.
+- **Downloads block the UI**: `SefariaTefillaRepository.progress` is a
+  `StateFlow<SefariaDownloadProgress?>`; while non-null, `DaveningApp` shows the modal
+  `SefariaDownloadDialog` (tefilla x of y, sections done/total). Cache is keyed to
+  nusach + translation selector — changing either re-downloads all mapped tefillot.
+- **Source footer**: `Tefilla.sourceDescription` ("Built-in text · Nusach Ashkenaz" or
+  "Sefaria · Nusach X · <version titles>") renders as a small footer item at the end of
+  the tefilla LazyColumn.
+- `DaveningApplication.applyTextSettings(TextSettings)` persists source/translation/nusach
+  and prefetches all mapped tefillot on an application-scope coroutine.
+
+### Zmanim & the liturgical day (`data/calendar/`, Session 1 of ROADMAP.md)
+
+Built on **KosherJava zmanim 2.5.0** (`com.kosherjava:zmanim`, LGPL 2.1 — plain Gradle
+dependency, attribution shown in Preferences → Location & calendar).
+
+- `JewishDateProvider` is the **single source of truth for "today" in halachic terms**:
+  the Hebrew date **rolls at sunset**, not midnight (Maariv after shkia belongs to the
+  next Hebrew day). Day-dependent logic must consult it — never `LocalDate.now()`.
+  `JewishDateProvider.today` is a `Flow<LiturgicalDay>` that re-emits when the location
+  or Israel-mode preference changes and again at each rollover (it sleeps until the next
+  sunset). The pure logic is in companion functions (`liturgicalDate`, `liturgicalDay`,
+  `resolveInIsrael`) so it unit-tests without Android — see `JewishDateProviderTest`.
+- **Rollover fallback**: with no location at all, the date rolls at a fixed **18:00 local**
+  (documented roadmap decision); the Zmanim screen shows a warning card pointing to the
+  location options in Preferences.
+- `LocationRepository.location` resolves, in order: manual `CityPreset` (51 offline preset
+  cities, Preferences → Location) → last-known coarse device location (permission is
+  requested from the Zmanim screen, never blocking anything) → null. Zmanim/rollover use
+  the **location's own timezone**, so a manual city far from the device rolls at that
+  city's sunset.
+- **Israel/diaspora** (`IsraelMode` pref): AUTO detects via a two-box lat/lon approximation
+  of Israel (`LocationRepository.isInIsrael`; Golan included, Amman excluded; no location →
+  diaspora); ISRAEL/DIASPORA pin it. Wired into `JewishCalendar.setInIsrael`, which Session 2's
+  liturgy rules will rely on.
+- The **Zmanim screen** (`ui/zmanim/`) shows the liturgical Hebrew date, upcoming parasha,
+  and a zmanim table (alos 16.1°, misheyakir 11.5°, sunrise, shema MGA/GRA, tefilla GRA,
+  chatzos, mincha gedola/ketana, plag, shkia, tzeis 8.5°, tzeis 72) computed with
+  `ComplexZmanimCalendar` for the civil day at the selected location. The Hebrew date also
+  appears in the drawer header and on Home (passed down from `DaveningApp`, which collects
+  `jewishDateProvider.today`).
+- KosherJava gotchas: `ZmanimCalendar` takes `java.util.Calendar` (no java.time setters) —
+  use `GregorianCalendar.from(date.atStartOfDay(zone))`; zmanim getters return nullable
+  `Date` (null at extreme latitudes); `JewishCalendar(LocalDate)` exists; the Parsha enum
+  is the nested `JewishCalendar.Parsha`.
 
 ### Notable features already working
-- **Pinch-to-zoom** text sizing (persisted to DataStore) — `ui/tefilla/TefillaScreen.kt`
+- **Pinch-to-zoom** text sizing — `ui/tefilla/TefillaScreen.kt`; clamped to 8–72sp and
+  persisted to DataStore once per gesture (on gesture end), not per frame
 - **Scroll-to-section**: an end-side drawer lists sections and `animateScrollToItem`s to them
 - Light / dark / follow-system theme + adjustable text size (Preferences screen)
 
@@ -102,7 +193,17 @@ is heritage but **not yet ported**.
 - **Manual DI:** to add a screen, add a `*ViewModel` with a `provideFactory`, a route in
   `DaveningNavGraph`, and a destination in `DaveningNavigation`.
 - **Typed navigation:** the Tefilla route uses a `@Serializable data class TefillaUri` and
-  `composable<TefillaUri>` + `toRoute()`. Follow that pattern for new args.
+  `composable<TefillaUri>` + `toRoute()`. Follow that pattern for new args. Route checks use
+  `hasRoute<TefillaUri>()` (never string-match the serialized route). All drawer navigation
+  goes through `DaveningNavigationActions`, which applies `popUpTo(start)` + `launchSingleTop`
+  + state save/restore so the back stack never grows. **Exception:** `navigateToTefilla` must
+  NOT use `restoreState` — all tefillot share the `TefillaUri` destination, so restoring its
+  saved state resurrects the previous tefilla's arguments and tefilla→tefilla navigation
+  silently no-ops (this was a real bug, fixed 2026-07-12).
+- **The drawer's tefilla list** comes from three **index-aligned** string arrays in
+  `strings.xml` (`TefillaNameEnglish` / `TefillaNameHebrew` / `TefillaNameEnum`) — adding a
+  tefilla means updating all three in the same position, plus `TefillaType` and the
+  `getTefillaPath`/`getTefillaName` mappings.
 - Version is still `1.0` / `versionCode 1` — bump before any release.
 
 ## Known gaps / good next steps
@@ -110,8 +211,13 @@ is heritage but **not yet ported**.
 - Port **multi-nusach** (Sefard, Edot HaMizrach, Ari/Chabad) — asset set + a nusach selector.
 - Wire up the **Hebrew fonts** already in `res/font/` (font picker was in the legacy app).
 - Re-implement legacy settings not yet ported: nikud/meteg toggles, keep-screen-on, full-screen.
-- The Preferences top-bar overflow (`MoreVert`) menu action in Tefilla is a **stub**.
-- No real tests yet (only template `ExampleUnitTest` / `ExampleInstrumentedTest`).
+- Translation coverage on Sefaria is per-node: some tefillot/nodes have no translation even
+  when one is selected (e.g. Sefard Chanukah) — the overflow toggle hides itself there.
+  Non-permissive-license versions (Artscroll, Koren, most non-English) are deliberately
+  filtered out of the translation picker; a "show unverified licenses" toggle could be added.
+- Only unit test so far is `TefillaParserTest` (parser + bundled-asset regression);
+  no UI/instrumented tests yet.
+- Enable `isMinifyEnabled` for release (needs R8 rules vetted for kotlinx-serialization).
 
 ## History
 

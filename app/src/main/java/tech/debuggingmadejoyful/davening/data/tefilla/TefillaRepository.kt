@@ -1,7 +1,7 @@
 package tech.debuggingmadejoyful.davening.data.tefilla
 
 interface TefillaRepository {
-    fun getTefilla(type: TefillaType): Result<Tefilla>
+    suspend fun getTefilla(type: TefillaType): Result<Tefilla>
 }
 
 /**

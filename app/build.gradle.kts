@@ -62,6 +62,9 @@ dependencies {
     // JSON serialization library, works with the Kotlin serialization plugin
     implementation(libs.kotlinx.serialization.json)
 
+    // Zmanim + Hebrew calendar (KosherJava, LGPL 2.1)
+    implementation(libs.kosherjava.zmanim)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
