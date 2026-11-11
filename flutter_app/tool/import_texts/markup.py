@@ -110,6 +110,7 @@ def serialize(runs):
         output.append("</" + open_stack.pop() + ">")
     text = "".join(output)
     text = re.sub(r"\s*<br>\s*", "<br>", text)
+    text = re.sub(r" {2,}", " ", text)
     return text.strip()
 
 

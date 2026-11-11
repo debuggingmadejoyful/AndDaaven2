@@ -10,31 +10,30 @@ not guessed.
 
 | Nusach | Version title | License | Source | Used for |
 |---|---|---|---|---|
-| Ashkenaz | The Metsudah siddur, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | 171 index leaves: Shacharit, Mincha, Maariv, Birkat HaMazon |
-| Ashkenaz | Daat Siddur Ashkenaz | Public Domain | http://www.daat.ac.il/daat/sidurim/tohen3.htm | 11 leaves: Berachot (except Birkat HaMazon and Havinenu), Chanukah |
+| Ashkenaz | The Metsudah siddur, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | 172 index leaves: Shacharit, Mincha (including the Vidui and 13 Middot leaf reused from Shacharit), Maariv, Birkat HaMazon |
+| Ashkenaz | The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | 7 leaves: Rosh Chodesh Hallel (Psalms 113–118, closing blessing) |
+| Ashkenaz | Daat Siddur Ashkenaz | Public Domain | http://www.daat.ac.il/daat/sidurim/tohen3.htm | 21 leaves: Berachot, Chanukah, the blessing before Hallel, Musaf for Rosh Chodesh |
 | Ashkenaz | **Tanach with Nikkud** | **unknown** | http://sefaria.org | 1 leaf: Shacharit, Post Service, Ten Commandments |
 | Ashkenaz | **Siddur Veshinantam** | **unknown** | https://www.nli.org.il/he/books/NNL_ALEPH003930085/NLI | 1 leaf: Maariv, Additions for Motza'ei Shabbat, Veyiten Lekha |
 | Sefard | The Metsudah siddur, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | 33 leaves: Shacharit, Mincha, Maariv, Birkat HaMazon |
-| Sefard | Torat Emet 357 | Public Domain | http://www.toratemetfreeware.com/index.html?downloads | 29 leaves: Introductory Prayers, Mincha fast-day reading, Blessings, Birkat HaMazon additions, Chanukah |
-| Edot HaMizrach | Shaliehsaboo Edition | CC0 | https://www.sefaria.org | all 44 leaves |
+| Sefard | Torat Emet 357 | Public Domain | http://www.toratemetfreeware.com/index.html?downloads | 31 leaves: Introductory Prayers, Mincha fast-day reading, Blessings, Birkat HaMazon additions, Chanukah, Rosh Chodesh Hallel and Musaf |
+| Edot HaMizrach | Shaliehsaboo Edition | CC0 | https://www.sefaria.org | all 49 leaves, including Rosh Chodesh Hallel and Musaf, Birkat HaMazon, Al HaMichya and Birkot HaNehenin |
 
-The two rows in bold are not under a redistributable license on Sefaria's record. They are
-imported but need a decision before release.
+The two rows in bold are not under a redistributable license on Sefaria's record. The
+owner decided to keep them as they are.
 
 ## English translations
 
 | Nusach | Version title | License | Source | Used for |
 |---|---|---|---|---|
-| Ashkenaz | Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | 171 leaves |
+| Ashkenaz | Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | 172 leaves |
 | Ashkenaz | Sefaria Community Translation | CC0 | https://www.sefaria.org | 6 leaves (Berachot, Maoz Tzur) |
 | Ashkenaz | The Standard Prayer Book, tr. by Simeon Singer, [1915] | Public Domain | http://sacred-texts.com/jud/spb/spb41.htm | 1 leaf (Hanerot Hallalu) |
 | Sefard | Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | 33 leaves |
 | Sefard | Sefaria Community Translation | CC0 | https://www.sefaria.org | 2 leaves |
-| Edot HaMizrach | Sefaria Community Translation | CC0 | https://www.sefaria.org | 26 leaves, partly; misaligned stretches dropped |
 
-Not bundled: "Publicado em 5784, Saymon Pires da Silva [pt]" (Portuguese, license
-unknown), which Sefaria serves as the default translation for seven Edot HaMizrach
-Shacharit leaves. Those leaves are Hebrew only.
+Edot HaMizrach files carry no English at present (importer default; pass
+`--english edot_hamizrach` to turn the Sefaria Community Translation, CC0, back on).
 
 CC-BY attribution: Hebrew text and English translation from The Metsudah Siddur by Rabbi
 Avrohom Davis (1981), as published on Sefaria.

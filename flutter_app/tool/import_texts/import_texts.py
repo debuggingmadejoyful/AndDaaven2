@@ -40,6 +40,11 @@ NUSACHIM = (
             "BERACHOT": ["Siddur Ashkenaz, Berachot"],
             "CHANUKKA": ["Siddur Ashkenaz, Festivals, Chanukah"],
         },
+        "additions": [
+            {"tefilla": "SHACHARIT", "refs": ["Siddur Ashkenaz, Festivals, Rosh Chodesh, Hallel"], "after": "שומר ישראל", "condition": "HALLEL", "titlePrefix": "הלל"},
+            {"tefilla": "SHACHARIT", "refs": ["Siddur Ashkenaz, Festivals, Rosh Chodesh, Musaf Amidah for Rosh Chodesh"], "after": "ובא לציון", "condition": "ROSH_CHODESH", "titlePrefix": "מוסף לראש חודש"},
+            {"tefilla": "MINCHA", "refs": ["Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Vidui and 13 Middot"], "after": "אלוהי נצור", "condition": "TACHANUN"},
+        ],
     },
     {
         "id": "sefard",
@@ -52,6 +57,10 @@ NUSACHIM = (
             "BERACHOT": ["Siddur Sefard, Blessings", "Siddur Sefard, Birchat HaMazon"],
             "CHANUKKA": ["Siddur Sefard, Chanukah"],
         },
+        "additions": [
+            {"tefilla": "SHACHARIT", "refs": ["Siddur Sefard, Rosh Chodesh, Hallel"], "after": "שומר ישראל", "condition": "HALLEL"},
+            {"tefilla": "SHACHARIT", "refs": ["Siddur Sefard, Rosh Chodesh, Mussaf"], "after": "אשרי", "condition": "ROSH_CHODESH", "until": "קַוֵּה אֶל יְהֹוָה"},
+        ],
     },
     {
         "id": "edot_hamizrach",
@@ -64,9 +73,19 @@ NUSACHIM = (
             ],
             "MINCHA": ["Siddur Edot HaMizrach, Weekday Mincha"],
             "MAARIV": ["Siddur Edot HaMizrach, Weekday Arvit"],
-            "BERACHOT": ["Siddur Edot HaMizrach, Assorted Blessings and Prayers"],
+            "BERACHOT": [
+                "Siddur Edot HaMizrach, Post Meal Blessing",
+                "Siddur Edot HaMizrach, Al Hamihya",
+                "Siddur Edot HaMizrach, Blessings on Enjoyments",
+                "Siddur Edot HaMizrach, Assorted Blessings and Prayers",
+            ],
             "CHANUKKA": ["Siddur Edot HaMizrach, Hanukkah"],
         },
+        "english": False,
+        "additions": [
+            {"tefilla": "SHACHARIT", "refs": ["Siddur Edot HaMizrach, Rosh Hodesh, Hallel"], "after": "יהי שם", "condition": "HALLEL", "until": "יְהִי־חַסְדְּךָ֣ יְהֹוָ֣ה עָלֵ֑ינוּ"},
+            {"tefilla": "SHACHARIT", "refs": ["Siddur Edot HaMizrach, Rosh Hodesh, Mussaf"], "after": "שיר של יום", "condition": "ROSH_CHODESH"},
+        ],
     },
 )
 
@@ -203,7 +222,7 @@ def leaf_sections(leaf, parsed, keep_english, tefilla, report, ancestors):
         notes = []
         pieces = segments.split_inline_insertions(he_runs, tefilla, notes)
         for kind, text in notes:
-            report.note("inline substitution kept as <small>", origin, text)
+            report.note("inline variant left visible", origin, text)
         en_assigned = False
         expanded = []
         for piece_runs, inline_kind in pieces:
@@ -295,7 +314,8 @@ def fill_yaaleh_fragments(section):
     for first, last in zip(tagged, tagged[1:]):
         for index in range(first + 1, last):
             item = items[index]
-            if item["condition"] is None and not item["instruction"] and len(item["body"]) < 60 and segments.leading_small_text(item["he_runs"]):
+            label = segments.leading_small_text(item["he_runs"])
+            if item["condition"] is None and not item["instruction"] and len(item["body"]) < 60 and label and "שבת" not in label:
                 item["condition"] = "YAALEH_VEYAVO"
 
 
@@ -343,11 +363,10 @@ def warn_daily_text_in_conditional_sections(nusach_id, tefilla, sections, report
                 report.note("daily text inside conditional section", nusach_id, tefilla, section["title"], section["condition"], body[:60])
 
 
-def build_sefaria_tefilla(client, nusach, tefilla, rules, report):
-    siddur = nusach["siddur"]
-    root = client.index(siddur)
+def collect_sections(client, nusach, refs, tefilla, rules, report, counters, english):
+    root = client.index(nusach["siddur"])
     leaves = []
-    for ref in nusach["refs"][tefilla]:
+    for ref in refs:
         node = sefaria.find_node(root, ref)
         if node is None:
             raise RuntimeError("no index node for " + ref)
@@ -357,8 +376,7 @@ def build_sefaria_tefilla(client, nusach, tefilla, rules, report):
             leaves.append(leaf)
     texts = client.leaf_texts([leaf["ref"] for leaf in leaves])
     sections = []
-    hebrew_titles = collections.Counter()
-    translation_titles = collections.Counter()
+    hebrew_titles, translation_titles = counters
     for leaf in leaves:
         body = texts.get(leaf["ref"])
         if body is None:
@@ -368,18 +386,69 @@ def build_sefaria_tefilla(client, nusach, tefilla, rules, report):
         source = parsed["source"]
         hebrew_titles[source["versionTitle"]] += 1
         report.hebrew_versions[nusach["id"]][(source["versionTitle"], source["license"], source["versionSource"])] += 1
-        keep_english, translation = leaf_translation_policy(leaf["ref"], parsed, rules, report)
+        if english:
+            keep_english, translation = leaf_translation_policy(leaf["ref"], parsed, rules, report)
+        else:
+            keep_english, translation = (lambda index: False), None
         if translation is not None:
             translation_titles[(translation["versionTitle"], translation["license"])] += 1
             report.translation_versions[nusach["id"]][
                 (translation["versionTitle"], translation["license"], translation["versionSource"])
             ] += 1
         sections.extend(leaf_sections(leaf, parsed, keep_english, tefilla, report, leaf["ancestors"]))
+    return sections
+
+
+def cut_until(sections, marker, report, nusach_id, tefilla):
+    target = override_rules.skeleton(marker)
+    kept = []
+    for section in sections:
+        for index, item in enumerate(section["paragraphs"]):
+            if override_rules.skeleton(markup.flat_text(item["he_runs"])).startswith(target):
+                dropped = len(section["paragraphs"]) - index
+                report.note("addition cut before duplicate daily text", nusach_id, tefilla, section["title"], marker, "%d paragraphs dropped" % dropped)
+                section["paragraphs"] = section["paragraphs"][:index]
+                if section["paragraphs"]:
+                    kept.append(section)
+                return kept
+        kept.append(section)
+    report.note("addition cut marker not found", nusach_id, tefilla, marker)
+    return kept
+
+
+def insert_addition(sections, addition, added, report, nusach_id, tefilla):
+    for section in added:
+        section["condition"] = addition["condition"]
+        if addition.get("titlePrefix") and not section["title"].startswith(addition["titlePrefix"]):
+            section["title"] = "%s: %s" % (addition["titlePrefix"], section["title"])
+    anchor = addition.get("after")
+    positions = [index for index, section in enumerate(sections) if section["title"] == anchor]
+    if not positions:
+        report.note("addition anchor not found, appended at the end", nusach_id, tefilla, anchor)
+        sections.extend(added)
+        return
+    at = positions[-1] + 1
+    sections[at:at] = added
+
+
+def build_sefaria_tefilla(client, nusach, tefilla, rules, report, english):
+    counters = (collections.Counter(), collections.Counter())
+    sections = collect_sections(client, nusach, nusach["refs"][tefilla], tefilla, rules, report, counters, english)
     rules.apply_structure(nusach["id"], tefilla, sections, report)
     tag_sections(sections, tefilla)
+    for addition in nusach.get("additions", []):
+        if addition["tefilla"] != tefilla:
+            continue
+        added = collect_sections(client, nusach, addition["refs"], tefilla, rules, report, counters, english)
+        if addition.get("until"):
+            added = cut_until(added, addition["until"], report, nusach["id"], tefilla)
+        rules.apply_structure(nusach["id"], tefilla, added, report)
+        tag_sections(added, tefilla)
+        insert_addition(sections, addition, added, report, nusach["id"], tefilla)
     rules.apply_tags(nusach["id"], tefilla, sections, report)
     warn_daily_text_in_conditional_sections(nusach["id"], tefilla, sections, report)
-    source = "Sefaria · %s · %s" % (siddur, "; ".join(title.strip() for title, _ in hebrew_titles.most_common()))
+    hebrew_titles, translation_titles = counters
+    source = "Sefaria · %s · %s" % (nusach["siddur"], "; ".join(title.strip() for title, _ in hebrew_titles.most_common()))
     translation_source = "; ".join("%s (%s)" % (title.strip(), license_name) for (title, license_name), _ in translation_titles.most_common())
     return finish(tefilla, nusach["id"], source, translation_source or None, sections)
 
@@ -420,9 +489,11 @@ def finish(tefilla, nusach_id, source, translation_source, sections):
 
 def write_json(path, document):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+    temporary = path + ".tmp"
+    with open(temporary, "w", encoding="utf-8", newline="\n") as handle:
         json.dump(document, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
+    os.replace(temporary, path)
 
 
 def build_index():
@@ -444,6 +515,13 @@ def main():
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--output", default=OUTPUT_DIR)
     parser.add_argument("--report", default=None)
+    parser.add_argument(
+        "--english",
+        action="append",
+        default=[],
+        metavar="NUSACH",
+        help="bundle English for a nusach whose English is off by default",
+    )
     args = parser.parse_args()
 
     client = sefaria.SefariaClient(args.cache_dir, offline=args.offline)
@@ -452,7 +530,8 @@ def main():
 
     for nusach in NUSACHIM:
         for tefilla in SEFARIA_TYPES:
-            document = build_sefaria_tefilla(client, nusach, tefilla, rules, report)
+            english = nusach.get("english", True) or nusach["id"] in args.english
+            document = build_sefaria_tefilla(client, nusach, tefilla, rules, report, english)
             write_json(os.path.join(args.output, nusach["id"], FILE_NAMES[tefilla]), document)
         versions = client.versions(nusach["siddur"])
         for version in versions:
@@ -463,7 +542,12 @@ def main():
         write_json(os.path.join(args.output, spec["output"]), document)
 
     write_json(os.path.join(args.output, "index.json"), build_index())
-    unused = rules.unused()
+    english_off = {nusach["siddur"] for nusach in NUSACHIM if not (nusach.get("english", True) or nusach["id"] in args.english)}
+    unused = [
+        rule
+        for rule in rules.unused()
+        if not (rule["kind"] == "dropTranslation" and any(rule["ref"].startswith(siddur) for siddur in english_off))
+    ]
     for rule in unused:
         report.note("override matched nothing", json.dumps(rule, ensure_ascii=False))
     if args.report:

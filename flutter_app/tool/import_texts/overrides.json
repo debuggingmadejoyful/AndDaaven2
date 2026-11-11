@@ -144,6 +144,15 @@
       "prefix": "ואומר החזן קדיש תתקבל",
       "title": "קדיש תתקבל",
       "titleEn": "Kaddish Titkabal"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "SHACHARIT",
+      "section": "הלל לראש חודש ולמועדים",
+      "prefix": "קודם הוצאת ספר תורה אומרים",
+      "title": "קריאת התורה לראש חודש",
+      "titleEn": "Torah reading for Rosh Chodesh",
+      "note": "Sefaria's Edot Hallel leaf runs on into the Rosh Chodesh Torah reading"
     }
   ],
   "sections": [
@@ -203,6 +212,21 @@
       "title": "מודים",
       "condition": null,
       "note": "Sefaria's bold Modim DeRabbanan heading splits the Amida mid-blessing; the section runs from Modim DeRabbanan to the end of the Amida"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "SHACHARIT",
+      "section": "קריאת התורה לראש חודש",
+      "condition": "ROSH_CHODESH",
+      "note": "the Rosh Chodesh reading is not read on other Hallel days"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "SHACHARIT",
+      "section": "עד כאן אומרים בחנוכה",
+      "title": "קדיש שלם",
+      "condition": "HALLEL",
+      "note": "Sefaria's bold note inside the Kaddish after Hallel became a heading; the Kaddish continues here"
     }
   ],
   "paragraphs": [
@@ -311,6 +335,24 @@
       "prefix": "מִזְמ֗וֹר (תהילים ע״ט",
       "condition": "FAST_DAY",
       "note": "Psalm 79 for 17 Tammuz"
+    },
+    {
+      "nusach": "ashkenaz",
+      "tefilla": "SHACHARIT",
+      "section": "הגבהה",
+      "prefix": "בשני וחמישי כשאומרים תחנון",
+      "through": "אַחֵֽינוּ כָּל בֵּית יִשְׂרָאֵל",
+      "condition": "VEHU_RACHUM",
+      "note": "the Yehi Ratzon prayers after the Torah reading are said on Monday and Thursday when Tachanun is said, which is exactly VEHU_RACHUM"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "SHACHARIT",
+      "section": "ברכת ברוך שפטרני",
+      "prefix": "בשני וחמישי כשאומרים תחנון",
+      "through": "אַחֵֽינוּ כָּל בֵּית יִשְׂרָאֵל",
+      "condition": "VEHU_RACHUM",
+      "note": "the Yehi Ratzon prayers after the Torah reading are said on Monday and Thursday when Tachanun is said, which is exactly VEHU_RACHUM"
     }
   ]
 }

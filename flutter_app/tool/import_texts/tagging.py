@@ -33,7 +33,7 @@ LABELS = (
     ("CHM", re.compile(r"^\(?ו?[בל](חוהמ|חול המועד)\b")),
     ("PESACH", re.compile(r"^\(?ו?[בל](פסח|חג המצות)\b")),
     ("SUKKOT", re.compile(r"^\(?ו?[בל](סכות|סוכות|חג הסכות|חג הסוכות)\b")),
-    ("YOM_TOV", re.compile(r"^\(?ו?[בל](רה|ראש השנה|יוט|יום טוב|שבועות|שבעות|שע|שמיני עצרת|יוכ|יום הכפורים)\b|^\(?ילדים האוכלים|^\(?לשע ושת")),
+    ("YOM_TOV", re.compile(r"^\(?ו?[בל](רה|רהש|ראש השנה|יוט|יום טוב|שבועות|שבעות|שע|שמיני עצרת|יוכ|יום הכפורים)\b|^\(?ילדים האוכלים|^\(?לשע ושת")),
     ("CHANUKA_PURIM", re.compile(r"^\(?ו?[בל]חנוכה ו?(ב|ל)?פורים")),
     ("CHANUKA", re.compile(r"^\(?ו?[בל]חנוכה\b")),
     ("PURIM", re.compile(r"^\(?ו?[בל]פורים\b")),
@@ -44,7 +44,12 @@ LABELS = (
 DIVINE_NAME = r"(יהוה|ה|יי|יקוק|יהו?ה|אדני)"
 
 
+SKIP_WORDS = re.compile(r"מדלגי[ןם]|מדלג |אין אומרים|אין אומר |אין גומרים")
+
+
 def label_kind(label_text):
+    if SKIP_WORDS.search(markup.normalize(label_text)):
+        return None
     text = markup.normalize(label_text).lstrip("([ ").replace("[", "").replace("]", "")
     text = re.sub(r"[.,:;]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -126,6 +131,8 @@ def may_announce_forward(kind, text):
         return True
     stripped = text.strip(" :")
     if text.rstrip().endswith(":") and len(stripped.split()) <= 3 and not re.search(r"אומרים|אומר", stripped):
+        return True
+    if len(stripped.split()) <= 2 and not re.search(r"אומרים|אומר", stripped):
         return True
     return bool(re.search(r"(מוסיפים|מוסיפין|מוסיף|יוסיף)$", text.strip(" :")))
 

@@ -4,11 +4,11 @@ import markup
 import tagging
 
 WORD = re.compile(r"\S+|\s+")
-MARKS = re.compile("[֑-ׇ]")
+MARKS = re.compile("[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4-\u05c7]")
 NEUTRAL_WORDS = {"יהוה", "יי", "ה", "יקוק", "אדני", "אלהים", "יה"}
 SENTENCE_END = re.compile(r"[.:׃;!?]\s*$")
 SMALL = "small"
-KEEP = "keep"
+VARIANT = "variant"
 YAALEH_FRAGMENT_KINDS = ("RC", "CHM", "PESACH", "SUKKOT")
 YAALEH_CONTINUATION = re.compile(r"(^| )(ו?זכרנו) (יהוה|יי|ה)? ?אלהינו בו לטובה")
 PARENTHETICAL = re.compile(r"\(([^()]{1,90})\)")
@@ -72,8 +72,8 @@ def resmall(runs):
     tokens = word_tokens(runs)
     decided = []
     for value, styles, kind in tokens:
-        if KEEP in styles:
-            decided.append(True)
+        if VARIANT in styles:
+            decided.append(False)
         elif SMALL not in styles or kind == "b":
             decided.append(None if kind in "ns" and SMALL in styles else (SMALL in styles))
         elif kind == "p":
@@ -116,7 +116,7 @@ def leading_label(runs, max_words=7):
         if kind == "u" or kind == "n":
             words += 1
             position += len(value)
-            if value.endswith(":") or value.endswith(".") or value.endswith(")"):
+            if value.endswith(":") or value.endswith(".") or value.endswith(")") or value in ("-", "–", "—"):
                 cut = position
             if words >= max_words:
                 break
@@ -212,7 +212,7 @@ def split_inline_insertions(runs, tefilla, notes):
         if not markup.visible_runs(piece):
             continue
         if kind == "SUBSTITUTION":
-            piece = markup.add_style(markup.add_style(piece, SMALL), KEEP)
+            piece = markup.add_style(markup.strip_style(piece, SMALL), VARIANT)
             if result and result[-1][1] in (None, "SUBSTITUTION_HOST"):
                 previous_runs = result[-1][0]
                 result[-1] = (markup.normalize_runs(previous_runs + [(" ", frozenset())] + piece), "SUBSTITUTION_HOST")
@@ -244,21 +244,34 @@ def split_on_break_after_instruction(runs):
 def classify(runs, leaf_pointed):
     share = unpointed_share(runs)
     if markup.is_entirely(runs, SMALL):
+        if labelled_variant(runs):
+            return "prayer", leading_label(resmall(runs))
         if share is None or share >= 0.5:
             return "instruction", markup.strip_style(runs, SMALL)
-        return "prayer", leading_label(resmall(runs))
+        return "prayer", unwrap_labelled_variants(leading_label(resmall(runs)))
     if share is not None and share >= 0.85 and not looks_like_prayer(runs):
         return "instruction", runs
     adjusted = resmall(runs) if any(SMALL in s for _, s in runs) else runs
     adjusted = leading_label(adjusted)
-    adjusted = smallify_labelled_parentheticals(adjusted)
+    adjusted = unwrap_labelled_variants(adjusted)
     adjusted = pointed_leading_label(adjusted)
     if not visible_body(adjusted):
         return "instruction", markup.strip_style(adjusted, SMALL)
     return "prayer", adjusted
 
 
-def smallify_labelled_parentheticals(runs):
+def labelled_variant(runs):
+    text = markup.flat_text(runs)
+    colon = text.find(":")
+    if colon <= 0 or colon > 40 or markup.BREAK in text:
+        return False
+    if tagging.label_kind(text[:colon]) is None:
+        return False
+    rest = text[colon + 1:]
+    return markup.is_pointed(rest) and len(rest.split()) <= 6
+
+
+def unwrap_labelled_variants(runs):
     text = markup.flat_text(runs)
     spans = []
     for match in PARENTHETICAL.finditer(text):
@@ -275,7 +288,7 @@ def smallify_labelled_parentheticals(runs):
         head = markup.split_runs_at(runs, start)[0]
         result.extend(markup.split_runs_at(head, cursor)[1])
         middle = markup.split_runs_at(markup.split_runs_at(runs, end)[0], start)[1]
-        result.extend(markup.add_style(markup.add_style(middle, SMALL), KEEP))
+        result.extend(markup.add_style(markup.strip_style(middle, SMALL), VARIANT))
         cursor = end
     result.extend(markup.split_runs_at(runs, cursor)[1])
     return markup.normalize_runs(result)
@@ -321,7 +334,7 @@ def pointed_leading_label(runs):
     text = markup.flat_text(runs)
     colon = text.find(":")
     if colon <= 0 or colon > 30:
-        return runs
+        return unpointed_leading_label(runs, text)
     prefix = text[: colon + 1]
     if markup.BREAK in prefix or len(prefix.split()) > 3:
         return runs
@@ -346,3 +359,25 @@ def split_labelled_lines(runs):
     if sum(labelled) < 1:
         return [runs]
     return [markup.normalize_runs(line) for line in lines if markup.visible_runs(line)]
+
+
+def unpointed_leading_label(runs, text):
+    cut = 0
+    words = 0
+    for match in WORD.finditer(text):
+        piece = match.group(0)
+        if piece.isspace():
+            continue
+        kind = word_class(piece)
+        if kind == "p":
+            break
+        if kind != "u" or words >= 3:
+            return runs
+        words += 1
+        cut = match.end()
+    if words == 0 or not markup.is_pointed(text[cut:]):
+        return runs
+    if tagging.label_kind(text[:cut]) is None:
+        return runs
+    head, tail = markup.split_runs_at(runs, cut)
+    return markup.normalize_runs(markup.add_style(head, SMALL) + tail)

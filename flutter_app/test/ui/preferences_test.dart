@@ -1,0 +1,107 @@
+import 'package:davening/data/calendar/israel_mode.dart';
+import 'package:davening/data/liturgy/liturgy_engine.dart';
+import 'package:davening/data/preferences/preference_enums.dart';
+import 'package:davening/data/preferences/preferences_repository.dart';
+import 'package:davening/data/tefilla/nusach.dart';
+import 'package:davening/data/tefilla/tefilla_condition.dart';
+import 'package:davening/ui/preferences/attribution_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'ui_test_harness.dart';
+
+Future<void> choose(WidgetTester tester, String rowKey, String option) async {
+  final row = find.byKey(ValueKey(rowKey));
+  await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+  await tester.tap(row);
+  await tester.pumpAndSettle();
+  await tester.tap(find.widgetWithText(MenuItemButton, option).last);
+  await settleApp(tester);
+}
+
+Future<void> toggle(WidgetTester tester, String rowKey) async {
+  final row = find.byKey(ValueKey(rowKey));
+  await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+  await tester.tap(find.descendant(of: row, matching: find.byType(Switch)));
+  await settleApp(tester);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('preferences changed in the UI persist and come back on the next launch', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    final preferences = await preferencesWith({'onboarding_done': true});
+    await pumpApp(tester, preferences);
+    await tapDrawerItem(tester, find.text('Preferences'));
+
+    await choose(tester, 'pref-theme', 'Dark');
+    expect(Theme.of(tester.element(find.text('Appearance'))).brightness, Brightness.dark);
+    await choose(tester, 'pref-nusach', 'Sefard');
+    await toggle(tester, 'pref-show-translation');
+    await choose(tester, 'pref-translation-layout', 'Side by side — Hebrew left');
+    await toggle(tester, 'pref-show-instructions');
+    await choose(tester, 'pref-location', 'Jerusalem');
+    await choose(tester, 'pref-israel-mode', 'Diaspora');
+    await choose(tester, 'pref-rain', RainOverride.winter.displayName);
+    await choose(tester, 'pref-condition-TACHANUN', 'Never said');
+    await choose(tester, 'pref-condition-HALLEL', 'Always said');
+
+    final current = preferences.current;
+    expect(current.themeMode, AppThemeMode.dark);
+    expect(current.nusach, Nusach.sefard);
+    expect(current.showTranslation, isFalse);
+    expect(current.translationLayout, TranslationLayout.sideHebrewLeft);
+    expect(current.showInstructions, isTrue);
+    expect(current.manualCityId, 'JERUSALEM');
+    expect(current.israelMode, IsraelMode.diaspora);
+    expect(current.rainOverride, RainOverride.winter);
+    expect(current.overrideFor(TefillaCondition.tachanun), ConditionOverride.hide);
+    expect(current.overrideFor(TefillaCondition.hallel), ConditionOverride.show);
+
+    final stored = await SharedPreferences.getInstance();
+    expect(stored.getString(PreferenceKeys.conditionOverrides), 'TACHANUN=HIDE;HALLEL=SHOW');
+
+    await toggle(tester, 'pref-smart-insertions');
+    expect(preferences.current.smartInsertions, isFalse);
+    expect(find.byKey(const ValueKey('pref-rain')), findsNothing);
+    await toggle(tester, 'pref-smart-insertions');
+
+    final reloaded = PreferencesRepository.read(stored);
+    expect(reloaded, preferences.current);
+
+    await tester.pumpWidget(const SizedBox());
+    final relaunched = await PreferencesRepository.load();
+    await pumpApp(tester, relaunched);
+    await tapDrawerItem(tester, find.text('Preferences'));
+    expect(find.text('Sefard'), findsOneWidget);
+    expect(find.text('Side by side — Hebrew left'), findsOneWidget);
+    expect(find.text('Jerusalem'), findsOneWidget);
+    expect(find.text('Dark mode'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('pref-condition-TACHANUN')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('pref-condition-TACHANUN')), matching: find.text('Never said')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the text sources entry shows the bundled attribution notes', (tester) async {
+    await pumpApp(tester, await preferencesWith({'onboarding_done': true}));
+    await tapDrawerItem(tester, find.text('Preferences'));
+    final entry = find.byKey(const ValueKey('pref-attribution'));
+    await tester.scrollUntilVisible(entry, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(entry);
+    await settleApp(tester);
+    expect(find.byType(AttributionScreen), findsOneWidget);
+    expect(find.text('Text attribution'), findsOneWidget);
+    expect(find.text('Hebrew source versions'), findsOneWidget);
+  });
+}

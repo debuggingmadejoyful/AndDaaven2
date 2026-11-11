@@ -82,8 +82,8 @@ def label_runs(text, notes, origin):
         cursor = 0
         for match in INLINE_AYT.finditer(value):
             rebuilt.append((value[cursor:match.start()], styles))
-            rebuilt.append((match.group(0), styles | {"small"}))
-            notes.append("%s: inline AYT substitution kept as <small>: %s" % (origin, match.group(0)))
+            rebuilt.append((match.group(0), styles))
+            notes.append("%s: inline AYT variant left visible: %s" % (origin, match.group(0)))
             cursor = match.end()
         rebuilt.append((value[cursor:], styles))
     return markup.normalize_runs(rebuilt)
