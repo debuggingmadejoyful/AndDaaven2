@@ -6,6 +6,7 @@ import '../../data/calendar/zmanim_calculator.dart';
 import '../../data/providers.dart';
 import '../components/app_drawer.dart';
 import '../components/book_glyph.dart';
+import '../components/hebrew_text.dart';
 import '../theme/app_theme.dart';
 
 class ZmanimScreen extends ConsumerWidget {
@@ -56,7 +57,7 @@ class ZmanimContent extends ConsumerWidget {
       children: [
         SizedBox(
           width: double.infinity,
-          child: Text(day.hebrewDate, textDirection: TextDirection.rtl, style: text.headlineMedium),
+          child: HebrewText(day.hebrewDate, style: text.headlineMedium),
         ),
         Text(day.englishDate, style: text.titleMedium),
         Text(civilDate, style: context.composeBody(color: scheme.onSurfaceVariant)),
@@ -120,9 +121,8 @@ class ZmanimContent extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(entry.name, style: context.composeBody()),
-                        Text(
+                        HebrewText(
                           entry.hebrewName,
-                          textDirection: TextDirection.rtl,
                           style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                         ),
                       ],

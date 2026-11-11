@@ -53,6 +53,11 @@ class PreferencesNotifier extends Notifier<AppPreferences> {
     state = _repository.current;
   }
 
+  Future<void> setHebrewFont(HebrewFont font) async {
+    await _repository.setHebrewFont(font);
+    state = _repository.current;
+  }
+
   Future<void> setNusach(Nusach nusach) async {
     await _repository.setNusach(nusach);
     state = _repository.current;
@@ -105,6 +110,10 @@ class PreferencesNotifier extends Notifier<AppPreferences> {
 }
 
 final preferencesProvider = NotifierProvider<PreferencesNotifier, AppPreferences>(PreferencesNotifier.new);
+
+final hebrewFontProvider = Provider<HebrewFont>(
+  (ref) => ref.watch(preferencesProvider.select((preferences) => preferences.hebrewFont)),
+);
 
 final liturgySettingsProvider = Provider<LiturgySettings>(
   (ref) => ref.watch(preferencesProvider.select((preferences) => preferences.liturgySettings)),

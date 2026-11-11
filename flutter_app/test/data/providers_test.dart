@@ -2,6 +2,7 @@ import 'package:davening/data/calendar/city_preset.dart';
 import 'package:davening/data/calendar/civil_time.dart';
 import 'package:davening/data/calendar/kosher_support.dart';
 import 'package:davening/data/calendar/location_repository.dart';
+import 'package:davening/data/preferences/preference_enums.dart';
 import 'package:davening/data/preferences/preferences_repository.dart';
 import 'package:davening/data/providers.dart';
 import 'package:davening/data/tefilla/nusach.dart';
@@ -98,6 +99,16 @@ void main() {
     final visible = await settle(container, visibleTefillaProvider(TefillaType.shacharit).future);
     expect(visible.ruling, isNull);
     expect(visible.sections.map((section) => section.title), contains('תחנון'));
+  });
+
+  test('the notifier persists the hebrew font and keeps the tefilla loaded', () async {
+    final container = await containerWith({});
+    final before = await settle(container, tefillaProvider(TefillaType.shacharit).future);
+    expect(container.read(preferencesProvider).hebrewFont, HebrewFont.shofar);
+    await container.read(preferencesProvider.notifier).setHebrewFont(HebrewFont.keterYg);
+    expect(container.read(preferencesProvider).hebrewFont, HebrewFont.keterYg);
+    expect((await SharedPreferences.getInstance()).getString('hebrew_font'), 'KETER_YG');
+    expect(identical(await settle(container, tefillaProvider(TefillaType.shacharit).future), before), isTrue);
   });
 
   test('changing nusach reloads the tefilla from that nusach', () async {

@@ -9,6 +9,7 @@ class AppPreferences {
   const AppPreferences({
     this.themeMode = AppThemeMode.system,
     this.textSize = defaultTextSize,
+    this.hebrewFont = HebrewFont.shofar,
     this.nusach = Nusach.ashkenaz,
     this.showTranslation = true,
     this.translationLayout = TranslationLayout.below,
@@ -27,6 +28,7 @@ class AppPreferences {
 
   final AppThemeMode themeMode;
   final double textSize;
+  final HebrewFont hebrewFont;
   final Nusach nusach;
   final bool showTranslation;
   final TranslationLayout translationLayout;
@@ -52,6 +54,7 @@ class AppPreferences {
   AppPreferences copyWith({
     AppThemeMode? themeMode,
     double? textSize,
+    HebrewFont? hebrewFont,
     Nusach? nusach,
     bool? showTranslation,
     TranslationLayout? translationLayout,
@@ -66,6 +69,7 @@ class AppPreferences {
       AppPreferences(
         themeMode: themeMode ?? this.themeMode,
         textSize: textSize ?? this.textSize,
+        hebrewFont: hebrewFont ?? this.hebrewFont,
         nusach: nusach ?? this.nusach,
         showTranslation: showTranslation ?? this.showTranslation,
         translationLayout: translationLayout ?? this.translationLayout,
@@ -83,6 +87,7 @@ class AppPreferences {
       other is AppPreferences &&
       other.themeMode == themeMode &&
       other.textSize == textSize &&
+      other.hebrewFont == hebrewFont &&
       other.nusach == nusach &&
       other.showTranslation == showTranslation &&
       other.translationLayout == translationLayout &&
@@ -96,6 +101,7 @@ class AppPreferences {
   int get hashCode => Object.hash(
         themeMode,
         textSize,
+        hebrewFont,
         nusach,
         showTranslation,
         translationLayout,

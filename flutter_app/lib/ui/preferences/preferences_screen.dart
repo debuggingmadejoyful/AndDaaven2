@@ -11,6 +11,7 @@ import '../../data/providers.dart';
 import '../../data/tefilla/nusach.dart';
 import '../../data/tefilla/tefilla_condition.dart';
 import '../components/app_drawer.dart';
+import '../theme/app_theme.dart';
 import 'attribution_screen.dart';
 import 'preference_widgets.dart';
 
@@ -54,6 +55,17 @@ class PreferencesScreen extends ConsumerWidget {
                 min: AppPreferences.minTextSize,
                 max: AppPreferences.maxTextSize,
                 onChanged: notifier.setTextSize,
+              ),
+              const PreferenceLabel('Hebrew font'),
+              PreferenceDropdownRow<HebrewFont>(
+                key: const ValueKey('pref-hebrew-font'),
+                value: preferences.hebrewFont.displayName,
+                valueChild: HebrewFontLabel(preferences.hebrewFont, style: context.composeBody()),
+                options: [
+                  for (final font in HebrewFont.values)
+                    PreferenceOption(font.displayName, font, child: HebrewFontLabel(font)),
+                ],
+                onSelected: notifier.setHebrewFont,
               ),
               const SectionHeading('Tefilla text'),
               const PreferenceLabel('Nusach'),

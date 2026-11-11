@@ -206,7 +206,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
     final model = visible == null ? null : _modelFor(visible, preferences.showInstructions);
 
     if (model != null) {
-      final signature = (model, preferences.showTranslation, preferences.translationLayout);
+      final signature = (model, preferences.showTranslation, preferences.translationLayout, preferences.hebrewFont);
       final previous = _layoutSignature;
       _layoutSignature = signature;
       if (previous != null && previous != signature) {
@@ -251,7 +251,11 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
       ),
       body: Scaffold(
         key: _sectionsScaffoldKey,
-        endDrawer: model == null ? null : SectionDrawer(sections: model.sections, onSelected: _jumpToSection),
+        endDrawer: model == null ? null : SectionDrawer(
+                sections: model.sections,
+                hebrewFont: preferences.hebrewFont,
+                onSelected: _jumpToSection,
+              ),
         body: body,
       ),
     );
@@ -296,13 +300,14 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
 
   Widget _buildItem(TefillaListItem item, AppPreferences preferences) {
     final child = switch (item) {
-      SectionHeaderItem(:final section) => _sized((size) => TefillaSectionHeader(section: section, textSize: size)),
+      SectionHeaderItem(:final section) => _sized((size) => TefillaSectionHeader(section: section, textSize: size, hebrewFont: preferences.hebrewFont)),
       OrphanInstructionsItem(:final paragraphs) => _sized(
           (size) => TefillaInstructionParagraphs(
             paragraphs: paragraphs,
             textSize: size,
             showTranslation: preferences.showTranslation,
             layout: preferences.translationLayout,
+            hebrewFont: preferences.hebrewFont,
           ),
         ),
       ParagraphItem(:final paragraph) => _buildParagraph(item.order, paragraph, preferences),
@@ -319,6 +324,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
         textSize: size,
         showTranslation: preferences.showTranslation,
         layout: preferences.translationLayout,
+        hebrewFont: preferences.hebrewFont,
         showInstructions: revealed,
       ),
     );

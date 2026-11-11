@@ -6,6 +6,7 @@ import '../../data/providers.dart';
 import '../../data/tefilla/tefilla_type.dart';
 import '../navigation.dart';
 import '../theme/app_theme.dart';
+import 'hebrew_text.dart';
 
 class AppDrawer extends ConsumerWidget {
   const AppDrawer({super.key});
@@ -110,9 +111,8 @@ class DrawerLogoHeader extends StatelessWidget {
               children: [
                 Text('Davening Made Joyful', style: theme.textTheme.titleMedium),
                 if (hebrewDate != null)
-                  Text(
+                  HebrewText(
                     hebrewDate!,
-                    textDirection: TextDirection.rtl,
                     style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
               ],

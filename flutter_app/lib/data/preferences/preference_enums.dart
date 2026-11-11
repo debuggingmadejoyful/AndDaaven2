@@ -33,3 +33,23 @@ enum TranslationLayout {
     return TranslationLayout.below;
   }
 }
+
+enum HebrewFont {
+  shofar('SHOFAR', 'Shofar'),
+  keterYg('KETER_YG', 'Keter YG'),
+  taameyD('TAAMEY_D', 'Taamey D'),
+  taameyDavidClm('TAAMEY_DAVID_CLM', 'Taamey David CLM'),
+  system('SYSTEM', 'System default');
+
+  const HebrewFont(this.key, this.displayName);
+
+  final String key;
+  final String displayName;
+
+  static HebrewFont fromKey(String? key) {
+    for (final font in values) {
+      if (font.key == key) return font;
+    }
+    return HebrewFont.shofar;
+  }
+}

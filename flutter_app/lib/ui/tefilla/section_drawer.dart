@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../../data/preferences/preference_enums.dart';
+import '../theme/hebrew_typeface.dart';
 import 'tefilla_list_model.dart';
 
 class SectionDrawer extends StatelessWidget {
-  const SectionDrawer({super.key, required this.sections, required this.onSelected});
+  const SectionDrawer({super.key, required this.sections, required this.hebrewFont, required this.onSelected});
 
   final List<SectionEntry> sections;
+  final HebrewFont hebrewFont;
   final ValueChanged<SectionEntry> onSelected;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final labelStyle = theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant, letterSpacing: 0);
+    final labelStyle = hebrewFont.labelStyle(
+      theme.textTheme.bodyLarge!.copyWith(color: theme.colorScheme.onSurfaceVariant, letterSpacing: 0),
+    );
     return Drawer(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.horizontal(left: Radius.circular(16)),

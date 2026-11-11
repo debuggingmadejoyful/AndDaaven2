@@ -19,6 +19,7 @@ void main() {
     final preferences = (await repositoryWith({})).current;
     expect(preferences.themeMode, AppThemeMode.system);
     expect(preferences.textSize, 16);
+    expect(preferences.hebrewFont, HebrewFont.shofar);
     expect(preferences.nusach, Nusach.ashkenaz);
     expect(preferences.showTranslation, isTrue);
     expect(preferences.translationLayout, TranslationLayout.below);
@@ -37,6 +38,7 @@ void main() {
     final preferences = (await repositoryWith({
       'dark_light_theme': 'DARK',
       'text_size': 22.0,
+      'hebrew_font': 'TAAMEY_D',
       'nusach': 'edot_hamizrach',
       'show_translation': false,
       'translation_layout': 'SIDE_HEBREW_LEFT',
@@ -50,6 +52,7 @@ void main() {
         .current;
     expect(preferences.themeMode, AppThemeMode.dark);
     expect(preferences.textSize, 22);
+    expect(preferences.hebrewFont, HebrewFont.taameyD);
     expect(preferences.nusach, Nusach.edotHamizrach);
     expect(preferences.showTranslation, isFalse);
     expect(preferences.translationLayout, TranslationLayout.sideHebrewLeft);
@@ -118,5 +121,31 @@ void main() {
     await repository.setConditionOverride(TefillaCondition.tachanun, ConditionOverride.auto);
     expect((await SharedPreferences.getInstance()).getString('condition_overrides'), 'HALLEL=HIDE');
     expect(repository.current.conditionOverrides, {TefillaCondition.hallel: ConditionOverride.hide});
+  });
+
+  test('hebrew font persists under stable keys and falls back to Shofar', () async {
+    expect([for (final font in HebrewFont.values) font.key], [
+      'SHOFAR',
+      'KETER_YG',
+      'TAAMEY_D',
+      'TAAMEY_DAVID_CLM',
+      'SYSTEM',
+    ]);
+    expect((await repositoryWith({'hebrew_font': 'COMIC_SANS'})).current.hebrewFont, HebrewFont.shofar);
+
+    final repository = await repositoryWith({});
+    final emitted = <AppPreferences>[];
+    final subscription = repository.changes.listen(emitted.add);
+    for (final font in HebrewFont.values) {
+      await repository.setHebrewFont(font);
+      final stored = await SharedPreferences.getInstance();
+      expect(stored.getString('hebrew_font'), font.key);
+      expect(PreferencesRepository.read(stored).hebrewFont, font);
+      expect(repository.current.hebrewFont, font);
+    }
+    await Future<void>.delayed(Duration.zero);
+    expect([for (final preferences in emitted) preferences.hebrewFont], HebrewFont.values);
+    expect(repository.current, isNot(repository.current.copyWith(hebrewFont: HebrewFont.shofar)));
+    await subscription.cancel();
   });
 }

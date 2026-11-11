@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../../data/preferences/preference_enums.dart';
 import '../theme/app_theme.dart';
+import '../theme/hebrew_typeface.dart';
 
 class PreferenceOption<T> {
-  const PreferenceOption(this.label, this.value);
+  const PreferenceOption(this.label, this.value, {this.child});
 
   final String label;
   final T value;
+  final Widget? child;
 }
 
 class SectionHeading extends StatelessWidget {
@@ -63,7 +66,7 @@ class _MenuOptions<T> extends StatelessWidget {
       style: MenuStyle(maximumSize: WidgetStatePropertyAll(Size(double.infinity, maxHeight))),
       menuChildren: [
         for (final option in options)
-          MenuItemButton(onPressed: () => onSelected(option.value), child: Text(option.label)),
+          MenuItemButton(onPressed: () => onSelected(option.value), child: option.child ?? Text(option.label)),
       ],
       builder: (context, controller, _) =>
           builder(context, () => controller.isOpen ? controller.close() : controller.open()),
@@ -72,9 +75,16 @@ class _MenuOptions<T> extends StatelessWidget {
 }
 
 class PreferenceDropdownRow<T> extends StatelessWidget {
-  const PreferenceDropdownRow({super.key, required this.value, required this.options, required this.onSelected});
+  const PreferenceDropdownRow({
+    super.key,
+    required this.value,
+    required this.options,
+    required this.onSelected,
+    this.valueChild,
+  });
 
   final String value;
+  final Widget? valueChild;
   final List<PreferenceOption<T>> options;
   final ValueChanged<T> onSelected;
 
@@ -88,13 +98,40 @@ class PreferenceDropdownRow<T> extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
           children: [
-            Expanded(child: Text(value, style: context.composeBody())),
+            Expanded(child: valueChild ?? Text(value, style: context.composeBody())),
             const Icon(Icons.arrow_drop_down, semanticLabel: 'Drop down arrow'),
           ],
         ),
       ),
     ),
   );
+}
+
+class HebrewFontLabel extends StatelessWidget {
+  const HebrewFontLabel(this.font, {super.key, this.style});
+
+  final HebrewFont font;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = style ?? DefaultTextStyle.of(context).style;
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: font.displayName),
+          const TextSpan(text: '   '),
+          TextSpan(
+            text: hebrewSample,
+            style: TextStyle(fontFamily: font.fontFamily, fontSize: (base.fontSize ?? 16) * 1.15, height: 1),
+          ),
+        ],
+      ),
+      style: base,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
+  }
 }
 
 class ConditionOverrideRow<T> extends StatelessWidget {

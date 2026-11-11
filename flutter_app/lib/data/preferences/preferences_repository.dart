@@ -12,6 +12,7 @@ import 'preference_enums.dart';
 abstract final class PreferenceKeys {
   static const String theme = 'dark_light_theme';
   static const String textSize = 'text_size';
+  static const String hebrewFont = 'hebrew_font';
   static const String nusach = 'nusach';
   static const String showTranslation = 'show_translation';
   static const String translationLayout = 'translation_layout';
@@ -46,6 +47,7 @@ class PreferencesRepository {
     return AppPreferences(
       themeMode: AppThemeMode.fromKey(preferences.getString(PreferenceKeys.theme)),
       textSize: clampTextSize(textSize),
+      hebrewFont: HebrewFont.fromKey(preferences.getString(PreferenceKeys.hebrewFont)),
       nusach: Nusach.fromId(preferences.getString(PreferenceKeys.nusach)) ?? defaults.nusach,
       showTranslation: preferences.getBool(PreferenceKeys.showTranslation) ?? defaults.showTranslation,
       translationLayout: TranslationLayout.fromKey(preferences.getString(PreferenceKeys.translationLayout)),
@@ -99,6 +101,11 @@ class PreferencesRepository {
     final clamped = clampTextSize(size);
     await _preferences.setDouble(PreferenceKeys.textSize, clamped);
     _emit(_current.copyWith(textSize: clamped));
+  }
+
+  Future<void> setHebrewFont(HebrewFont font) async {
+    await _preferences.setString(PreferenceKeys.hebrewFont, font.key);
+    _emit(_current.copyWith(hebrewFont: font));
   }
 
   Future<void> setNusach(Nusach nusach) async {

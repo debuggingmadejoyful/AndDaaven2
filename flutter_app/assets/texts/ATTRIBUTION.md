@@ -45,3 +45,23 @@ from the legacy AndDaaven assets (`kiddush-levana-ashkenaz.utf8`, `ester.utf8`,
 `chanukka.utf8`). The repository history records the legacy texts as coming from
 OpenSiddur under CC BY-SA 3.0. That has not been verified per file; the Megillat Esther
 text with cantillation in particular has no recorded source.
+
+## Fonts
+
+The Hebrew prayer text can be shown in one of four bundled fonts (Preferences, Hebrew
+font) or in the system font. Licences were read from the `LICENSE` file inside each
+upstream archive and from each font's own copyright string. The font files are unmodified.
+
+| Font | Author | Version | Licence | Source |
+|---|---|---|---|---|
+| Shofar (Regular, Demi-Bold) | Yoram Gnat (Culmus project) | 1.6 / 0.150yg | GPL v2 with font exception | https://culmus.sourceforge.io/taamim/Shofar.zip |
+| Keter YG (Medium, Bold) | Yoram Gnat (Culmus project); Hebrew OpenType layout logic by Ralph Hancock and John Hudson (MIT) | 0.103yg | GPL v2 with font exception | https://culmus.sourceforge.io/taamim/KeterYG.zip |
+| Taamey D (Medium) | Ben Denckla, derived from Taamey Frank CLM by Yoram Gnat | 0.921 | GPL v2 with font exception | https://github.com/bdenckla/Taamey_D/releases/tag/v0.921-2 |
+| Taamey David CLM (Medium, Bold) | Yoram Gnat (Culmus project); Hebrew glyphs by Maxim Iorsh; layout logic by Ralph Hancock and John Hudson (MIT) | 0.110 | GPL v2 with font exception | https://culmus.sourceforge.io/taamim/TaameyDavidCLM.zip |
+
+The font exception reads: "As a special exception, if you create a document which uses
+this font, and embed this font or unaltered portions of this font into the document, this
+font does not by itself cause the resulting document to be covered by the GNU General
+Public License." The full licence text ships with the app as `assets/fonts/shofar/GNU-GPL`
+and beside every font in the source repository. The editable font sources (FontForge
+`.sfd` files) are in the Culmus archives above and in the Taamey D GitHub repository.

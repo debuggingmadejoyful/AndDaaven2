@@ -33,3 +33,27 @@ flutter:
     - assets/texts/edot_hamizrach/
     - assets/texts/common/
     - assets/images/
+    - assets/fonts/shofar/LICENSE
+    - assets/fonts/keter_yg/LICENSE
+    - assets/fonts/taamey_d/LICENSE
+    - assets/fonts/taamey_david_clm/LICENSE
+    - assets/fonts/shofar/GNU-GPL
+  fonts:
+    - family: Shofar
+      fonts:
+        - asset: assets/fonts/shofar/ShofarRegular.ttf
+        - asset: assets/fonts/shofar/ShofarDemi-Bold.ttf
+          weight: 700
+    - family: KeterYG
+      fonts:
+        - asset: assets/fonts/keter_yg/KeterYG-Medium.ttf
+        - asset: assets/fonts/keter_yg/KeterYG-Bold.ttf
+          weight: 700
+    - family: TaameyD
+      fonts:
+        - asset: assets/fonts/taamey_d/Taamey_D.ttf
+    - family: TaameyDavidCLM
+      fonts:
+        - asset: assets/fonts/taamey_david_clm/TaameyDavidCLM-Medium.ttf
+        - asset: assets/fonts/taamey_david_clm/TaameyDavidCLM-Bold.ttf
+          weight: 700

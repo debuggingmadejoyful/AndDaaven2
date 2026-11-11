@@ -5,6 +5,7 @@ import 'package:davening/data/preferences/preferences_repository.dart';
 import 'package:davening/data/tefilla/nusach.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/ui/preferences/attribution_screen.dart';
+import 'package:davening/ui/theme/hebrew_typeface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -93,6 +94,36 @@ void main() {
     );
   });
 
+  testWidgets('the Hebrew font picker previews each font and persists the choice', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    final preferences = await preferencesWith({'onboarding_done': true});
+    await pumpApp(tester, preferences);
+    await tapDrawerItem(tester, find.text('Preferences'));
+    final row = find.byKey(const ValueKey('pref-hebrew-font'));
+    expect(find.descendant(of: row, matching: find.textContaining('Shofar')), findsOneWidget);
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+
+    for (final font in HebrewFont.values) {
+      final item = find.ancestor(of: find.textContaining(RegExp('^${font.displayName}   ')), matching: find.byType(MenuItemButton));
+      expect(item, findsOneWidget);
+      final label = tester.widget<Text>(find.descendant(of: item, matching: find.byType(Text)).first);
+      final sample = (label.textSpan! as TextSpan).children!.cast<TextSpan>().firstWhere(
+            (span) => span.text == hebrewSample,
+          );
+      expect(sample.style!.fontFamily, font.fontFamily);
+    }
+
+    await tester.tap(find.ancestor(of: find.textContaining('Keter YG'), matching: find.byType(MenuItemButton)));
+    await settleApp(tester);
+    expect(preferences.current.hebrewFont, HebrewFont.keterYg);
+    expect((await SharedPreferences.getInstance()).getString('hebrew_font'), 'KETER_YG');
+    expect(find.descendant(of: row, matching: find.textContaining('Keter YG')), findsOneWidget);
+  });
+
   testWidgets('the text sources entry shows the bundled attribution notes', (tester) async {
     await pumpApp(tester, await preferencesWith({'onboarding_done': true}));
     await tapDrawerItem(tester, find.text('Preferences'));
@@ -103,5 +134,7 @@ void main() {
     expect(find.byType(AttributionScreen), findsOneWidget);
     expect(find.text('Text attribution'), findsOneWidget);
     expect(find.text('Hebrew source versions'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Fonts'), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Fonts'), findsOneWidget);
   });
 }

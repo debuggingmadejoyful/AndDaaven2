@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/liturgy/visible_tefilla.dart';
 import '../../data/preferences/preference_enums.dart';
 import '../../data/tefilla/tefilla.dart';
+import '../theme/hebrew_typeface.dart';
 import 'tefilla_markup.dart';
 
 const double translationScale = 0.75;
@@ -23,6 +24,7 @@ class TefillaTextBlock extends StatelessWidget {
     required this.textSize,
     required this.showTranslation,
     required this.layout,
+    required this.hebrewFont,
     this.bold = false,
     this.instruction = false,
   });
@@ -32,6 +34,7 @@ class TefillaTextBlock extends StatelessWidget {
   final double textSize;
   final bool showTranslation;
   final TranslationLayout layout;
+  final HebrewFont hebrewFont;
   final bool bold;
   final bool instruction;
 
@@ -40,7 +43,8 @@ class TefillaTextBlock extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final muted = scheme.onSurfaceVariant;
     final scale = instruction ? instructionScale : 1.0;
-    final hebrewStyle = _plainStyle(context, textSize * scale, color: instruction ? muted : null)
+    final hebrewStyle = hebrewFont
+        .applyTo(_plainStyle(context, textSize * scale, color: instruction ? muted : null))
         .copyWith(fontWeight: bold ? FontWeight.bold : null);
     final translationStyle = _plainStyle(context, textSize * translationScale * scale, color: muted);
     final translation = en;
@@ -100,12 +104,14 @@ class TefillaInstructionParagraphs extends StatelessWidget {
     required this.textSize,
     required this.showTranslation,
     required this.layout,
+    required this.hebrewFont,
   });
 
   final List<TefillaParagraph> paragraphs;
   final double textSize;
   final bool showTranslation;
   final TranslationLayout layout;
+  final HebrewFont hebrewFont;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -119,6 +125,7 @@ class TefillaInstructionParagraphs extends StatelessWidget {
               textSize: textSize,
               showTranslation: showTranslation,
               layout: layout,
+              hebrewFont: hebrewFont,
               instruction: true,
             ),
         ],
@@ -132,6 +139,7 @@ class TefillaParagraphView extends StatelessWidget {
     required this.textSize,
     required this.showTranslation,
     required this.layout,
+    required this.hebrewFont,
     required this.showInstructions,
   });
 
@@ -139,6 +147,7 @@ class TefillaParagraphView extends StatelessWidget {
   final double textSize;
   final bool showTranslation;
   final TranslationLayout layout;
+  final HebrewFont hebrewFont;
   final bool showInstructions;
 
   @override
@@ -149,6 +158,7 @@ class TefillaParagraphView extends StatelessWidget {
       textSize: textSize,
       showTranslation: showTranslation,
       layout: layout,
+      hebrewFont: hebrewFont,
       bold: paragraph.bold,
     );
     if (!showInstructions || !paragraph.hasAttachedInstructions) return main;
@@ -162,6 +172,7 @@ class TefillaParagraphView extends StatelessWidget {
             textSize: textSize,
             showTranslation: showTranslation,
             layout: layout,
+            hebrewFont: hebrewFont,
           ),
         main,
         if (paragraph.instructionsAfter.isNotEmpty)
@@ -170,6 +181,7 @@ class TefillaParagraphView extends StatelessWidget {
             textSize: textSize,
             showTranslation: showTranslation,
             layout: layout,
+            hebrewFont: hebrewFont,
           ),
       ],
     );
@@ -177,10 +189,11 @@ class TefillaParagraphView extends StatelessWidget {
 }
 
 class TefillaSectionHeader extends StatelessWidget {
-  const TefillaSectionHeader({super.key, required this.section, required this.textSize});
+  const TefillaSectionHeader({super.key, required this.section, required this.textSize, required this.hebrewFont});
 
   final VisibleSection section;
   final double textSize;
+  final HebrewFont hebrewFont;
 
   @override
   Widget build(BuildContext context) {
@@ -195,29 +208,31 @@ class TefillaSectionHeader extends StatelessWidget {
             section.title,
             textAlign: TextAlign.start,
             textDirection: TextDirection.rtl,
-            style: _plainStyle(context, textSize).copyWith(
+            style: hebrewFont.applyTo(_plainStyle(context, textSize)).copyWith(
               decoration: TextDecoration.underline,
               decorationColor: onSurface,
             ),
           ),
         ),
-        if (section.showsOmerBanner) OmerBanner(count: section.omerCount!, hebrew: section.omerCountHebrew),
+        if (section.showsOmerBanner)
+          OmerBanner(count: section.omerCount!, hebrew: section.omerCountHebrew, hebrewFont: hebrewFont),
       ],
     );
   }
 }
 
 class OmerBanner extends StatelessWidget {
-  const OmerBanner({super.key, required this.count, this.hebrew});
+  const OmerBanner({super.key, required this.count, this.hebrew, required this.hebrewFont});
 
   final int count;
   final String? hebrew;
+  final HebrewFont hebrewFont;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final label = StringBuffer('Today is day $count of the Omer');
-    if (hebrew != null && hebrew!.isNotEmpty) label.write(' · $hebrew');
+    final style = _plainStyle(context, 14, color: scheme.onSecondaryContainer).copyWith(fontWeight: FontWeight.bold);
+    final hebrewCount = hebrew;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -225,9 +240,17 @@ class OmerBanner extends StatelessWidget {
         color: scheme.secondaryContainer,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Text(
-        label.toString(),
-        style: _plainStyle(context, 14, color: scheme.onSecondaryContainer).copyWith(fontWeight: FontWeight.bold),
+      child: Text.rich(
+        TextSpan(
+          text: 'Today is day $count of the Omer',
+          children: [
+            if (hebrewCount != null && hebrewCount.isNotEmpty) ...[
+              const TextSpan(text: ' · '),
+              TextSpan(text: hebrewCount, style: hebrewFont.labelStyle(style)),
+            ],
+          ],
+        ),
+        style: style,
       ),
     );
   }

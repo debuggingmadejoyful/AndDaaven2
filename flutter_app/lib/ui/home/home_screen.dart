@@ -5,6 +5,7 @@ import '../../data/providers.dart';
 import '../../data/tefilla/tefilla_type.dart';
 import '../components/app_drawer.dart';
 import '../components/book_glyph.dart';
+import '../components/hebrew_text.dart';
 import '../navigation.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -43,7 +44,7 @@ class HomeScreen extends ConsumerWidget {
               padding: const EdgeInsets.only(top: 12),
               child: Column(
                 children: [
-                  Text(day.hebrewDate, textDirection: TextDirection.rtl, style: theme.textTheme.titleLarge),
+                  HebrewText(day.hebrewDate, style: theme.textTheme.titleLarge),
                   Text(
                     day.parsha.isEmpty ? day.englishDate : '${day.englishDate} · Parashat ${day.parsha}',
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
