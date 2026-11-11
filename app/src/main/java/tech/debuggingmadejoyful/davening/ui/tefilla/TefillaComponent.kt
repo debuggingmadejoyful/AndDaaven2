@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import tech.debuggingmadejoyful.davening.data.liturgy.LiturgyRuling
 import tech.debuggingmadejoyful.davening.data.preferences.TranslationLayout
 import tech.debuggingmadejoyful.davening.data.tefilla.Tefilla
 
@@ -22,7 +23,8 @@ fun TefillaComponent(
     listState: LazyListState,
     fontSize: Float,
     showTranslation: Boolean = true,
-    translationLayout: TranslationLayout = TranslationLayout.BELOW
+    translationLayout: TranslationLayout = TranslationLayout.BELOW,
+    ruling: LiturgyRuling? = null
 ) {
     LazyColumn(
         state = listState,
@@ -38,7 +40,8 @@ fun TefillaComponent(
                     tefilla.sections[it],
                     fontSize,
                     showTranslation,
-                    translationLayout
+                    translationLayout,
+                    ruling
                 )
             }
         )

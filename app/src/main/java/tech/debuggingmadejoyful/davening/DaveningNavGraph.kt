@@ -58,6 +58,8 @@ fun DaveningNavGraph(
             val tefillaViewModel: TefillaViewModel = viewModel(
                 factory = TefillaViewModel.provideFactory(
                     tefillaRepository = tefillaRepository,
+                    jewishDateProvider = jewishDateProvider,
+                    preferencesRepository = preferencesRepository,
                     tefillaType = tefillaUri.tefillaType)
                 )
             TefillaRoute(

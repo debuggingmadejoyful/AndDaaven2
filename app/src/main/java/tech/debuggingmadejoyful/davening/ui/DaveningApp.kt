@@ -27,6 +27,7 @@ import tech.debuggingmadejoyful.davening.data.calendar.LiturgicalDay
 import tech.debuggingmadejoyful.davening.data.calendar.LocationRepository
 import tech.debuggingmadejoyful.davening.data.preferences.PreferencesRepository
 import tech.debuggingmadejoyful.davening.data.preferences.TextSettings
+import tech.debuggingmadejoyful.davening.data.preferences.TextSource
 import tech.debuggingmadejoyful.davening.data.preferences.TranslationLayout
 import tech.debuggingmadejoyful.davening.data.sefaria.SefariaTefillaRepository
 import tech.debuggingmadejoyful.davening.data.tefilla.TefillaRepository
@@ -72,6 +73,10 @@ fun  DaveningApp (
         val liturgicalDay by jewishDateProvider.today
             .collectAsStateWithLifecycle<LiturgicalDay?>(initialValue = null)
 
+        // The drawer offers fast-day Mincha only for the built-in source.
+        val textSource by preferencesRepository.textSource
+            .collectAsStateWithLifecycle(TextSource.BUILT_IN)
+
         ModalNavigationDrawer(
             drawerContent = {
                 AppDrawer(
@@ -79,6 +84,7 @@ fun  DaveningApp (
                     currentDestination = currentDestination,
                     currentTefilla = currentTefilla,
                     hebrewDate = liturgicalDay?.hebrewDate,
+                    textSource = textSource,
                     navigateToHome = navigationActions.navigateToHome,
                     navigateToTefilla = navigationActions.navigateToTefilla,
                     navigateToZmanim = navigationActions.navigateToZmanim,

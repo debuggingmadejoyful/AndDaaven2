@@ -10,7 +10,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tech.debuggingmadejoyful.davening.data.calendar.IsraelMode
+import tech.debuggingmadejoyful.davening.data.liturgy.ConditionOverride
+import tech.debuggingmadejoyful.davening.data.liturgy.LiturgySettings
+import tech.debuggingmadejoyful.davening.data.liturgy.RainOverride
 import tech.debuggingmadejoyful.davening.data.preferences.PreferencesRepository
+import tech.debuggingmadejoyful.davening.data.tefilla.TefillaCondition
 import tech.debuggingmadejoyful.davening.data.preferences.TextSettings
 import tech.debuggingmadejoyful.davening.data.preferences.TextSource
 import tech.debuggingmadejoyful.davening.data.preferences.TranslationLayout
@@ -30,7 +34,9 @@ data class PreferencesUiState(
     val translationOptionsError: Boolean = false,
     val israelMode: IsraelMode = IsraelMode.AUTO,
     /** CityPreset enum name; "" = use the device location. */
-    val manualCity: String = ""
+    val manualCity: String = "",
+    /** Advanced smart-insertion settings (master switch + overrides). */
+    val liturgySettings: LiturgySettings = LiturgySettings()
 )
 
 class PreferencesViewModel(
@@ -90,6 +96,11 @@ class PreferencesViewModel(
                 _uiState.update { it.copy(manualCity = city) }
             }
         }
+        viewModelScope.launch {
+            preferencesRepository.liturgySettings.collect { settings ->
+                _uiState.update { it.copy(liturgySettings = settings) }
+            }
+        }
     }
 
     fun updateTheme(theme: String) {
@@ -131,6 +142,18 @@ class PreferencesViewModel(
 
     fun updateManualCity(cityName: String) {
         viewModelScope.launch { preferencesRepository.saveManualCity(cityName) }
+    }
+
+    fun updateSmartInsertions(enabled: Boolean) {
+        viewModelScope.launch { preferencesRepository.saveSmartInsertions(enabled) }
+    }
+
+    fun updateRainOverride(override: RainOverride) {
+        viewModelScope.launch { preferencesRepository.saveRainOverride(override) }
+    }
+
+    fun updateConditionOverride(condition: TefillaCondition, override: ConditionOverride) {
+        viewModelScope.launch { preferencesRepository.saveConditionOverride(condition, override) }
     }
 
     /** Fetches the translation picker's entries from Sefaria; needs a connection. */

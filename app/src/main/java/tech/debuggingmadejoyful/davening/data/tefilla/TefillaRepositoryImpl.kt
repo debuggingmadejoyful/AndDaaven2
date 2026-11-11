@@ -50,27 +50,44 @@ class TefillaRepositoryImpl(private val applicationContext: Context) : TefillaRe
         }
 
     companion object {
+        // A leading {{CONDITION_NAME}} marker on a section-name or paragraph line.
+        // Android's ICU regex (unlike the JVM's) rejects unescaped closing braces.
+        private val CONDITION_MARKER = Regex("""^\{\{([A-Z_]+)\}\}""")
+
         /**
          * Sections are separated by a vertical tab; the first line of a section is its name.
          * A separator followed by a blank line continues the previous section. Assets use
          * CRLF line endings, so every line must be trimmed before it is inspected.
+         * A line may start with a `{{CONDITION}}` marker (see [TefillaCondition]) tagging
+         * that paragraph — or, on the name line, the whole section — as day-dependent.
          */
         fun parseSections(rawText: String): List<TefillaSection> {
             val sections: MutableList<TefillaSection> = mutableListOf()
             for (rawSection in rawText.split('\u000b')) {
                 val lines = rawSection.split("\n").map { it.trim() }
-                val name = lines.first()
+                val (sectionCondition, name) = extractCondition(lines.first())
                 val paragraphs = lines.drop(1)
                     .filter { it.isNotEmpty() }
-                    .map { TefillaSectionParagraph(text = it) }
+                    .map { line ->
+                        val (condition, text) = extractCondition(line)
+                        TefillaSectionParagraph(text = text, condition = condition)
+                    }
+                    .filter { it.text.isNotEmpty() }
                 if (name.isNotEmpty()) {
-                    sections.add(TefillaSection(name, paragraphs))
+                    sections.add(TefillaSection(name, paragraphs, condition = sectionCondition))
                 } else if (sections.isNotEmpty()) {
                     val previous = sections.removeAt(sections.lastIndex)
                     sections.add(previous.copy(paragraphs = previous.paragraphs + paragraphs))
                 }
             }
             return sections
+        }
+
+        /** Splits an optional leading {{CONDITION}} marker off a line. Unknown names are stripped. */
+        fun extractCondition(line: String): Pair<TefillaCondition?, String> {
+            val match = CONDITION_MARKER.find(line) ?: return null to line
+            val condition = TefillaCondition.entries.firstOrNull { it.name == match.groupValues[1] }
+            return condition to line.removePrefix(match.value).trim()
         }
     }
 }

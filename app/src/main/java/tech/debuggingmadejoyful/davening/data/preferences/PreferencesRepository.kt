@@ -10,7 +10,11 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import tech.debuggingmadejoyful.davening.data.calendar.IsraelMode
+import tech.debuggingmadejoyful.davening.data.liturgy.ConditionOverride
+import tech.debuggingmadejoyful.davening.data.liturgy.LiturgySettings
+import tech.debuggingmadejoyful.davening.data.liturgy.RainOverride
 import tech.debuggingmadejoyful.davening.data.sefaria.Nusach
+import tech.debuggingmadejoyful.davening.data.tefilla.TefillaCondition
 
 /** Where tefilla text comes from: the bundled assets or the Sefaria library. */
 enum class TextSource { BUILT_IN, SEFARIA }
@@ -43,6 +47,24 @@ class PreferencesRepository(private val dataStore: DataStore<Preferences>) {
         val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
         val ISRAEL_MODE = stringPreferencesKey("israel_mode")
         val MANUAL_CITY = stringPreferencesKey("manual_city")
+        val SMART_INSERTIONS = booleanPreferencesKey("smart_insertions")
+        val RAIN_OVERRIDE = stringPreferencesKey("rain_override")
+        // "CONDITION=SHOW;CONDITION2=HIDE" — AUTO entries are simply absent.
+        val CONDITION_OVERRIDES = stringPreferencesKey("condition_overrides")
+
+        fun parseConditionOverrides(encoded: String): Map<TefillaCondition, ConditionOverride> =
+            encoded.split(';').mapNotNull { entry ->
+                val (name, value) = entry.split('=').takeIf { it.size == 2 } ?: return@mapNotNull null
+                val condition = TefillaCondition.entries.firstOrNull { it.name == name }
+                    ?: return@mapNotNull null
+                val override = ConditionOverride.entries.firstOrNull { it.name == value }
+                    ?: return@mapNotNull null
+                condition to override
+            }.toMap()
+
+        fun encodeConditionOverrides(overrides: Map<TefillaCondition, ConditionOverride>): String =
+            overrides.filterValues { it != ConditionOverride.AUTO }
+                .entries.joinToString(";") { (condition, override) -> "${condition.name}=${override.name}" }
     }
 
     val currentTheme: Flow<String> =
@@ -164,6 +186,38 @@ class PreferencesRepository(private val dataStore: DataStore<Preferences>) {
     suspend fun saveManualCity(cityName: String) {
         dataStore.edit { preferences ->
             preferences[MANUAL_CITY] = cityName
+        }
+    }
+
+    /** The Advanced smart-insertion settings, combined for the LiturgyEngine. */
+    val liturgySettings: Flow<LiturgySettings> =
+        dataStore.data.map { preferences ->
+            LiturgySettings(
+                enabled = preferences[SMART_INSERTIONS] ?: true,
+                rainOverride = RainOverride.entries.firstOrNull {
+                    it.name == preferences[RAIN_OVERRIDE]
+                } ?: RainOverride.AUTO,
+                conditionOverrides = parseConditionOverrides(preferences[CONDITION_OVERRIDES] ?: "")
+            )
+        }
+
+    suspend fun saveSmartInsertions(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[SMART_INSERTIONS] = enabled
+        }
+    }
+
+    suspend fun saveRainOverride(override: RainOverride) {
+        dataStore.edit { preferences ->
+            preferences[RAIN_OVERRIDE] = override.name
+        }
+    }
+
+    suspend fun saveConditionOverride(condition: TefillaCondition, override: ConditionOverride) {
+        dataStore.edit { preferences ->
+            val current = parseConditionOverrides(preferences[CONDITION_OVERRIDES] ?: "")
+            preferences[CONDITION_OVERRIDES] =
+                encodeConditionOverrides(current + (condition to override))
         }
     }
 

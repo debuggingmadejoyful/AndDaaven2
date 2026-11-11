@@ -30,9 +30,12 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tech.debuggingmadejoyful.davening.data.calendar.CityPreset
 import tech.debuggingmadejoyful.davening.data.calendar.IsraelMode
+import tech.debuggingmadejoyful.davening.data.liturgy.ConditionOverride
+import tech.debuggingmadejoyful.davening.data.liturgy.RainOverride
 import tech.debuggingmadejoyful.davening.data.preferences.TextSource
 import tech.debuggingmadejoyful.davening.data.preferences.TranslationLayout
 import tech.debuggingmadejoyful.davening.data.sefaria.Nusach
+import tech.debuggingmadejoyful.davening.data.tefilla.TefillaCondition
 
 @Composable
 fun PreferencesScreen(
@@ -142,6 +145,106 @@ fun PreferencesScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp)
             )
+
+            Text("Advanced", fontSize = 20.sp, modifier = Modifier.padding(top = 24.dp))
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Smart insertions")
+                Spacer(Modifier.weight(1f))
+                Switch(
+                    checked = uiState.liturgySettings.enabled,
+                    onCheckedChange = { preferencesViewModel.updateSmartInsertions(it) }
+                )
+            }
+            Text(
+                "Highlights the day-dependent insertions said today (Ya'aleh V'Yavo, " +
+                    "Al HaNissim, rain texts, Tachanun…) and dims the ones that are not. " +
+                    "The Israel/diaspora setting above also affects these rules.",
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            if (uiState.liturgySettings.enabled) {
+                Text("Rain texts", fontSize = 16.sp, modifier = Modifier.padding(top = 8.dp))
+                PreferenceDropdownRow(
+                    value = uiState.liturgySettings.rainOverride.displayName,
+                    options = RainOverride.entries.map { it.displayName to it },
+                    onSelected = { preferencesViewModel.updateRainOverride(it) }
+                )
+
+                Text(
+                    "Per-insertion override",
+                    fontSize = 16.sp,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+                TefillaCondition.entries.forEach { condition ->
+                    ConditionOverrideRow(
+                        condition = condition,
+                        value = uiState.liturgySettings.conditionOverrides[condition]
+                            ?: ConditionOverride.AUTO,
+                        onSelected = { preferencesViewModel.updateConditionOverride(condition, it) }
+                    )
+                }
+                Text(
+                    "\"Always said\" highlights an insertion every day; \"Never said\" always " +
+                        "dims it. Use these if a rule ever disagrees with your community's custom.",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ConditionOverrideRow(
+    condition: TefillaCondition,
+    value: ConditionOverride,
+    onSelected: (ConditionOverride) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable { expanded = true }
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(condition.displayName, fontSize = 14.sp)
+        Spacer(Modifier.weight(1f))
+        Box {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    value.displayName,
+                    fontSize = 14.sp,
+                    color = if (value == ConditionOverride.AUTO)
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    else MaterialTheme.colorScheme.primary
+                )
+                Icon(
+                    imageVector = Icons.Filled.ArrowDropDown,
+                    contentDescription = "Drop down arrow"
+                )
+            }
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false }
+            ) {
+                ConditionOverride.entries.forEach { option ->
+                    DropdownMenuItem(
+                        text = { Text(option.displayName) },
+                        onClick = {
+                            onSelected(option)
+                            expanded = false
+                        }
+                    )
+                }
+            }
         }
     }
 }

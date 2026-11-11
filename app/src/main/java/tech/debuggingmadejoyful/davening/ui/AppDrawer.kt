@@ -39,6 +39,7 @@ import tech.debuggingmadejoyful.davening.DaveningDestinations
 import tech.debuggingmadejoyful.davening.R
 import tech.debuggingmadejoyful.davening.R.array.TefillaNameEnum
 import tech.debuggingmadejoyful.davening.TefillaUri
+import tech.debuggingmadejoyful.davening.data.preferences.TextSource
 import tech.debuggingmadejoyful.davening.ui.theme.DaveningTheme
 import tech.debuggingmadejoyful.davening.data.tefilla.TefillaType
 
@@ -49,6 +50,7 @@ fun AppDrawer(
     modifier: Modifier = Modifier,
     currentTefilla: TefillaType? = null,
     hebrewDate: String? = null,
+    textSource: TextSource = TextSource.BUILT_IN,
     navigateToHome: () -> Unit,
     navigateToTefilla: (TefillaType) -> Unit,
     navigateToZmanim: () -> Unit = {},
@@ -77,16 +79,24 @@ fun AppDrawer(
 
         for ((index, tefilla) in stringArrayResource(R.array.TefillaNameEnglish).withIndex()) {
             val tefillaType = TefillaType.valueOf(tefillaNamesEnum[index])
-            NavigationDrawerItem(
-                label = { Row {
-                    Text(tefilla)
-                    Spacer(Modifier.weight(4f))
-                    Text(tefillaNamesHebrew[index], style = TextStyle(textDirection = TextDirection.Rtl))
-                } },
-                selected = currentDestination?.hasRoute<TefillaUri>() == true && currentTefilla == tefillaType,
-                onClick = { navigateToTefilla(tefillaType); closeDrawer() },
-                modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-            )
+            // Fast-day Mincha exists only as built-in text (Sefaria lacks it) — offer it
+            // only when the built-in source is selected; regular Mincha carries the
+            // fast-day insertions (Aneinu etc.) via the liturgy conditions anyway.
+            // NB: must be an `if` around the item, not a `continue` — skipping composable
+            // calls with continue/break breaks Compose's group balancing at runtime.
+            val hidden = tefillaType == TefillaType.MINCHA_FAST && textSource != TextSource.BUILT_IN
+            if (!hidden) {
+                NavigationDrawerItem(
+                    label = { Row {
+                        Text(tefilla)
+                        Spacer(Modifier.weight(4f))
+                        Text(tefillaNamesHebrew[index], style = TextStyle(textDirection = TextDirection.Rtl))
+                    } },
+                    selected = currentDestination?.hasRoute<TefillaUri>() == true && currentTefilla == tefillaType,
+                    onClick = { navigateToTefilla(tefillaType); closeDrawer() },
+                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+                )
+            }
         }
         NavigationDrawerItem(
             label = { Text(stringResource(id = R.string.zmanim_title)) },

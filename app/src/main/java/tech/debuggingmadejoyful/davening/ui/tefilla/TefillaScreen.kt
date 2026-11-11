@@ -136,7 +136,8 @@ fun TefillaScreen(
                             listState,
                             zoom,
                             showTranslation = showTranslation,
-                            translationLayout = translationLayout
+                            translationLayout = translationLayout,
+                            ruling = uiState.ruling
                         )
                     }
                 }

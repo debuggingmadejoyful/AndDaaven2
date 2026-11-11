@@ -16,6 +16,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import tech.debuggingmadejoyful.davening.data.liturgy.SefariaConditionTagger
 import tech.debuggingmadejoyful.davening.data.tefilla.Result
 import tech.debuggingmadejoyful.davening.data.tefilla.Tefilla
 import tech.debuggingmadejoyful.davening.data.tefilla.TefillaSection
@@ -242,14 +243,18 @@ class SefariaTefillaRepository(
 
 private fun CachedTefilla.toTefilla(nusach: Nusach) = Tefilla(
     tefillaName = tefillaName,
-    sections = sections.map { section ->
-        TefillaSection(
-            sectionName = section.name,
-            paragraphs = section.paragraphs.map {
-                TefillaSectionParagraph(text = it.text, translation = it.translation, isHtml = true)
-            }
-        )
-    },
+    // Conditions are tagged at load time (not cached), so heuristic improvements
+    // apply without re-downloading.
+    sections = SefariaConditionTagger.tag(
+        sections.map { section ->
+            TefillaSection(
+                sectionName = section.name,
+                paragraphs = section.paragraphs.map {
+                    TefillaSectionParagraph(text = it.text, translation = it.translation, isHtml = true)
+                }
+            )
+        }
+    ),
     sourceDescription = buildString {
         append("Sefaria · Nusach ${nusach.displayName}")
         if (hebrewVersionTitle.isNotEmpty()) append(" · ").append(hebrewVersionTitle)

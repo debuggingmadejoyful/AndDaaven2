@@ -87,32 +87,56 @@ The foundation everything else builds on. Add the calendar/zmanim engine and the
 
 ## Session 2 — Day-dependent liturgy logic (THE flagship gap)
 
-**Status: not started** · Depends on Session 1.
+**Status: done (2026-07-12)** · Depends on Session 1.
 
 Automatically surface/suppress calendar-dependent insertions so the user never needs to
 know what today requires. This is the single feature that separates a "text reader" from
 a "siddur app" in this market.
 
-- [ ] Content model: add conditional markers to the section/paragraph model
+- [x] Content model: add conditional markers to the section/paragraph model
       (`Tefilla`/`TefillaSection`/`TefillaSectionParagraph`). Suggested: an optional
       `condition` tag per paragraph/section (e.g. `YAALEH_VEYAVO`, `AL_HANISSIM_CHANUKA`,
       `MASHIV_HARUACH`, `VTEN_TAL_UMATAR`, `TACHANUN`, `OMER`). Built-in assets need a
       marker syntax in the `.utf8` format (extend the parser + `TefillaParserTest`);
       Sefaria texts need heuristic tagging by node/section title.
-- [ ] Rules engine: pure Kotlin, driven by `JewishDateProvider` + KosherJava predicates,
+      *Done: `TefillaCondition` enum (19 conditions — the suggested six plus
+      AL_HANISSIM/-PURIM, MORID_HATAL, VTEN_BRACHA, VEHU_RACHUM, AVINU_MALKENU,
+      ASERET_YEMEI_TESHUVA, FAST_DAY, HALLEL, ROSH_CHODESH, CHOL_HAMOED, SUKKOT,
+      LEDAVID); `condition` field on both section and paragraph (paragraph wins).
+      Marker syntax: a leading `{{NAME}}` on a paragraph line, or right after the
+      vertical-tab on a section-name line; unknown names are stripped harmlessly.
+      The assets already contained every insertion as its own instruction-prefixed
+      paragraph — 83 markers were added, plus two line splits: Mashiv HaRuach out of
+      the Gevurot line and V'Ten Bracha/V'Ten Tal U'Matar out of Barech Aleinu.
+      Sefaria texts are tagged at load time (not cached) by `SefariaConditionTagger`
+      (normalises away HTML/nikud; conservative — only paragraphs that ARE the
+      insertion are tagged, so a full blessing is never dimmed by mistake).*
+- [x] Rules engine: pure Kotlin, driven by `JewishDateProvider` + KosherJava predicates,
       unit-tested against known dates (Rosh Chodesh, Chanukah, Omer, Dec 4/5 + Cheshvan 7
       for V'Ten Tal, Israel vs diaspora differences).
-- [ ] Rendering: start with **highlight/dim, not hide** (ArtScroll highlights Ya'aleh
-      V'Yavo during Chol Hamoed). Applicable insertions get emphasis + an inline "said
-      today" chip; inapplicable ones are dimmed with a "not said today" note. Full
-      show/hide can come later once trust is established. Bold recently-switched rain
-      text for 30 days (SiddurApp does this — helps people in the 30-day repetition window).
-- [ ] Sefirat HaOmer: show today's count during the Omer (text exists in the Chabad
-      siddur node; for other nusachim compute the count from KosherJava).
-- [ ] Overrides (decision #3): "Advanced" section in Preferences — force Israel/diaspora,
-      force tal/geshem state, per-insertion force show/hide, master "disable smart
-      insertions" switch. Competitor changelogs show years of insertion bugfixes; the
-      escape hatch is what builds trust.
+      *Done: `data/liturgy/LiturgyEngine` over KosherJava `TefilaRules` (which already
+      ships isYaalehVeyavoRecited/isAlHanissimRecited/tachanun shacharis+mincha/rain/
+      hallel). Tachanun is evaluated per service (Mincha uses the erev-aware rule;
+      Maariv never). 18 tests in `LiturgyEngineTest` cover all the named cases plus
+      overrides, fast days, Elul L'David and the recently-switched window.*
+- [x] Rendering: start with **highlight/dim, not hide**. Applicable insertions get
+      emphasis + an inline "said today" chip; inapplicable ones are dimmed with a
+      "not said today" note. Bold recently-switched rain text for 30 days.
+      *Done: tinted secondaryContainer background + "✓ … — said today" chip vs. 0.45
+      alpha + "not said today" chip, at both paragraph and section level; rain texts
+      render bold for 30 days after each seasonal switch (both switch dates handled).*
+- [x] Sefirat HaOmer: show today's count during the Omer.
+      *Done: computed from KosherJava for any source — an OMER-tagged section shows a
+      "Today is day N of the Omer · <Hebrew count>" banner (maariv's ספירת העומר
+      section is tagged; Sefaria omer sections are tagged heuristically).*
+- [x] Overrides (decision #3): "Advanced" section in Preferences.
+      *Done: master "Smart insertions" switch, rain-text override (auto/winter/summer,
+      drives both Mashiv HaRuach and V'Ten Tal pairs), and per-insertion
+      Auto/Always said/Never said dropdowns for all 19 conditions. Deviation: the
+      force-Israel/diaspora pin already shipped in Session 1 under "Location &
+      calendar" and stays there (the Advanced section points at it) rather than being
+      duplicated. Settings live in DataStore (`smart_insertions`, `rain_override`,
+      `condition_overrides`) and re-rule the open tefilla live.*
 
 ## Session 3 — Nusach Ari (Chabad) via Sefaria
 
