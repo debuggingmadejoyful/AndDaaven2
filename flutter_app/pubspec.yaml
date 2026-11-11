@@ -1,0 +1,34 @@
+name: davening
+description: "Davening Made Joyful - Siddur"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.5.0
+  shared_preferences: ^2.5.6
+  kosher_dart: ^2.0.20
+  geolocator: ^14.1.2
+  timezone: ^0.11.2
+  flutter_svg: ^2.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  fake_async: ^1.3.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/texts/
+    - assets/texts/ashkenaz/
+    - assets/texts/sefard/
+    - assets/texts/edot_hamizrach/
+    - assets/texts/common/
+    - assets/images/

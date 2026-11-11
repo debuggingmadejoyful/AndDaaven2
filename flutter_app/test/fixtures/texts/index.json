@@ -1,0 +1,27 @@
+{
+  "nusachim": [
+    {
+      "id": "ashkenaz",
+      "name": "Ashkenaz",
+      "tefillot": {
+        "SHACHARIT": "ashkenaz/shacharit.json",
+        "MINCHA": "ashkenaz/mincha.json",
+        "KIDDUSH_LEVANA": "common/kiddush_levana.json",
+        "UNKNOWN_TEFILLA": "ashkenaz/unknown.json"
+      }
+    },
+    {
+      "id": "sefard",
+      "name": "Sefard",
+      "tefillot": {
+        "SHACHARIT": "sefard/shacharit.json",
+        "KIDDUSH_LEVANA": "common/kiddush_levana.json"
+      }
+    },
+    {
+      "id": "nusach_from_the_future",
+      "name": "Future",
+      "tefillot": {}
+    }
+  ]
+}

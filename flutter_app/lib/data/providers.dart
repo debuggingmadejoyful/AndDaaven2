@@ -1,0 +1,171 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'calendar/davening_location.dart';
+import 'calendar/israel_mode.dart';
+import 'calendar/jewish_date_provider.dart';
+import 'calendar/location_repository.dart';
+import 'calendar/zmanim_calculator.dart';
+import 'liturgy/liturgy_engine.dart';
+import 'liturgy/visible_tefilla.dart';
+import 'preferences/app_preferences.dart';
+import 'preferences/preference_enums.dart';
+import 'preferences/preferences_repository.dart';
+import 'tefilla/nusach.dart';
+import 'tefilla/tefilla.dart';
+import 'tefilla/tefilla_condition.dart';
+import 'tefilla/tefilla_repository.dart';
+import 'tefilla/tefilla_type.dart';
+
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+final preferencesRepositoryProvider = Provider<PreferencesRepository>(
+  (ref) => throw UnimplementedError('Override preferencesRepositoryProvider with PreferencesRepository.load()'),
+);
+
+final tefillaRepositoryProvider = Provider<TefillaRepository>((ref) => TefillaRepository());
+
+final locationRepositoryProvider = Provider<LocationRepository>((ref) => const LocationRepository());
+
+final jewishDateProviderProvider = Provider<JewishDateProvider>(
+  (ref) => JewishDateProvider(clock: ref.watch(clockProvider)),
+);
+
+class PreferencesNotifier extends Notifier<AppPreferences> {
+  PreferencesRepository get _repository => ref.read(preferencesRepositoryProvider);
+
+  @override
+  AppPreferences build() {
+    final repository = ref.watch(preferencesRepositoryProvider);
+    final subscription = repository.changes.listen((next) => state = next);
+    ref.onDispose(subscription.cancel);
+    return repository.current;
+  }
+
+  Future<void> setThemeMode(AppThemeMode mode) async {
+    await _repository.setThemeMode(mode);
+    state = _repository.current;
+  }
+
+  Future<void> setTextSize(double size) async {
+    await _repository.setTextSize(size);
+    state = _repository.current;
+  }
+
+  Future<void> setNusach(Nusach nusach) async {
+    await _repository.setNusach(nusach);
+    state = _repository.current;
+  }
+
+  Future<void> setShowTranslation(bool show) async {
+    await _repository.setShowTranslation(show);
+    state = _repository.current;
+  }
+
+  Future<void> setTranslationLayout(TranslationLayout layout) async {
+    await _repository.setTranslationLayout(layout);
+    state = _repository.current;
+  }
+
+  Future<void> setShowInstructions(bool show) async {
+    await _repository.setShowInstructions(show);
+    state = _repository.current;
+  }
+
+  Future<void> setOnboardingDone() async {
+    await _repository.setOnboardingDone();
+    state = _repository.current;
+  }
+
+  Future<void> setManualCityId(String cityId) async {
+    await _repository.setManualCityId(cityId);
+    state = _repository.current;
+  }
+
+  Future<void> setIsraelMode(IsraelMode mode) async {
+    await _repository.setIsraelMode(mode);
+    state = _repository.current;
+  }
+
+  Future<void> setSmartInsertions(bool enabled) async {
+    await _repository.setSmartInsertions(enabled);
+    state = _repository.current;
+  }
+
+  Future<void> setRainOverride(RainOverride override) async {
+    await _repository.setRainOverride(override);
+    state = _repository.current;
+  }
+
+  Future<void> setConditionOverride(TefillaCondition condition, ConditionOverride override) async {
+    await _repository.setConditionOverride(condition, override);
+    state = _repository.current;
+  }
+}
+
+final preferencesProvider = NotifierProvider<PreferencesNotifier, AppPreferences>(PreferencesNotifier.new);
+
+final liturgySettingsProvider = Provider<LiturgySettings>(
+  (ref) => ref.watch(preferencesProvider.select((preferences) => preferences.liturgySettings)),
+);
+
+class LocationRefreshNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void refresh() => state++;
+}
+
+final locationRefreshProvider = NotifierProvider<LocationRefreshNotifier, int>(LocationRefreshNotifier.new);
+
+final locationProvider = FutureProvider<DaveningLocation?>((ref) {
+  ref.watch(locationRefreshProvider);
+  final cityId = ref.watch(preferencesProvider.select((preferences) => preferences.manualCityId));
+  return ref.watch(locationRepositoryProvider).resolve(cityId);
+});
+
+final locationPermissionProvider = FutureProvider<bool>((ref) {
+  ref.watch(locationRefreshProvider);
+  return ref.watch(locationRepositoryProvider).hasLocationPermission();
+});
+
+final liturgicalDayProvider = StreamProvider<LiturgicalDay>((ref) async* {
+  final mode = ref.watch(preferencesProvider.select((preferences) => preferences.israelMode));
+  final dates = ref.watch(jewishDateProviderProvider);
+  final location = await ref.watch(locationProvider.future);
+  yield* dates.watch(location, mode);
+});
+
+final zmanimProvider = FutureProvider<ZmanimTable?>((ref) async {
+  final day = await ref.watch(liturgicalDayProvider.future);
+  final location = day.location;
+  if (location == null) return null;
+  return ZmanimCalculator.tableFor(location, ref.read(clockProvider)());
+});
+
+final tefillaIndexProvider = FutureProvider<TefillaIndex>((ref) => ref.watch(tefillaRepositoryProvider).index());
+
+final availableTefillotProvider = FutureProvider<List<TefillaType>>((ref) async {
+  final nusach = ref.watch(preferencesProvider.select((preferences) => preferences.nusach));
+  final index = await ref.watch(tefillaIndexProvider.future);
+  return index.typesFor(nusach);
+});
+
+final tefillaProvider = FutureProvider.family<Tefilla, TefillaType>((ref, type) {
+  final nusach = ref.watch(preferencesProvider.select((preferences) => preferences.nusach));
+  return ref.watch(tefillaRepositoryProvider).load(type, nusach);
+});
+
+final rulingProvider = FutureProvider.family<LiturgyRuling?, TefillaType>((ref, type) async {
+  final settings = ref.watch(liturgySettingsProvider);
+  if (!settings.enabled) return null;
+  final day = await ref.watch(liturgicalDayProvider.future);
+  return LiturgyEngine.evaluateDay(type, day, settings);
+});
+
+final visibleTefillaProvider = FutureProvider.family<VisibleTefilla, TefillaType>((ref, type) async {
+  final tefilla = await ref.watch(tefillaProvider(type).future);
+  final ruling = await ref.watch(rulingProvider(type).future);
+  return buildVisibleTefilla(tefilla, ruling);
+});

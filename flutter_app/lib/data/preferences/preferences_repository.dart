@@ -1,0 +1,159 @@
+import 'dart:async';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../calendar/israel_mode.dart';
+import '../liturgy/liturgy_engine.dart';
+import '../tefilla/nusach.dart';
+import '../tefilla/tefilla_condition.dart';
+import 'app_preferences.dart';
+import 'preference_enums.dart';
+
+abstract final class PreferenceKeys {
+  static const String theme = 'dark_light_theme';
+  static const String textSize = 'text_size';
+  static const String nusach = 'nusach';
+  static const String showTranslation = 'show_translation';
+  static const String translationLayout = 'translation_layout';
+  static const String showInstructions = 'show_instructions';
+  static const String onboardingDone = 'onboarding_done';
+  static const String manualCity = 'manual_city';
+  static const String israelMode = 'israel_mode';
+  static const String smartInsertions = 'smart_insertions';
+  static const String rainOverride = 'rain_override';
+  static const String conditionOverrides = 'condition_overrides';
+}
+
+class PreferencesRepository {
+  PreferencesRepository(this._preferences) : _current = read(_preferences);
+
+  static Future<PreferencesRepository> load() async =>
+      PreferencesRepository(await SharedPreferences.getInstance());
+
+  final SharedPreferences _preferences;
+  final StreamController<AppPreferences> _changes = StreamController<AppPreferences>.broadcast();
+  AppPreferences _current;
+
+  AppPreferences get current => _current;
+
+  Stream<AppPreferences> get changes => _changes.stream;
+
+  Future<void> dispose() => _changes.close();
+
+  static AppPreferences read(SharedPreferences preferences) {
+    const defaults = AppPreferences();
+    final textSize = preferences.getDouble(PreferenceKeys.textSize) ?? defaults.textSize;
+    return AppPreferences(
+      themeMode: AppThemeMode.fromKey(preferences.getString(PreferenceKeys.theme)),
+      textSize: clampTextSize(textSize),
+      nusach: Nusach.fromId(preferences.getString(PreferenceKeys.nusach)) ?? defaults.nusach,
+      showTranslation: preferences.getBool(PreferenceKeys.showTranslation) ?? defaults.showTranslation,
+      translationLayout: TranslationLayout.fromKey(preferences.getString(PreferenceKeys.translationLayout)),
+      showInstructions: preferences.getBool(PreferenceKeys.showInstructions) ?? defaults.showInstructions,
+      onboardingDone: preferences.getBool(PreferenceKeys.onboardingDone) ?? defaults.onboardingDone,
+      manualCityId: preferences.getString(PreferenceKeys.manualCity) ?? defaults.manualCityId,
+      israelMode: IsraelMode.fromKey(preferences.getString(PreferenceKeys.israelMode)),
+      smartInsertions: preferences.getBool(PreferenceKeys.smartInsertions) ?? defaults.smartInsertions,
+      rainOverride: RainOverride.fromKey(preferences.getString(PreferenceKeys.rainOverride)),
+      conditionOverrides: parseConditionOverrides(preferences.getString(PreferenceKeys.conditionOverrides) ?? ''),
+    );
+  }
+
+  static double clampTextSize(double size) {
+    if (size.isNaN) return AppPreferences.defaultTextSize;
+    if (size < AppPreferences.minTextSize) return AppPreferences.minTextSize;
+    if (size > AppPreferences.maxTextSize) return AppPreferences.maxTextSize;
+    return size;
+  }
+
+  static Map<TefillaCondition, ConditionOverride> parseConditionOverrides(String encoded) {
+    final result = <TefillaCondition, ConditionOverride>{};
+    for (final entry in encoded.split(';')) {
+      final parts = entry.split('=');
+      if (parts.length != 2) continue;
+      final condition = TefillaCondition.fromKey(parts[0]);
+      final override = ConditionOverride.fromKey(parts[1]);
+      if (condition == null || override == null) continue;
+      result[condition] = override;
+    }
+    return Map.unmodifiable(result);
+  }
+
+  static String encodeConditionOverrides(Map<TefillaCondition, ConditionOverride> overrides) => [
+        for (final condition in TefillaCondition.values)
+          if (overrides[condition] != null && overrides[condition] != ConditionOverride.auto)
+            '${condition.key}=${overrides[condition]!.key}',
+      ].join(';');
+
+  void _emit(AppPreferences next) {
+    _current = next;
+    if (!_changes.isClosed) _changes.add(next);
+  }
+
+  Future<void> setThemeMode(AppThemeMode mode) async {
+    await _preferences.setString(PreferenceKeys.theme, mode.key);
+    _emit(_current.copyWith(themeMode: mode));
+  }
+
+  Future<void> setTextSize(double size) async {
+    final clamped = clampTextSize(size);
+    await _preferences.setDouble(PreferenceKeys.textSize, clamped);
+    _emit(_current.copyWith(textSize: clamped));
+  }
+
+  Future<void> setNusach(Nusach nusach) async {
+    await _preferences.setString(PreferenceKeys.nusach, nusach.id);
+    _emit(_current.copyWith(nusach: nusach));
+  }
+
+  Future<void> setShowTranslation(bool show) async {
+    await _preferences.setBool(PreferenceKeys.showTranslation, show);
+    _emit(_current.copyWith(showTranslation: show));
+  }
+
+  Future<void> setTranslationLayout(TranslationLayout layout) async {
+    await _preferences.setString(PreferenceKeys.translationLayout, layout.key);
+    _emit(_current.copyWith(translationLayout: layout));
+  }
+
+  Future<void> setShowInstructions(bool show) async {
+    await _preferences.setBool(PreferenceKeys.showInstructions, show);
+    _emit(_current.copyWith(showInstructions: show));
+  }
+
+  Future<void> setOnboardingDone() async {
+    await _preferences.setBool(PreferenceKeys.onboardingDone, true);
+    _emit(_current.copyWith(onboardingDone: true));
+  }
+
+  Future<void> setManualCityId(String cityId) async {
+    await _preferences.setString(PreferenceKeys.manualCity, cityId);
+    _emit(_current.copyWith(manualCityId: cityId));
+  }
+
+  Future<void> setIsraelMode(IsraelMode mode) async {
+    await _preferences.setString(PreferenceKeys.israelMode, mode.key);
+    _emit(_current.copyWith(israelMode: mode));
+  }
+
+  Future<void> setSmartInsertions(bool enabled) async {
+    await _preferences.setBool(PreferenceKeys.smartInsertions, enabled);
+    _emit(_current.copyWith(smartInsertions: enabled));
+  }
+
+  Future<void> setRainOverride(RainOverride override) async {
+    await _preferences.setString(PreferenceKeys.rainOverride, override.key);
+    _emit(_current.copyWith(rainOverride: override));
+  }
+
+  Future<void> setConditionOverride(TefillaCondition condition, ConditionOverride override) async {
+    final next = Map<TefillaCondition, ConditionOverride>.of(_current.conditionOverrides);
+    if (override == ConditionOverride.auto) {
+      next.remove(condition);
+    } else {
+      next[condition] = override;
+    }
+    await _preferences.setString(PreferenceKeys.conditionOverrides, encodeConditionOverrides(next));
+    _emit(_current.copyWith(conditionOverrides: Map.unmodifiable(next)));
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "dropTranslation": [
+    {
+      "ref": "Siddur Edot HaMizrach, Weekday Shacharit, Incense Offering",
+      "segments": [
+        [
+          18,
+          34
+        ]
+      ],
+      "note": "from segment 18 the English is Kaddish text sitting against Ribbon HaOlamim"
+    },
+    {
+      "ref": "Siddur Edot HaMizrach, Weekday Shacharit, Pesukei D'Zimra",
+      "segments": [
+        [
+          0,
+          1
+        ]
+      ],
+      "note": "the Baruch SheAmar English sits on the heading and on the halachic note"
+    },
+    {
+      "ref": "Siddur Edot HaMizrach, Weekday Mincha, Amida",
+      "segments": [
+        [
+          52,
+          58
+        ],
+        [
+          69,
+          69
+        ]
+      ],
+      "note": "Birkat Kohanim English is shifted by one or more segments"
+    }
+  ],
+  "splits": [],
+  "newSections": [
+    {
+      "nusach": "sefard",
+      "tefilla": "SHACHARIT",
+      "section": "לשני וחמישי",
+      "prefix": "שׁוֹמֵר יִשְׂרָאֵל שְׁמוֹר שְׁאֵרִית יִשְׂרָאֵל",
+      "title": "שומר ישראל",
+      "titleEn": "Shomer Yisrael",
+      "note": "Shomer Yisrael and the end of Tachanun are said on every Tachanun day, not only Monday and Thursday"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "SHACHARIT",
+      "section": "שומר ישראל",
+      "prefix": "ש\"ץ אומר חצי קדיש",
+      "title": "חצי קדיש",
+      "titleEn": "Half Kaddish",
+      "note": "the Half Kaddish after Tachanun is said every day"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "MINCHA",
+      "section": "תחנון",
+      "prefix": "הש\"ץ אומר קדיש שלם",
+      "title": "קדיש שלם",
+      "titleEn": "Kaddish Shalem",
+      "note": "Sefaria's Tachanun leaf runs on into Kaddish, Aleinu and L'David"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "MINCHA",
+      "section": "קדיש שלם",
+      "prefix": "עָלֵֽינוּ לְשַׁבֵּֽחַ",
+      "title": "עלינו",
+      "titleEn": "Aleinu"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "MINCHA",
+      "section": "עלינו",
+      "prefix": "יִתְגַּדַּל",
+      "title": "קדיש יתום",
+      "titleEn": "Mourner's Kaddish"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "MINCHA",
+      "section": "קדיש יתום",
+      "prefix": "מנהג טוב לומר אחר כל תפלה מזמור לדוד",
+      "title": "לדוד",
+      "titleEn": "L'David Hashem"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "MINCHA",
+      "section": "לדוד",
+      "prefix": "בבית האבל בבוקר",
+      "title": "למנצח לבני קרח",
+      "titleEn": "In a house of mourning"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "SHACHARIT",
+      "section": "מודים דרבנן",
+      "prefix": "בעשרת ימי תשובה אומרים:",
+      "exact": true,
+      "through": "אָבִינוּ מַלְכֵּנוּ אַל תְּשִׁיבֵנוּ רֵיקָם",
+      "title": "אבינו מלכנו",
+      "titleEn": "Avinu Malkenu",
+      "remainderTitle": "יהי שם",
+      "remainderTitleEn": "Yehi Shem"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "MINCHA",
+      "section": "עמידה",
+      "prefix": "בעשרת ימי תשובה אומרים:",
+      "exact": true,
+      "through": "אָבִינוּ מַלְכֵּנוּ אַל תְּשִׁיבֵנוּ רֵיקָם",
+      "title": "אבינו מלכנו",
+      "titleEn": "Avinu Malkenu",
+      "remainderTitle": "יהי שם",
+      "remainderTitleEn": "Yehi Shem"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "SHACHARIT",
+      "section": "וידוי",
+      "prefix": "בימים שני וחמישי אין אומרים את הקדיש הזה",
+      "title": "חצי קדיש",
+      "titleEn": "Half Kaddish",
+      "note": "this Kaddish is said on every day except Monday and Thursday with Tachanun"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "SHACHARIT",
+      "section": "חצי קדיש",
+      "prefix": "בימי שני וחמישי מוסיפים",
+      "title": "לשני וחמישי",
+      "titleEn": "For Monday and Thursday"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "MINCHA",
+      "section": "וידוי",
+      "prefix": "ואומר החזן קדיש תתקבל",
+      "title": "קדיש תתקבל",
+      "titleEn": "Kaddish Titkabal"
+    }
+  ],
+  "sections": [
+    {
+      "nusach": "ashkenaz",
+      "tefilla": "SHACHARIT",
+      "section": "ה אל׳ ישראל",
+      "condition": "VEHU_RACHUM",
+      "note": "Hashem Elokei Yisrael after Nefilat Apayim is the Monday and Thursday addition"
+    },
+    {
+      "nusach": "ashkenaz",
+      "tefilla": "MINCHA",
+      "section": "ברכת כוהנים",
+      "condition": "FAST_DAY",
+      "note": "Birkat Kohanim at Mincha is said only on public fast days"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "MINCHA",
+      "section": "ברכת כהנים",
+      "condition": "FAST_DAY",
+      "note": "Birkat Kohanim at Mincha is said only on public fast days"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "MINCHA",
+      "section": "קריאה לתענית ציבור",
+      "condition": "FAST_DAY"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "SHACHARIT",
+      "section": "שומר ישראל",
+      "condition": "TACHANUN"
+    },
+    {
+      "nusach": "sefard",
+      "tefilla": "MINCHA",
+      "section": "למנצח לבני קרח",
+      "condition": "TACHANUN",
+      "note": "said in a house of mourning on days with Tachanun"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": [
+        "SHACHARIT",
+        "MINCHA"
+      ],
+      "section": "וידוי",
+      "condition": "TACHANUN"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "SHACHARIT",
+      "section": "מודים דרבנן",
+      "title": "מודים",
+      "condition": null,
+      "note": "Sefaria's bold Modim DeRabbanan heading splits the Amida mid-blessing; the section runs from Modim DeRabbanan to the end of the Amida"
+    }
+  ],
+  "paragraphs": [
+    {
+      "nusach": [
+        "ashkenaz",
+        "sefard"
+      ],
+      "tefilla": [
+        "SHACHARIT",
+        "MINCHA"
+      ],
+      "section": "אבינו מלכנו",
+      "prefix": "אָבִֽינוּ מַלְכֵּֽנוּ כָּתְבֵֽנוּ בְּסֵֽפֶר חַיִּים טוֹבִים",
+      "through": "אָבִֽינוּ מַלְכֵּֽנוּ כָּתְבֵֽנוּ בְּסֵֽפֶר סְלִיחָה",
+      "condition": "ASERET_YEMEI_TESHUVA",
+      "note": "the five kotveinu lines are the Aseret Yemei Teshuva form"
+    },
+    {
+      "nusach": [
+        "ashkenaz",
+        "sefard"
+      ],
+      "tefilla": [
+        "SHACHARIT",
+        "MINCHA"
+      ],
+      "section": "אבינו מלכנו",
+      "prefix": "אָבִֽינוּ מַלְכֵּֽנוּ זָכְרֵֽנוּ לְחַיִּים טוֹבִים",
+      "through": "אָבִֽינוּ מַלְכֵּֽנוּ זָכְרֵֽנוּ לִסְלִיחָה",
+      "condition": "FAST_DAY",
+      "note": "the five zochreinu lines replace kotveinu on public fasts"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": [
+        "SHACHARIT",
+        "MINCHA"
+      ],
+      "section": "עמידה",
+      "prefix": "בָּרוּךְ אַתָּה יְהֹוָה הָעוֹנֶה לְעַמּוֹ יִשְׂרָאֵל בְּעֵת צָרָה",
+      "condition": "FAST_DAY",
+      "note": "closing of the chazzan's Aneinu"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "MINCHA",
+      "section": "עמידה",
+      "prefix": "בָּרוּךְ אַתָּה יְהֹוָה, מְנַחֵם צִיּוֹן",
+      "condition": "FAST_DAY",
+      "note": "Tisha B'Av closing of Nachem; FAST_DAY is the narrowest available condition"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "MINCHA",
+      "section": "עמידה",
+      "prefix": "ברכת כהנים",
+      "through": "יִשָּׂ֨א יְהֹוָ֤ה ׀ פָּנָיו֙ אֵלֶ֔יךָ",
+      "condition": "FAST_DAY",
+      "note": "Birkat Kohanim at Mincha is said only on public fast days"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "MINCHA",
+      "section": "עמידה",
+      "prefix": "רִבּוֹן הָעוֹלָמִים גָּלוּי לְפָנֶֽיךָ",
+      "condition": "FAST_DAY",
+      "note": "fast-day prayer announced by ביום תענית יאמר"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "MINCHA",
+      "section": "קדיש תתקבל",
+      "prefix": "(תהילים ק״ב",
+      "condition": "FAST_DAY",
+      "note": "Psalm 102, announced by בתענית ציבור אומרים"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "MAARIV",
+      "section": "ברכו",
+      "prefix": "בָּרְכִ֥י",
+      "condition": "ROSH_CHODESH",
+      "note": "Barchi Nafshi, announced by בליל ראש חודש יש הנוהגים לומר"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "SHACHARIT",
+      "section": "שיר של יום",
+      "prefix": "שִׁ֖יר (תהילים פ״ג",
+      "condition": "FAST_DAY",
+      "note": "Psalm 83 for Tzom Gedalia and 10 Tevet; FAST_DAY is the narrowest available condition"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "SHACHARIT",
+      "section": "שיר של יום",
+      "prefix": "מִזְמ֡וֹר (תהילים ל׳",
+      "condition": "AL_HANISSIM_CHANUKA",
+      "note": "Psalm 30 for Chanuka"
+    },
+    {
+      "nusach": "edot_hamizrach",
+      "tefilla": "SHACHARIT",
+      "section": "שיר של יום",
+      "prefix": "מִזְמ֗וֹר (תהילים ע״ט",
+      "condition": "FAST_DAY",
+      "note": "Psalm 79 for 17 Tammuz"
+    }
+  ]
+}

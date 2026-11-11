@@ -1,0 +1,43 @@
+{
+  "nusachim": [
+    {
+      "id": "ashkenaz",
+      "name": "Ashkenaz",
+      "tefillot": {
+        "SHACHARIT": "ashkenaz/shacharit.json",
+        "MINCHA": "ashkenaz/mincha.json",
+        "MAARIV": "ashkenaz/maariv.json",
+        "BERACHOT": "ashkenaz/berachot.json",
+        "KIDDUSH_LEVANA": "common/kiddush_levana.json",
+        "CHANUKKA": "ashkenaz/chanukka.json",
+        "ESTHER": "common/esther.json"
+      }
+    },
+    {
+      "id": "sefard",
+      "name": "Sefard",
+      "tefillot": {
+        "SHACHARIT": "sefard/shacharit.json",
+        "MINCHA": "sefard/mincha.json",
+        "MAARIV": "sefard/maariv.json",
+        "BERACHOT": "sefard/berachot.json",
+        "KIDDUSH_LEVANA": "common/kiddush_levana.json",
+        "CHANUKKA": "sefard/chanukka.json",
+        "ESTHER": "common/esther.json"
+      }
+    },
+    {
+      "id": "edot_hamizrach",
+      "name": "Edot HaMizrach",
+      "tefillot": {
+        "SHACHARIT": "edot_hamizrach/shacharit.json",
+        "MINCHA": "edot_hamizrach/mincha.json",
+        "MAARIV": "edot_hamizrach/maariv.json",
+        "BERACHOT": "edot_hamizrach/berachot.json",
+        "KIDDUSH_LEVANA": "common/kiddush_levana.json",
+        "CHANUKKA": "edot_hamizrach/chanukka.json",
+        "ESTHER": "common/esther.json"
+      }
+    }
+  ]
+}
