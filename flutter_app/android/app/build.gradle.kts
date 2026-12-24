@@ -3,6 +3,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
+
 android {
     namespace = "tech.debuggingmadejoyful.davening"
     compileSdk = flutter.compileSdkVersion
@@ -21,9 +26,26 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            val storeFilePath = project.findProperty("DAVENING_UPLOAD_STORE_FILE")?.toString()?.takeIf { it.isNotBlank() }
+            if (storeFilePath != null) {
+                storeFile = file(storeFilePath)
+                storePassword = project.findProperty("DAVENING_UPLOAD_STORE_PASSWORD")?.toString()
+                keyAlias = project.findProperty("DAVENING_UPLOAD_KEY_ALIAS")?.toString()
+                keyPassword = project.findProperty("DAVENING_UPLOAD_KEY_PASSWORD")?.toString()
+            }
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            val hasUploadKeystore = !project.findProperty("DAVENING_UPLOAD_STORE_FILE")?.toString().isNullOrBlank()
+            signingConfig = if (hasUploadKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
