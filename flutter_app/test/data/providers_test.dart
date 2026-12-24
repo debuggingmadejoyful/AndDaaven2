@@ -18,11 +18,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../support/disk_asset_bundle.dart';
 
 class FakeDeviceLocationSource implements DeviceLocationSource {
-  FakeDeviceLocationSource({this.granted = false, this.coordinates});
+  FakeDeviceLocationSource({this.granted = false, this.coordinates, this.currentCoordinates});
 
   bool granted;
   DeviceCoordinates? coordinates;
+  DeviceCoordinates? currentCoordinates;
   int permissionRequests = 0;
+  int currentPositionCalls = 0;
 
   @override
   Future<bool> hasPermission() async => granted;
@@ -35,6 +37,12 @@ class FakeDeviceLocationSource implements DeviceLocationSource {
 
   @override
   Future<DeviceCoordinates?> lastKnown() async => coordinates;
+
+  @override
+  Future<DeviceCoordinates?> currentPosition() async {
+    currentPositionCalls++;
+    return currentCoordinates;
+  }
 }
 
 Future<T> settle<T>(ProviderContainer container, ProviderListenable<Future<T>> provider) {
@@ -177,5 +185,55 @@ void main() {
     final telAvivContainer = await containerWith({'manual_city': CityPreset.telAviv.id}, clock: noonShushan);
     final telAvivRuling = await settle(telAvivContainer, rulingProvider(TefillaType.shacharit).future);
     expect(telAvivRuling!.isSaid(TefillaCondition.alHanissimPurim), isFalse);
+  });
+
+  test('deviceLocation falls back to currentPosition when lastKnown is null', () async {
+    final device = FakeDeviceLocationSource(
+      granted: true,
+      currentCoordinates: const DeviceCoordinates(51.5074, -0.1278),
+    );
+    final container = await containerWith({}, device: device);
+    final location = await settle(container, locationProvider.future);
+    expect(location, isNotNull);
+    expect(location!.latitude, 51.5074);
+    expect(location.longitude, -0.1278);
+    expect(location.inIsrael, isFalse);
+    expect(device.currentPositionCalls, 1);
+  });
+
+  test('PreferencesNotifier persists keepScreenOn, analyticsEnabled and timeFormat', () async {
+    final container = await containerWith({});
+    final notifier = container.read(preferencesProvider.notifier);
+    await notifier.setKeepScreenOn(false);
+    await notifier.setAnalyticsEnabled(false);
+    await notifier.setTimeFormat(TimeFormatMode.hour12);
+
+    final prefs = container.read(preferencesProvider);
+    expect(prefs.keepScreenOn, isFalse);
+    expect(prefs.analyticsEnabled, isFalse);
+    expect(prefs.timeFormat, TimeFormatMode.hour12);
+
+    final stored = await SharedPreferences.getInstance();
+    expect(stored.getBool('keep_screen_on'), isFalse);
+    expect(stored.getBool('analytics_enabled'), isFalse);
+    expect(stored.getString('time_format'), '12H');
+  });
+
+  test('tefillaScrollMemoryProvider saves and clears scroll orders per tefilla', () async {
+    final container = await containerWith({});
+    expect(container.read(tefillaScrollMemoryProvider), isEmpty);
+
+    final notifier = container.read(tefillaScrollMemoryProvider.notifier);
+    notifier.save(TefillaType.shacharit, 12);
+    notifier.save(TefillaType.mincha, 4);
+    expect(container.read(tefillaScrollMemoryProvider), {
+      TefillaType.shacharit: 12,
+      TefillaType.mincha: 4,
+    });
+
+    notifier.clear(TefillaType.shacharit);
+    expect(container.read(tefillaScrollMemoryProvider), {
+      TefillaType.mincha: 4,
+    });
   });
 }

@@ -78,17 +78,27 @@ abstract final class ZmanimCalculator {
 
   static String civilDateLabel(DateTime now, tz.Location? zone) => formatCivilDate(civilDateAt(now, zone));
 
-  static ZmanimTable tableFor(DaveningLocation location, DateTime now) {
-    final zone = location.timeZone;
-    final date = civilDateAt(now, zone);
-    return ZmanimTable(
-      date: date,
-      civilDate: formatCivilDate(date),
-      entries: entriesFor(location, date),
-    );
+  static ZmanimTable tableFor(DaveningLocation location, DateTime now, {bool use24Hour = true}) {
+    final date = civilDateAt(now, location.timeZone);
+    return tableForDate(location, date, use24Hour: use24Hour);
   }
 
-  static List<ZmanEntry> entriesFor(DaveningLocation location, CivilDate date) {
+  static ZmanimTable tableForDate(DaveningLocation location, CivilDate date, {bool use24Hour = true}) =>
+      ZmanimTable(
+        date: date,
+        civilDate: formatCivilDate(date),
+        entries: entriesFor(location, date, use24Hour: use24Hour),
+      );
+
+  static int? nextZmanIndex(ZmanimTable table, DateTime now) {
+    for (var i = 0; i < table.entries.length; i++) {
+      final time = table.entries[i].time;
+      if (time != null && time.isAfter(now)) return i;
+    }
+    return null;
+  }
+
+  static List<ZmanEntry> entriesFor(DaveningLocation location, CivilDate date, {bool use24Hour = true}) {
     final calendar = KosherZmanim(location, date);
     final times = <Zman, DateTime?>{
       Zman.alos: calendar.alosHashachar,
@@ -110,14 +120,20 @@ abstract final class ZmanimCalculator {
         ZmanEntry(
           zman: zman,
           time: times[zman],
-          formattedTime: formatTime(times[zman], location.timeZone),
+          formattedTime: formatTime(times[zman], location.timeZone, use24Hour: use24Hour),
         ),
     ];
   }
 
-  static String formatTime(DateTime? time, tz.Location? zone) {
+  static String formatTime(DateTime? time, tz.Location? zone, {bool use24Hour = true}) {
     if (time == null) return missingTime;
     final local = inZone(time, zone);
-    return '${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
+    final minute = local.minute.toString().padLeft(2, '0');
+    if (use24Hour) {
+      return '${local.hour.toString().padLeft(2, '0')}:$minute';
+    }
+    final period = local.hour < 12 ? 'AM' : 'PM';
+    final hour12 = local.hour % 12 == 0 ? 12 : local.hour % 12;
+    return '$hour12:$minute $period';
   }
 }

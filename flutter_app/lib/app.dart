@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -23,6 +25,10 @@ class DaveningApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(availableTefillotProvider, (_, _) {});
     ref.listen(liturgicalDayProvider, (_, _) {});
+    ref.listen<bool>(
+      preferencesProvider.select((preferences) => preferences.analyticsEnabled),
+      (_, next) => unawaited(ref.read(telemetryServiceProvider).setEnabled(next)),
+    );
     final mode = ref.watch(preferencesProvider.select((preferences) => preferences.themeMode));
     return MaterialApp(
       title: 'Davening Made Joyful',

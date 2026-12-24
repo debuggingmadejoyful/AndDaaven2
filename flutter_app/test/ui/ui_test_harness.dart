@@ -28,6 +28,9 @@ class NoDeviceLocation implements DeviceLocationSource {
 
   @override
   Future<DeviceCoordinates?> lastKnown() async => null;
+
+  @override
+  Future<DeviceCoordinates?> currentPosition() async => null;
 }
 
 class RouteStackObserver extends NavigatorObserver {

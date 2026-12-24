@@ -32,6 +32,9 @@ void main() {
     expect(preferences.rainOverride, RainOverride.auto);
     expect(preferences.conditionOverrides, isEmpty);
     expect(preferences.liturgySettings, const LiturgySettings());
+    expect(preferences.keepScreenOn, isTrue);
+    expect(preferences.analyticsEnabled, isTrue);
+    expect(preferences.timeFormat, TimeFormatMode.system);
   });
 
   test('values stored under the Kotlin keys are read back', () async {
@@ -48,6 +51,9 @@ void main() {
       'smart_insertions': false,
       'rain_override': 'WINTER',
       'condition_overrides': 'TACHANUN=HIDE;HALLEL=SHOW;BOGUS=SHOW;OMER=MAYBE',
+      'keep_screen_on': false,
+      'analytics_enabled': false,
+      'time_format': '12H',
     }))
         .current;
     expect(preferences.themeMode, AppThemeMode.dark);
@@ -66,6 +72,9 @@ void main() {
       TefillaCondition.hallel: ConditionOverride.show,
     });
     expect(preferences.liturgySettings.enabled, isFalse);
+    expect(preferences.keepScreenOn, isFalse);
+    expect(preferences.analyticsEnabled, isFalse);
+    expect(preferences.timeFormat, TimeFormatMode.hour12);
   });
 
   test('setters persist, update current and emit on the change stream', () async {
@@ -85,9 +94,12 @@ void main() {
     await repository.setSmartInsertions(false);
     await repository.setRainOverride(RainOverride.summer);
     await repository.setConditionOverride(TefillaCondition.omer, ConditionOverride.hide);
+    await repository.setKeepScreenOn(false);
+    await repository.setAnalyticsEnabled(false);
+    await repository.setTimeFormat(TimeFormatMode.hour24);
     await Future<void>.delayed(Duration.zero);
 
-    expect(emitted, hasLength(12));
+    expect(emitted, hasLength(15));
     expect(emitted.last, repository.current);
 
     final reloaded = PreferencesRepository.read(await SharedPreferences.getInstance());
@@ -101,7 +113,15 @@ void main() {
     expect(reloaded.israelMode, IsraelMode.israel);
     expect(reloaded.rainOverride, RainOverride.summer);
     expect(reloaded.overrideFor(TefillaCondition.omer), ConditionOverride.hide);
+    expect(reloaded.keepScreenOn, isFalse);
+    expect(reloaded.analyticsEnabled, isFalse);
+    expect(reloaded.timeFormat, TimeFormatMode.hour24);
     await subscription.cancel();
+  });
+
+  test('time format persists under stable keys and falls back to system', () async {
+    expect([for (final mode in TimeFormatMode.values) mode.key], ['SYSTEM', '24H', '12H']);
+    expect((await repositoryWith({'time_format': 'INVALID'})).current.timeFormat, TimeFormatMode.system);
   });
 
   test('text size is clamped to 8..72', () async {

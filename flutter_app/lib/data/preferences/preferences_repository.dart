@@ -23,6 +23,9 @@ abstract final class PreferenceKeys {
   static const String smartInsertions = 'smart_insertions';
   static const String rainOverride = 'rain_override';
   static const String conditionOverrides = 'condition_overrides';
+  static const String keepScreenOn = 'keep_screen_on';
+  static const String analyticsEnabled = 'analytics_enabled';
+  static const String timeFormat = 'time_format';
 }
 
 class PreferencesRepository {
@@ -58,6 +61,9 @@ class PreferencesRepository {
       smartInsertions: preferences.getBool(PreferenceKeys.smartInsertions) ?? defaults.smartInsertions,
       rainOverride: RainOverride.fromKey(preferences.getString(PreferenceKeys.rainOverride)),
       conditionOverrides: parseConditionOverrides(preferences.getString(PreferenceKeys.conditionOverrides) ?? ''),
+      keepScreenOn: preferences.getBool(PreferenceKeys.keepScreenOn) ?? defaults.keepScreenOn,
+      analyticsEnabled: preferences.getBool(PreferenceKeys.analyticsEnabled) ?? defaults.analyticsEnabled,
+      timeFormat: TimeFormatMode.fromKey(preferences.getString(PreferenceKeys.timeFormat)),
     );
   }
 
@@ -162,5 +168,20 @@ class PreferencesRepository {
     }
     await _preferences.setString(PreferenceKeys.conditionOverrides, encodeConditionOverrides(next));
     _emit(_current.copyWith(conditionOverrides: Map.unmodifiable(next)));
+  }
+
+  Future<void> setKeepScreenOn(bool enabled) async {
+    await _preferences.setBool(PreferenceKeys.keepScreenOn, enabled);
+    _emit(_current.copyWith(keepScreenOn: enabled));
+  }
+
+  Future<void> setAnalyticsEnabled(bool enabled) async {
+    await _preferences.setBool(PreferenceKeys.analyticsEnabled, enabled);
+    _emit(_current.copyWith(analyticsEnabled: enabled));
+  }
+
+  Future<void> setTimeFormat(TimeFormatMode mode) async {
+    await _preferences.setString(PreferenceKeys.timeFormat, mode.key);
+    _emit(_current.copyWith(timeFormat: mode));
   }
 }

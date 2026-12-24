@@ -53,3 +53,21 @@ enum HebrewFont {
     return HebrewFont.shofar;
   }
 }
+
+enum TimeFormatMode {
+  system('SYSTEM', 'System default'),
+  hour24('24H', '24-hour'),
+  hour12('12H', '12-hour');
+
+  const TimeFormatMode(this.key, this.displayName);
+
+  final String key;
+  final String displayName;
+
+  static TimeFormatMode fromKey(String? key) {
+    for (final mode in values) {
+      if (mode.key == key) return mode;
+    }
+    return TimeFormatMode.system;
+  }
+}

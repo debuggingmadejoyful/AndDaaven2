@@ -16,6 +16,8 @@ abstract interface class DeviceLocationSource {
   Future<bool> requestPermission();
 
   Future<DeviceCoordinates?> lastKnown();
+
+  Future<DeviceCoordinates?> currentPosition();
 }
 
 class GeolocatorDeviceLocationSource implements DeviceLocationSource {
@@ -52,6 +54,21 @@ class GeolocatorDeviceLocationSource implements DeviceLocationSource {
       return null;
     }
   }
+
+  @override
+  Future<DeviceCoordinates?> currentPosition() async {
+    try {
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.low,
+          timeLimit: Duration(seconds: 10),
+        ),
+      );
+      return DeviceCoordinates(position.latitude, position.longitude);
+    } catch (_) {
+      return null;
+    }
+  }
 }
 
 class LocationRepository {
@@ -73,7 +90,7 @@ class LocationRepository {
 
   Future<DaveningLocation?> deviceLocation() async {
     if (!await deviceSource.hasPermission()) return null;
-    final coordinates = await deviceSource.lastKnown();
+    final coordinates = await deviceSource.lastKnown() ?? await deviceSource.currentPosition();
     if (coordinates == null) return null;
     return DaveningLocation(
       description: deviceLocationDescription,

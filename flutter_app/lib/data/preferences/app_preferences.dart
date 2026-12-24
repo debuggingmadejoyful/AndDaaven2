@@ -20,6 +20,9 @@ class AppPreferences {
     this.smartInsertions = true,
     this.rainOverride = RainOverride.auto,
     this.conditionOverrides = const {},
+    this.keepScreenOn = true,
+    this.analyticsEnabled = true,
+    this.timeFormat = TimeFormatMode.system,
   });
 
   static const double defaultTextSize = 16;
@@ -39,6 +42,9 @@ class AppPreferences {
   final bool smartInsertions;
   final RainOverride rainOverride;
   final Map<TefillaCondition, ConditionOverride> conditionOverrides;
+  final bool keepScreenOn;
+  final bool analyticsEnabled;
+  final TimeFormatMode timeFormat;
 
   CityPreset? get manualCity => CityPreset.fromId(manualCityId);
 
@@ -65,6 +71,9 @@ class AppPreferences {
     bool? smartInsertions,
     RainOverride? rainOverride,
     Map<TefillaCondition, ConditionOverride>? conditionOverrides,
+    bool? keepScreenOn,
+    bool? analyticsEnabled,
+    TimeFormatMode? timeFormat,
   }) =>
       AppPreferences(
         themeMode: themeMode ?? this.themeMode,
@@ -80,6 +89,9 @@ class AppPreferences {
         smartInsertions: smartInsertions ?? this.smartInsertions,
         rainOverride: rainOverride ?? this.rainOverride,
         conditionOverrides: conditionOverrides ?? this.conditionOverrides,
+        keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+        analyticsEnabled: analyticsEnabled ?? this.analyticsEnabled,
+        timeFormat: timeFormat ?? this.timeFormat,
       );
 
   @override
@@ -95,7 +107,10 @@ class AppPreferences {
       other.onboardingDone == onboardingDone &&
       other.manualCityId == manualCityId &&
       other.israelMode == israelMode &&
-      other.liturgySettings == liturgySettings;
+      other.liturgySettings == liturgySettings &&
+      other.keepScreenOn == keepScreenOn &&
+      other.analyticsEnabled == analyticsEnabled &&
+      other.timeFormat == timeFormat;
 
   @override
   int get hashCode => Object.hash(
@@ -110,5 +125,8 @@ class AppPreferences {
         manualCityId,
         israelMode,
         liturgySettings,
+        keepScreenOn,
+        analyticsEnabled,
+        timeFormat,
       );
 }

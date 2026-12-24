@@ -89,4 +89,31 @@ void main() {
       expect(CityPreset.fromId(city.id), city);
     }
   });
+
+  test('12-hour formatTime formats AM, noon PM, evening PM and midnight AM', () {
+    final ny = TimeZones.location('America/New_York');
+    const date = CivilDate(2026, 7, 12);
+    expect(ZmanimCalculator.formatTime(instantAt(date, ny, 0, 5), ny, use24Hour: false), '12:05 AM');
+    expect(ZmanimCalculator.formatTime(instantAt(date, ny, 6, 42), ny, use24Hour: false), '6:42 AM');
+    expect(ZmanimCalculator.formatTime(instantAt(date, ny, 12, 15), ny, use24Hour: false), '12:15 PM');
+    expect(ZmanimCalculator.formatTime(instantAt(date, ny, 19, 8), ny, use24Hour: false), '7:08 PM');
+    expect(ZmanimCalculator.formatTime(null, ny, use24Hour: false), ZmanimCalculator.missingTime);
+  });
+
+  test('tableForDate and nextZmanIndex support date selection and highlighting', () {
+    final location = CityPreset.losAngeles.toLocation();
+    const date = CivilDate(2026, 7, 12);
+    final table = ZmanimCalculator.tableForDate(location, date, use24Hour: false);
+    expect(table.date, date);
+    expect(table.entries.first.formattedTime, '4:21 AM');
+
+    final beforeAll = instantAt(date, location.timeZone, 3, 0);
+    expect(ZmanimCalculator.nextZmanIndex(table, beforeAll), 0);
+
+    final afterChatzos = instantAt(date, location.timeZone, 13, 0);
+    expect(ZmanimCalculator.nextZmanIndex(table, afterChatzos), Zman.minchaGedola.index);
+
+    final afterAll = instantAt(date, location.timeZone, 22, 0);
+    expect(ZmanimCalculator.nextZmanIndex(table, afterAll), isNull);
+  });
 }

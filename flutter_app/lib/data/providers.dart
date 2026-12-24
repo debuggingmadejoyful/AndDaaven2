@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'analytics/telemetry_service.dart';
 import 'calendar/davening_location.dart';
 import 'calendar/israel_mode.dart';
 import 'calendar/jewish_date_provider.dart';
@@ -32,6 +33,8 @@ final locationRepositoryProvider = Provider<LocationRepository>((ref) => const L
 final jewishDateProviderProvider = Provider<JewishDateProvider>(
   (ref) => JewishDateProvider(clock: ref.watch(clockProvider)),
 );
+
+final telemetryServiceProvider = Provider<TelemetryService>((ref) => const NoopTelemetryService());
 
 class PreferencesNotifier extends Notifier<AppPreferences> {
   PreferencesRepository get _repository => ref.read(preferencesRepositoryProvider);
@@ -106,6 +109,21 @@ class PreferencesNotifier extends Notifier<AppPreferences> {
 
   Future<void> setConditionOverride(TefillaCondition condition, ConditionOverride override) async {
     await _repository.setConditionOverride(condition, override);
+    state = _repository.current;
+  }
+
+  Future<void> setKeepScreenOn(bool enabled) async {
+    await _repository.setKeepScreenOn(enabled);
+    state = _repository.current;
+  }
+
+  Future<void> setAnalyticsEnabled(bool enabled) async {
+    await _repository.setAnalyticsEnabled(enabled);
+    state = _repository.current;
+  }
+
+  Future<void> setTimeFormat(TimeFormatMode mode) async {
+    await _repository.setTimeFormat(mode);
     state = _repository.current;
   }
 }
@@ -186,3 +204,22 @@ final visibleTefillaProvider = FutureProvider.family<VisibleTefilla, TefillaType
   final ruling = await ref.watch(rulingProvider(type).future);
   return buildVisibleTefilla(tefilla, ruling);
 });
+
+class TefillaScrollMemoryNotifier extends Notifier<Map<TefillaType, int>> {
+  @override
+  Map<TefillaType, int> build() => const {};
+
+  void save(TefillaType type, int order) {
+    if (state[type] == order) return;
+    state = {...state, type: order};
+  }
+
+  void clear(TefillaType type) {
+    if (!state.containsKey(type)) return;
+    final next = Map<TefillaType, int>.of(state)..remove(type);
+    state = Map.unmodifiable(next);
+  }
+}
+
+final tefillaScrollMemoryProvider =
+    NotifierProvider<TefillaScrollMemoryNotifier, Map<TefillaType, int>>(TefillaScrollMemoryNotifier.new);
