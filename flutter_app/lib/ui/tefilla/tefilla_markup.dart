@@ -30,9 +30,16 @@ class MarkupRun {
 
 final RegExp _tag = RegExp(r'<\s*(/?)\s*(b|i|small|br)\s*(/?)\s*>', caseSensitive: false);
 
+const int _maxParsedCacheEntries = 2000;
+
 final Map<String, List<MarkupRun>> _parsed = {};
 
-List<MarkupRun> parseTefillaMarkup(String markup) => _parsed[markup] ??= List.unmodifiable(_parse(markup));
+List<MarkupRun> parseTefillaMarkup(String markup) {
+  final cached = _parsed[markup];
+  if (cached != null) return cached;
+  if (_parsed.length >= _maxParsedCacheEntries) _parsed.clear();
+  return _parsed[markup] = List.unmodifiable(_parse(markup));
+}
 
 List<MarkupRun> _parse(String markup) {
   final runs = <MarkupRun>[];

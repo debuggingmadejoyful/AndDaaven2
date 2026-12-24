@@ -1,3 +1,7 @@
+import 'package:davening/data/calendar/civil_time.dart';
+import 'package:davening/data/calendar/davening_location.dart';
+import 'package:davening/data/calendar/jewish_date_provider.dart';
+import 'package:davening/data/calendar/kosher_support.dart';
 import 'package:davening/data/liturgy/liturgy_engine.dart';
 import 'package:davening/data/liturgy/visible_tefilla.dart';
 import 'package:davening/data/preferences/preference_enums.dart';
@@ -7,7 +11,9 @@ import 'package:davening/data/tefilla/nusach.dart';
 import 'package:davening/data/tefilla/tefilla.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/data/tefilla/tefilla_type.dart';
+import 'package:davening/ui/components/book_glyph.dart';
 import 'package:davening/ui/tefilla/section_drawer.dart';
+import 'package:davening/ui/tefilla/tefilla_paragraph_view.dart';
 import 'package:davening/ui/tefilla/tefilla_screen.dart';
 import 'package:davening/ui/theme/app_theme.dart';
 import 'package:davening/ui/theme/hebrew_typeface.dart';
@@ -358,7 +364,7 @@ void main() {
     final header = find.text('פרק 35');
     expect(header, findsOneWidget);
     final appBarBottom = tester.getRect(find.byType(AppBar)).bottom;
-    expect(tester.getRect(header).top, closeTo(appBarBottom + 8, 2));
+    expect(tester.getRect(header).top, closeTo(appBarBottom + 16, 2));
   });
 
   testWidgets('pinch zooms live and persists the size once at the end', (tester) async {
@@ -475,5 +481,292 @@ void main() {
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle(const Duration(milliseconds: 20));
     expect(attempts, greaterThanOrEqualTo(2));
+  });
+
+  testWidgets('uses a single Scaffold and constrains reading width on wide screens', (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await pumpScreen(tester);
+    expect(find.byType(Scaffold), findsOneWidget);
+
+    final paragraphRect = tester.getRect(find.byType(TefillaParagraphView).first);
+    expect(paragraphRect.width, lessThanOrEqualTo(720));
+    expect(paragraphRect.left, greaterThan(0));
+  });
+
+  testWidgets('section drawer shows English titles when enabled and highlights active section', (tester) async {
+    final withTitles = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        TefillaSection(
+          title: 'מודה אני',
+          titleEn: 'Modeh Ani',
+          paragraphs: [
+            for (var i = 0; i < 12; i++)
+              TefillaParagraph(he: 'מודה אני לפניך $i ' * 8, en: 'I give thanks $i ' * 8),
+          ],
+        ),
+        TefillaSection(
+          title: 'אשרי',
+          titleEn: 'Ashrei',
+          paragraphs: [
+            for (var i = 0; i < 12; i++)
+              TefillaParagraph(he: 'אשרי יושבי ביתך $i ' * 8, en: 'Happy are those $i ' * 8),
+          ],
+        ),
+      ],
+    );
+    final harness = await pumpScreen(tester, tefilla: withTitles);
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+
+    final drawer = find.byType(SectionDrawer);
+    expect(find.descendant(of: drawer, matching: find.text('Modeh Ani')), findsOneWidget);
+    expect(find.descendant(of: drawer, matching: find.text('Ashrei')), findsOneWidget);
+
+    final scheme = Theme.of(tester.element(drawer)).colorScheme;
+    final firstMaterial = tester.widget<Material>(
+      find.ancestor(of: find.text('Modeh Ani'), matching: find.byType(Material)).first,
+    );
+    final secondMaterial = tester.widget<Material>(
+      find.ancestor(of: find.text('Ashrei'), matching: find.byType(Material)).first,
+    );
+    expect(firstMaterial.color, scheme.secondaryContainer);
+    expect(secondMaterial.color, Colors.transparent);
+
+    await tester.tap(find.descendant(of: drawer, matching: find.text('Ashrei')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+    final updatedSecond = tester.widget<Material>(
+      find.ancestor(of: find.text('Ashrei'), matching: find.byType(Material)).first,
+    );
+    expect(updatedSecond.color, scheme.secondaryContainer);
+
+    Navigator.of(tester.element(drawer)).pop();
+    await tester.pumpAndSettle();
+    await harness.container.read(preferencesProvider.notifier).setShowTranslation(false);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byType(SectionDrawer), matching: find.text('Modeh Ani')), findsNothing);
+  });
+
+  testWidgets('session scroll memory restores position when reopening the tefilla', (tester) async {
+    final long = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        for (var i = 0; i < 30; i++)
+          TefillaSection(
+            title: 'פרק $i',
+            paragraphs: [for (var j = 0; j < 4; j++) TefillaParagraph(he: 'טקסט $i $j ' * 15)],
+          ),
+      ],
+    );
+    SharedPreferences.setMockInitialValues({});
+    final repository = PreferencesRepository(await SharedPreferences.getInstance());
+    final visible = buildVisibleTefilla(long, null);
+    final container = ProviderContainer(
+      overrides: [
+        preferencesRepositoryProvider.overrideWithValue(repository),
+        visibleTefillaProvider(TefillaType.shacharit).overrideWith((ref) async => visible),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(theme: AppTheme.light, home: const TefillaScreen(type: TefillaType.shacharit)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 20')),
+      200,
+      scrollable: find.descendant(of: find.byType(SectionDrawer), matching: find.byType(Scrollable)),
+    );
+    await tester.tap(find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 20')));
+    await tester.pumpAndSettle();
+
+    final savedOrder = container.read(tefillaScrollMemoryProvider)[TefillaType.shacharit];
+    expect(savedOrder, isNotNull);
+    expect(savedOrder, greaterThan(0));
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(theme: AppTheme.light, home: const TefillaScreen(type: TefillaType.shacharit)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('פרק 20'), findsOneWidget);
+  });
+
+  testWidgets('hiding translation keeps anchored section visible near top of viewport', (tester) async {
+    final long = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        for (var i = 0; i < 20; i++)
+          TefillaSection(
+            title: 'פרק $i',
+            paragraphs: [
+              for (var j = 0; j < 4; j++)
+                TefillaParagraph(
+                  he: 'פסוק $i $j ' * 12,
+                  en: 'Translation line $i $j ' * 15,
+                ),
+            ],
+          ),
+      ],
+    );
+    await pumpScreen(tester, tefilla: long);
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+    final targetDrawerItem = find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 10'));
+    await tester.scrollUntilVisible(
+      targetDrawerItem,
+      100,
+      scrollable: find.descendant(of: find.byType(SectionDrawer), matching: find.byType(Scrollable)),
+    );
+    await tester.ensureVisible(targetDrawerItem);
+    await tester.pumpAndSettle();
+    await tester.tap(targetDrawerItem);
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.byType(SuperListView), const Offset(0, -140));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hide translation'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Translation line 10 0'), findsNothing);
+    final viewportTop = tester.getRect(find.byType(AppBar)).bottom;
+    expect(find.textContaining('פסוק 10'), findsWidgets);
+    final visibleFirst = tester.getRect(find.textContaining('פסוק 10').first);
+    expect(visibleFirst.bottom, greaterThan(viewportTop));
+  });
+
+  testWidgets('pinch ignores a third finger and stays locked until both pinch fingers lift', (tester) async {
+    final harness = await pumpScreen(tester);
+    final center = tester.getCenter(find.text('מודה אני לפניך'));
+    final first = await tester.startGesture(center - const Offset(0, 40));
+    final second = await tester.startGesture(center + const Offset(0, 40));
+    await tester.pump();
+    await first.moveBy(const Offset(0, -10));
+    await second.moveBy(const Offset(0, 10));
+    await tester.pump();
+    final afterTwo = richTextContaining(tester, 'מודה אני לפניך').textSpan!.style!.fontSize!;
+
+    final third = await tester.startGesture(center + const Offset(40, 120));
+    await third.moveBy(const Offset(0, 150));
+    await tester.pump();
+    expect(richTextContaining(tester, 'מודה אני לפניך').textSpan!.style!.fontSize!, closeTo(afterTwo, 0.01));
+
+    await first.up();
+    await tester.pump();
+    expect(harness.repository.current.textSize, 16);
+
+    await second.up();
+    await third.up();
+    await tester.pumpAndSettle();
+    expect(harness.repository.current.textSize, closeTo(afterTwo, 0.1));
+  });
+
+  testWidgets("Today's liturgy sheet summarizes active settings and badges", (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = PreferencesRepository(await SharedPreferences.getInstance());
+    final visible = buildVisibleTefilla(fixture, ruling());
+    final date = CivilDate(2026, 4, 15);
+    final jc = jewishCalendarFor(date, inIsrael: false);
+    final day = LiturgicalDay(
+      jewishCalendar: jc,
+      gregorianDate: date,
+      hebrewDate: 'כ״ז נִיסָן תשפ״ו',
+      englishDate: '27 Nissan 5786',
+      parsha: 'Shemini',
+      inIsrael: false,
+      location: const DaveningLocation(
+        description: 'New York',
+        latitude: 40.65,
+        longitude: -73.95,
+        elevationMeters: 10,
+        timeZone: null,
+        inIsrael: false,
+      ),
+      nextRolloverAt: DateTime.utc(2026, 4, 15, 23, 30),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        preferencesRepositoryProvider.overrideWithValue(repository),
+        visibleTefillaProvider(TefillaType.shacharit).overrideWith((ref) async => visible),
+        liturgicalDayProvider.overrideWith((ref) => Stream.value(day)),
+        rulingProvider(TefillaType.shacharit).overrideWith(
+          (ref) async => ruling(
+            omerCount: 12,
+            notSaid: {TefillaCondition.tachanun, TefillaCondition.shabbat, TefillaCondition.yomTov},
+          ),
+        ),
+        rulingProvider(TefillaType.mincha).overrideWith((ref) async => ruling()),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(theme: AppTheme.light, home: const TefillaScreen(type: TefillaType.shacharit)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("Today's liturgy"));
+    await tester.pumpAndSettle();
+
+    expect(find.text("Today's liturgy"), findsOneWidget);
+    expect(find.text('כ״ז נִיסָן תשפ״ו'), findsOneWidget);
+    expect(find.text('Ashkenaz'), findsOneWidget);
+    expect(find.text('Automatic (from location) (Diaspora)'), findsOneWidget);
+    expect(find.text('On'), findsOneWidget);
+    expect(find.text('Day 12 of the Omer'), findsOneWidget);
+    expect(find.text('No Tachanun'), findsOneWidget);
+    expect(find.text('Preferences'), findsOneWidget);
+  });
+
+  testWidgets('paragraphs with hidden instructions show a subtle accent bar', (tester) async {
+    await pumpScreen(tester);
+    final withInstructions = find.ancestor(
+      of: find.text('ברוך אתה לעולם'),
+      matching: find.byType(TefillaParagraphView),
+    );
+    final withoutInstructions = find.ancestor(
+      of: find.text('מודה אני לפניך'),
+      matching: find.byType(TefillaParagraphView),
+    );
+    expect(find.descendant(of: withInstructions, matching: find.byType(Positioned)), findsOneWidget);
+    expect(find.descendant(of: withoutInstructions, matching: find.byType(Positioned)), findsNothing);
+
+    await pumpScreen(tester, preferences: {PreferenceKeys.showInstructions: true});
+    final revealedParagraph = find.ancestor(
+      of: find.text('ברוך אתה בלחש לעולם'),
+      matching: find.byType(TefillaParagraphView),
+    );
+    expect(find.descendant(of: revealedParagraph, matching: find.byType(Positioned)), findsNothing);
+    expect(find.byType(BookGlyph), findsOneWidget);
   });
 }

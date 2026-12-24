@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/providers.dart';
 import '../data/tefilla/tefilla_type.dart';
 import 'preferences/preferences_screen.dart';
 import 'tefilla/tefilla_screen.dart';
@@ -37,15 +40,21 @@ class CurrentDestination {
   bool isTefilla(TefillaType type) => name == Destinations.tefilla && tefilla == type;
 }
 
+void _logScreenView(BuildContext context, String name) {
+  unawaited(ProviderScope.containerOf(context, listen: false).read(telemetryServiceProvider).logScreenView(name));
+}
+
 void _replaceAboveHome(BuildContext context, Route<void> route) {
   Navigator.of(context).pushAndRemoveUntil(route, (existing) => existing.isFirst);
 }
 
 void openHome(BuildContext context) {
+  _logScreenView(context, 'home');
   Navigator.of(context).popUntil((route) => route.isFirst);
 }
 
 void openTefilla(BuildContext context, TefillaType type) {
+  _logScreenView(context, 'tefilla_${type.key.toLowerCase()}');
   final builder = ProviderScope.containerOf(context, listen: false).read(tefillaScreenBuilderProvider);
   _replaceAboveHome(
     context,
@@ -57,6 +66,7 @@ void openTefilla(BuildContext context, TefillaType type) {
 }
 
 void openZmanim(BuildContext context) {
+  _logScreenView(context, 'zmanim');
   _replaceAboveHome(
     context,
     MaterialPageRoute<void>(
@@ -67,6 +77,7 @@ void openZmanim(BuildContext context) {
 }
 
 void openPreferences(BuildContext context) {
+  _logScreenView(context, 'preferences');
   _replaceAboveHome(
     context,
     MaterialPageRoute<void>(

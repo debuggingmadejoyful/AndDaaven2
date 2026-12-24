@@ -6,6 +6,7 @@ import 'package:davening/data/tefilla/nusach.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/ui/preferences/attribution_screen.dart';
 import 'package:davening/ui/theme/hebrew_typeface.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +19,19 @@ Future<void> choose(WidgetTester tester, String rowKey, String option) async {
   await tester.tap(row);
   await tester.pumpAndSettle();
   await tester.tap(find.widgetWithText(MenuItemButton, option).last);
+  await settleApp(tester);
+}
+
+Future<void> chooseCity(WidgetTester tester, String cityName, {String? query}) async {
+  final row = find.byKey(const ValueKey('pref-location'));
+  await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+  await tester.tap(row);
+  await tester.pumpAndSettle();
+  if (query != null) {
+    await tester.enterText(find.byKey(const ValueKey('city-picker-search')), query);
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(find.widgetWithText(ListTile, cityName));
   await settleApp(tester);
 }
 
@@ -40,29 +54,37 @@ void main() {
     await pumpApp(tester, preferences);
     await tapDrawerItem(tester, find.text('Preferences'));
 
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Preferences')), findsOneWidget);
+
     await choose(tester, 'pref-theme', 'Dark');
     expect(Theme.of(tester.element(find.text('Appearance'))).brightness, Brightness.dark);
+    await toggle(tester, 'pref-keep-screen-on');
     await choose(tester, 'pref-nusach', 'Sefard');
     await toggle(tester, 'pref-show-translation');
     await choose(tester, 'pref-translation-layout', 'Side by side — Hebrew left');
     await toggle(tester, 'pref-show-instructions');
-    await choose(tester, 'pref-location', 'Jerusalem');
+    await chooseCity(tester, 'Jerusalem');
     await choose(tester, 'pref-israel-mode', 'Diaspora');
+    await choose(tester, 'pref-time-format', '24-hour');
     await choose(tester, 'pref-rain', RainOverride.winter.displayName);
     await choose(tester, 'pref-condition-TACHANUN', 'Never said');
     await choose(tester, 'pref-condition-HALLEL', 'Always said');
+    await toggle(tester, 'pref-analytics');
 
     final current = preferences.current;
     expect(current.themeMode, AppThemeMode.dark);
+    expect(current.keepScreenOn, isFalse);
     expect(current.nusach, Nusach.sefard);
     expect(current.showTranslation, isFalse);
     expect(current.translationLayout, TranslationLayout.sideHebrewLeft);
     expect(current.showInstructions, isTrue);
     expect(current.manualCityId, 'JERUSALEM');
     expect(current.israelMode, IsraelMode.diaspora);
+    expect(current.timeFormat, TimeFormatMode.hour24);
     expect(current.rainOverride, RainOverride.winter);
     expect(current.overrideFor(TefillaCondition.tachanun), ConditionOverride.hide);
     expect(current.overrideFor(TefillaCondition.hallel), ConditionOverride.show);
+    expect(current.analyticsEnabled, isFalse);
 
     final stored = await SharedPreferences.getInstance();
     expect(stored.getString(PreferenceKeys.conditionOverrides), 'TACHANUN=HIDE;HALLEL=SHOW');
@@ -82,7 +104,8 @@ void main() {
     expect(find.text('Sefard'), findsOneWidget);
     expect(find.text('Side by side — Hebrew left'), findsOneWidget);
     expect(find.text('Jerusalem'), findsOneWidget);
-    expect(find.text('Dark mode'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('pref-theme')), matching: find.text('Dark')), findsOneWidget);
+    expect(find.text('24-hour'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('pref-condition-TACHANUN')),
       200,
@@ -167,5 +190,84 @@ void main() {
     expect(blocks.whereType<MarkdownTable>().single.rows, [
       ['1', '2'],
     ]);
+  });
+
+  testWidgets('searchable city picker filters cities and supports Device location', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    final preferences = await preferencesWith({'onboarding_done': true});
+    await pumpApp(tester, preferences);
+    await tapDrawerItem(tester, find.text('Preferences'));
+
+    final row = find.byKey(const ValueKey('pref-location'));
+    await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const ValueKey('city-picker-search')), 'New York');
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ListTile, 'New York (Brooklyn)'), findsOneWidget);
+    expect(find.widgetWithText(ListTile, 'Jerusalem'), findsNothing);
+
+    await tester.tap(find.widgetWithText(ListTile, 'New York (Brooklyn)'));
+    await settleApp(tester);
+    expect(preferences.current.manualCityId, 'NEW_YORK');
+    expect(find.text('New York (Brooklyn)'), findsOneWidget);
+
+    await chooseCity(tester, 'Device location', query: 'Device');
+    expect(preferences.current.manualCityId, '');
+    expect(find.text('Device location'), findsOneWidget);
+  });
+
+  testWidgets('tapping switch row label toggles switch and Edot HaMizrach shows translation note', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    final preferences = await preferencesWith({'onboarding_done': true});
+    await pumpApp(tester, preferences);
+    await tapDrawerItem(tester, find.text('Preferences'));
+
+    await tester.tap(find.text('Keep screen on while davening'));
+    await settleApp(tester);
+    expect(preferences.current.keepScreenOn, isFalse);
+
+    expect(find.text('English translation is currently included for Ashkenaz and Sefard.'), findsNothing);
+    await choose(tester, 'pref-nusach', 'Edot HaMizrach');
+    expect(find.text('English translation is currently included for Ashkenaz and Sefard.'), findsOneWidget);
+  });
+
+  testWidgets('text size slider renders live Hebrew sample preview in selected font', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    final preferences = await preferencesWith({'onboarding_done': true, 'hebrew_font': 'KETER_YG'});
+    await pumpApp(tester, preferences);
+    await tapDrawerItem(tester, find.text('Preferences'));
+
+    final sliderRow = find.byKey(const ValueKey('pref-text-size'));
+    final preview = tester.widget<Text>(find.descendant(of: sliderRow, matching: find.text(hebrewSample)));
+    expect(preview.style!.fontFamily, 'KeterYG');
+    expect(preview.style!.fontSize, 16);
+  });
+
+  test('inlineSpans turns http and https URLs into underlined tappable spans', () {
+    const linkColor = Color(0xFF123456);
+    final root = inlineSpans(
+      'See (https://www.sefaria.org, http://example.com/a).',
+      const TextStyle(fontSize: 14),
+      linkColor: linkColor,
+    ).single;
+    final children = root.children!.cast<TextSpan>();
+    final links = children.where((span) => span.recognizer is TapGestureRecognizer).toList();
+    expect(links.map((span) => span.text), ['https://www.sefaria.org', 'http://example.com/a']);
+    for (final link in links) {
+      expect(link.style!.color, linkColor);
+      expect(link.style!.decoration, TextDecoration.underline);
+    }
+    expect(root.toPlainText(), 'See (https://www.sefaria.org, http://example.com/a).');
   });
 }

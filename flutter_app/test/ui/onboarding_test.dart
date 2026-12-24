@@ -1,6 +1,7 @@
 import 'package:davening/data/preferences/preferences_repository.dart';
 import 'package:davening/data/tefilla/nusach.dart';
 import 'package:davening/ui/components/onboarding_dialog.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,6 +33,18 @@ void main() {
     expect(stored.getBool(PreferenceKeys.onboardingDone), isTrue);
   });
 
+  testWidgets('onboarding nusach title uses normal onSurface color while description is muted', (tester) async {
+    await pumpApp(tester, await preferencesWith({}));
+    final dialogContext = tester.element(find.byType(OnboardingDialog));
+    final theme = Theme.of(dialogContext);
+    final title = tester.widget<Text>(find.text(Nusach.ashkenaz.displayName));
+    final description = tester.widget<Text>(find.text('The Ashkenazi rite, with English translation.'));
+
+    expect(title.style?.color, theme.textTheme.bodyLarge?.color);
+    expect(title.style?.color, theme.colorScheme.onSurface);
+    expect(description.style?.color, theme.colorScheme.onSurfaceVariant);
+  });
+
   testWidgets('dismissing the dialog keeps Ashkenaz and does not ask again', (tester) async {
     final preferences = await preferencesWith({});
     await pumpApp(tester, preferences);
@@ -46,6 +59,7 @@ void main() {
   testWidgets('the dialog is not shown once onboarding is done', (tester) async {
     await pumpApp(tester, await preferencesWith({'onboarding_done': true, 'nusach': 'sefard'}));
     expect(find.byType(OnboardingDialog), findsNothing);
-    expect(find.text('Shacharit שחרית'), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-SHACHARIT')), findsOneWidget);
+    expect(find.text('Shacharit'), findsOneWidget);
   });
 }

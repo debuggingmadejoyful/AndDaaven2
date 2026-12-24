@@ -1,4 +1,6 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/app_theme.dart';
 
@@ -180,19 +182,55 @@ sealed class MarkdownBlock {
   Widget build(BuildContext context);
 }
 
-List<TextSpan> inlineSpans(String text, TextStyle base) {
+Future<void> _launchExternalUrl(String url) async {
+  try {
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  } catch (_) {}
+}
+
+String _trimTrailingUrlPunctuation(String raw) {
+  var end = raw.length;
+  while (end > 0) {
+    final ch = raw[end - 1];
+    if (ch == '.' || ch == ',' || ch == ';' || ch == ':') {
+      end--;
+    } else {
+      break;
+    }
+  }
+  return raw.substring(0, end);
+}
+
+List<TextSpan> inlineSpans(String text, TextStyle base, {Color? linkColor}) {
   final spans = <TextSpan>[];
-  final pattern = RegExp(r'\*\*(.+?)\*\*|`(.+?)`');
+  final pattern = RegExp(r'\*\*(.+?)\*\*|`(.+?)`|(https?://[^\s)\]>]+)');
   var index = 0;
   for (final match in pattern.allMatches(text)) {
     if (match.start > index) spans.add(TextSpan(text: text.substring(index, match.start)));
     final bold = match.group(1);
+    final code = match.group(2);
+    final rawUrl = match.group(3);
     if (bold != null) {
       spans.add(TextSpan(text: bold, style: const TextStyle(fontWeight: FontWeight.bold)));
-    } else {
-      spans.add(TextSpan(text: match.group(2), style: const TextStyle(fontFamily: 'monospace')));
+      index = match.end;
+    } else if (code != null) {
+      spans.add(TextSpan(text: code, style: const TextStyle(fontFamily: 'monospace')));
+      index = match.end;
+    } else if (rawUrl != null) {
+      final url = _trimTrailingUrlPunctuation(rawUrl);
+      spans.add(
+        TextSpan(
+          text: url,
+          style: TextStyle(
+            color: linkColor,
+            decoration: TextDecoration.underline,
+            decorationColor: linkColor,
+          ),
+          recognizer: TapGestureRecognizer()..onTap = () => _launchExternalUrl(url),
+        ),
+      );
+      index = match.start + url.length;
     }
-    index = match.end;
   }
   if (index < text.length) spans.add(TextSpan(text: text.substring(index)));
   return [TextSpan(style: base, children: spans)];
@@ -221,10 +259,21 @@ class MarkdownParagraph extends MarkdownBlock {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Text.rich(TextSpan(children: inlineSpans(text, Theme.of(context).textTheme.bodyMedium!))),
-      );
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Text.rich(
+        TextSpan(
+          children: inlineSpans(
+            text,
+            theme.textTheme.bodyMedium!,
+            linkColor: theme.colorScheme.primary,
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class MarkdownTable extends MarkdownBlock {
@@ -237,6 +286,7 @@ class MarkdownTable extends MarkdownBlock {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final base = theme.textTheme.bodyMedium!;
+    final linkColor = theme.colorScheme.primary;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
@@ -265,7 +315,7 @@ class MarkdownTable extends MarkdownBlock {
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),
                                 ),
-                                ...inlineSpans(row[column], base),
+                                ...inlineSpans(row[column], base, linkColor: linkColor),
                               ],
                             ),
                           ),

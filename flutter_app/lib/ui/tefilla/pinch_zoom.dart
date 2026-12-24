@@ -41,18 +41,22 @@ class PinchZoomListener extends StatefulWidget {
 
 class _PinchZoomListenerState extends State<PinchZoomListener> {
   final Map<int, Offset> _pointers = {};
+  int? _firstPointer;
+  int? _secondPointer;
   double? _startDistance;
 
-  double _spread() {
-    final positions = _pointers.values.take(2).toList();
-    return (positions[0] - positions[1]).distance;
-  }
+  double _spread() => (_pointers[_firstPointer!]! - _pointers[_secondPointer!]!).distance;
 
   void _down(PointerDownEvent event) {
     _pointers[event.pointer] = event.position;
-    if (_pointers.length == 2 && _startDistance == null) {
-      final spread = _spread();
+    if (_startDistance == null && _pointers.length >= 2) {
+      final keys = _pointers.keys.take(2).toList();
+      final first = keys[0];
+      final second = keys[1];
+      final spread = (_pointers[first]! - _pointers[second]!).distance;
       if (spread <= 0) return;
+      _firstPointer = first;
+      _secondPointer = second;
       _startDistance = spread;
       widget.onStart();
     }
@@ -62,13 +66,30 @@ class _PinchZoomListenerState extends State<PinchZoomListener> {
     if (!_pointers.containsKey(event.pointer)) return;
     _pointers[event.pointer] = event.position;
     final start = _startDistance;
-    if (start == null || _pointers.length < 2) return;
+    final first = _firstPointer;
+    final second = _secondPointer;
+    if (start == null || first == null || second == null) return;
+    if (event.pointer != first && event.pointer != second) return;
+    if (!_pointers.containsKey(first) || !_pointers.containsKey(second)) return;
     widget.onUpdate(_spread() / start);
   }
 
   void _up(PointerEvent event) {
     _pointers.remove(event.pointer);
-    if (_pointers.length < 2 && _startDistance != null) {
+    if (_startDistance == null) return;
+    if (event is PointerCancelEvent) {
+      _pointers.clear();
+      _firstPointer = null;
+      _secondPointer = null;
+      _startDistance = null;
+      widget.onEnd();
+      return;
+    }
+    final firstActive = _firstPointer != null && _pointers.containsKey(_firstPointer);
+    final secondActive = _secondPointer != null && _pointers.containsKey(_secondPointer);
+    if (!firstActive && !secondActive) {
+      _firstPointer = null;
+      _secondPointer = null;
       _startDistance = null;
       widget.onEnd();
     }

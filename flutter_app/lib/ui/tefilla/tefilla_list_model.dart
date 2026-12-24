@@ -35,10 +35,11 @@ class FooterItem extends TefillaListItem {
 }
 
 class SectionEntry {
-  const SectionEntry(this.title, this.itemIndex);
+  const SectionEntry(this.title, this.itemIndex, {this.titleEn});
 
   final String title;
   final int itemIndex;
+  final String? titleEn;
 }
 
 class TefillaListModel {
@@ -58,7 +59,7 @@ class TefillaListModel {
       final hasOrphans = showInstructions && section.orphanInstructions.isNotEmpty;
       if (!section.hasText && !hasOrphans) continue;
       final base = (sectionIndex[section.section] ?? 0) * _sectionStride;
-      entries.add(SectionEntry(section.title, items.length));
+      entries.add(SectionEntry(section.title, items.length, titleEn: section.titleEn));
       items.add(SectionHeaderItem(base, section));
       if (hasOrphans) items.add(OrphanInstructionsItem(base + 1, section.orphanInstructions));
       final paragraphIndex = Map<TefillaParagraph, int>.identity();

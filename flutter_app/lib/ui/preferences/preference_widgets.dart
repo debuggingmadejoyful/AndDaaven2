@@ -184,15 +184,18 @@ class PreferenceSwitchRow extends StatelessWidget {
   final ValueChanged<bool> onChanged;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Row(
-      children: [
-        Expanded(child: Text(label, style: context.composeBody())),
-        Switch(value: value, onChanged: onChanged, padding: const EdgeInsets.symmetric(vertical: 8)),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) => InkWell(
+        onTap: () => onChanged(!value),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(
+            children: [
+              Expanded(child: Text(label, style: context.composeBody())),
+              Switch(value: value, onChanged: onChanged, padding: const EdgeInsets.symmetric(vertical: 8)),
+            ],
+          ),
+        ),
+      );
 }
 
 class PreferenceLinkRow extends StatelessWidget {
@@ -217,12 +220,20 @@ class PreferenceLinkRow extends StatelessWidget {
 }
 
 class TextSizeSlider extends StatefulWidget {
-  const TextSizeSlider({super.key, required this.value, required this.min, required this.max, required this.onChanged});
+  const TextSizeSlider({
+    super.key,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.onChanged,
+    this.hebrewFont,
+  });
 
   final double value;
   final double min;
   final double max;
   final ValueChanged<double> onChanged;
+  final HebrewFont? hebrewFont;
 
   @override
   State<TextSizeSlider> createState() => _TextSizeSliderState();
@@ -234,25 +245,56 @@ class _TextSizeSliderState extends State<TextSizeSlider> {
   @override
   Widget build(BuildContext context) {
     final shown = (_dragging ?? widget.value).clamp(widget.min, widget.max);
-    return Row(
+    final font = widget.hebrewFont;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: Slider(
-            value: shown,
-            min: widget.min,
-            max: widget.max,
-            divisions: (widget.max - widget.min).round(),
-            onChanged: (value) => setState(() => _dragging = value),
-            onChangeEnd: (value) {
-              setState(() => _dragging = null);
-              widget.onChanged(value.roundToDouble());
-            },
+        Row(
+          children: [
+            Expanded(
+              child: Slider(
+                value: shown,
+                min: widget.min,
+                max: widget.max,
+                divisions: (widget.max - widget.min).round(),
+                onChanged: (value) => setState(() => _dragging = value),
+                onChangeEnd: (value) {
+                  setState(() => _dragging = null);
+                  widget.onChanged(value.roundToDouble());
+                },
+              ),
+            ),
+            SizedBox(
+              width: 48,
+              child: Text('${shown.round()} sp', textAlign: TextAlign.end, style: context.composeBody(fontSize: 14)),
+            ),
+          ],
+        ),
+        if (font != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                hebrewSample,
+                textDirection: TextDirection.rtl,
+                textAlign: TextAlign.start,
+                style: font.applyTo(
+                  TextStyle(
+                    inherit: false,
+                    fontSize: shown,
+                    color: scheme.onSurface,
+                    textBaseline: TextBaseline.alphabetic,
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
-        SizedBox(
-          width: 48,
-          child: Text('${shown.round()} sp', textAlign: TextAlign.end, style: context.composeBody(fontSize: 14)),
-        ),
       ],
     );
   }

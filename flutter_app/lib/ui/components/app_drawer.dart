@@ -25,8 +25,9 @@ class AppDrawer extends ConsumerWidget {
     return Drawer(
       child: SafeArea(
         right: false,
-        bottom: false,
+        bottom: true,
         child: SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -42,23 +43,14 @@ class AppDrawer extends ConsumerWidget {
                   key: ValueKey('drawer-${type.key}'),
                   label: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Flexible(child: Text(type.englishName, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                      const SizedBox(width: 8),
                       Flexible(
-                        child: Builder(
-                          builder: (context) => Text(
-                            type.hebrewName,
-                            textDirection: TextDirection.rtl,
-                            style: TextStyle(
-                              inherit: false,
-                              fontSize: 14,
-                              color: DefaultTextStyle.of(context).style.color,
-                              leadingDistribution: TextLeadingDistribution.even,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                        child: HebrewText(
+                          type.hebrewName,
+                          style: const TextStyle(fontSize: 14),
                         ),
                       ),
                     ],

@@ -50,11 +50,12 @@ class TefillaTextBlock extends StatelessWidget {
     final translation = en;
     final hasHebrew = he.isNotEmpty;
     final hasTranslation = showTranslation && translation != null && translation.isNotEmpty;
+    final sideBySide = hasTranslation && hasHebrew && layout != TranslationLayout.below;
 
     Widget hebrewText() => Text.rich(
           tefillaMarkupSpan(he, style: hebrewStyle, mutedColor: muted),
           style: hebrewStyle,
-          textAlign: TextAlign.justify,
+          textAlign: sideBySide ? TextAlign.start : TextAlign.justify,
           textDirection: TextDirection.rtl,
         );
 
@@ -65,15 +66,11 @@ class TefillaTextBlock extends StatelessWidget {
           textDirection: TextDirection.ltr,
         );
 
-    if (hasTranslation && hasHebrew && layout != TranslationLayout.below) {
-      final hebrewColumn = Expanded(
-        child: Padding(padding: const EdgeInsets.only(bottom: 2), child: hebrewText()),
-      );
-      final translationColumn = Expanded(
-        child: Padding(padding: const EdgeInsets.only(bottom: 2), child: translationText()),
-      );
+    if (sideBySide) {
+      final hebrewColumn = Expanded(child: hebrewText());
+      final translationColumn = Expanded(child: translationText());
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
         child: Row(
           textDirection: TextDirection.ltr,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,9 +86,12 @@ class TefillaTextBlock extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (hasHebrew)
-          Padding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 2), child: hebrewText()),
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, hasTranslation ? 4 : 8),
+            child: hebrewText(),
+          ),
         if (hasTranslation)
-          Padding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 4), child: translationText()),
+          Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 10), child: translationText()),
       ],
     );
   }
@@ -161,7 +161,29 @@ class TefillaParagraphView extends StatelessWidget {
       hebrewFont: hebrewFont,
       bold: paragraph.bold,
     );
-    if (!showInstructions || !paragraph.hasAttachedInstructions) return main;
+    if (!showInstructions || !paragraph.hasAttachedInstructions) {
+      if (!showInstructions && paragraph.hasInstructions) {
+        final accent = Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.7);
+        return Stack(
+          children: [
+            main,
+            Positioned(
+              top: 2,
+              bottom: 10,
+              right: 6,
+              width: 3,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: accent,
+                  borderRadius: BorderRadius.circular(1.5),
+                ),
+              ),
+            ),
+          ],
+        );
+      }
+      return main;
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -197,20 +219,23 @@ class TefillaSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final scheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: const EdgeInsets.all(8),
-          child: Text(
-            section.title,
-            textAlign: TextAlign.start,
-            textDirection: TextDirection.rtl,
-            style: hebrewFont.applyTo(_plainStyle(context, textSize)).copyWith(
-              decoration: TextDecoration.underline,
-              decorationColor: onSurface,
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: Container(
+            padding: const EdgeInsets.only(bottom: 6),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: scheme.outlineVariant, width: 1)),
+            ),
+            child: Text(
+              section.title,
+              textAlign: TextAlign.start,
+              textDirection: TextDirection.rtl,
+              style: hebrewFont.applyTo(_plainStyle(context, textSize)),
             ),
           ),
         ),
@@ -234,7 +259,7 @@ class OmerBanner extends StatelessWidget {
     final style = _plainStyle(context, 14, color: scheme.onSecondaryContainer).copyWith(fontWeight: FontWeight.bold);
     final hebrewCount = hebrew;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: scheme.secondaryContainer,

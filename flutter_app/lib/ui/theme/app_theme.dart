@@ -8,7 +8,7 @@ abstract final class AppTheme {
   static ThemeData get dark => _build(darkColorScheme);
 
   static TextTheme _textTheme(ColorScheme scheme) {
-    final base = Typography.material2021(colorScheme: scheme, platform: TargetPlatform.android);
+    final base = Typography.material2021(colorScheme: scheme);
     final colored = (scheme.brightness == Brightness.dark ? base.white : base.black).merge(base.englishLike);
     return colored
         .apply(

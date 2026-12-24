@@ -64,7 +64,7 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(choice.nusach.displayName, style: theme.textTheme.bodyLarge?.copyWith(color: muted)),
+                                Text(choice.nusach.displayName, style: theme.textTheme.bodyLarge),
                                 Text(choice.description, style: theme.textTheme.bodySmall?.copyWith(color: muted)),
                               ],
                             ),
