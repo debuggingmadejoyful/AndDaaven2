@@ -123,16 +123,30 @@ void main() {
     final tenCommandments = shacharit.sections.firstWhere((s) => s.title == 'עשרת הדברות');
     expect(tenCommandments.paragraphs.first.en, contains('I am the LORD thy God'));
     expect(shacharit.source, contains('Tanach with Nikkud'));
+    expect(shacharit.sections.any((s) => s.title == 'וידוי וי"ג מידות'), isFalse);
+    final shirShelYom = shacharit.sections.firstWhere((s) => s.title == 'שיר של יום');
+    expect(shirShelYom.paragraphs[1].weekday, 1);
+
+    final ashMincha = await assetsRepo.load(TefillaType.mincha, Nusach.ashkenaz);
+    expect(ashMincha.sections.any((s) => s.title == 'וידוי וי"ג מידות'), isFalse);
 
     final ashMaariv = await assetsRepo.load(TefillaType.maariv, Nusach.ashkenaz);
     expect(ashMaariv.source, isNot(contains('Siddur Veshinantam')));
     expect(ashMaariv.sections.any((s) => s.title == 'ויתן לך'), isFalse);
+    final baruchHashem = ashMaariv.sections.firstWhere((s) => s.title == 'ברוך ה׳ לעולם');
+    expect(baruchHashem.condition, TefillaCondition.diasporaOnly);
+    final ashOmer = ashMaariv.sections.firstWhere((s) => s.title == 'ספירת העומר');
+    expect(ashOmer.paragraphs[6].omerDay, 1);
+
+    final sefBerachot = await assetsRepo.load(TefillaType.berachot, Nusach.sefard);
+    expect(sefBerachot.sections.first.title, 'ברכת המזון');
 
     final edotMaariv = await assetsRepo.load(TefillaType.maariv, Nusach.edotHamizrach);
     final omer = edotMaariv.sections.last;
     expect(omer.title, 'ספירת העומר');
     expect(omer.condition, TefillaCondition.omer);
     expect(omer.paragraphs, isNotEmpty);
+    expect(omer.paragraphs[4].omerDay, 1);
 
     final esther = await assetsRepo.load(TefillaType.esther, Nusach.ashkenaz);
     expect(esther.sections, hasLength(10));

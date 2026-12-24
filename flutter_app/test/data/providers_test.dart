@@ -52,6 +52,7 @@ void main() {
   Future<ProviderContainer> containerWith(
     Map<String, Object> preferences, {
     FakeDeviceLocationSource? device,
+    DateTime? clock,
   }) async {
     SharedPreferences.setMockInitialValues(preferences);
     final repository = await PreferencesRepository.load();
@@ -64,7 +65,7 @@ void main() {
         locationRepositoryProvider.overrideWithValue(
           LocationRepository(deviceSource: device ?? FakeDeviceLocationSource()),
         ),
-        clockProvider.overrideWithValue(() => noonInJerusalem),
+        clockProvider.overrideWithValue(() => clock ?? noonInJerusalem),
       ],
     );
     addTearDown(container.dispose);
@@ -156,5 +157,25 @@ void main() {
     expect(table!.date, roshChodeshIyar);
     expect(table.entries, hasLength(13));
     expect(table.entries.every((entry) => entry.time != null), isTrue);
+  });
+
+  test('rulingProvider passes nusach and jerusalem detection to LiturgyEngine', () async {
+    final container = await containerWith({'manual_city': CityPreset.jerusalem.id});
+    final ashkRuling = await settle(container, rulingProvider(TefillaType.shacharit).future);
+    expect(ashkRuling!.isSaid(TefillaCondition.moridHatal), isFalse);
+
+    await container.read(preferencesProvider.notifier).setNusach(Nusach.sefard);
+    final sefardRuling = await settle(container, rulingProvider(TefillaType.shacharit).future);
+    expect(sefardRuling!.isSaid(TefillaCondition.moridHatal), isTrue);
+
+    final shushan5786 = gregorianDateOfHebrew(5786, JewishDate.ADAR, 15);
+    final noonShushan = instantAt(shushan5786, TimeZones.location('Asia/Jerusalem'), 12);
+    final jerusalemContainer = await containerWith({'manual_city': CityPreset.jerusalem.id}, clock: noonShushan);
+    final jerusalemRuling = await settle(jerusalemContainer, rulingProvider(TefillaType.shacharit).future);
+    expect(jerusalemRuling!.isSaid(TefillaCondition.alHanissimPurim), isTrue);
+
+    final telAvivContainer = await containerWith({'manual_city': CityPreset.telAviv.id}, clock: noonShushan);
+    final telAvivRuling = await settle(telAvivContainer, rulingProvider(TefillaType.shacharit).future);
+    expect(telAvivRuling!.isSaid(TefillaCondition.alHanissimPurim), isFalse);
   });
 }

@@ -944,11 +944,13 @@
         {
           "he": "מזמור לתודה יש לאומרו בנגינה שכל השירות עתידות ליבטל חוץ ממזמור לתודה (ראה ויק\"ר ט,ז). ואין אומרים מזמור לתודה בשבת ויו\"ט, או בימי פסח שאין תודה קריבה בהם משום חמץ, ולא בערב פסח.",
           "en": "Psalm 100 was recited in the Temple only on those days when thank-offerings were offered on the Altar. It is therefore omitted on Shabbos, on Yom Tov, on the day before Yom Kippur, on the day before Pesach, and also on the intermediate days of Pesach, when only obligatory-offerings were offered. Our Sages declare (<i>Midrash Rabbah Tzav,</i> 9) \"In the future, even though all things on earth will be in such an ideal state that there will be no more cause for prayers and offerings, prayers of gratitude, and offerings of thanksgiving will nevertheless not cease.\" Ordinarily, when a person is saved from a fatal illness, is released from captivity, or returns from a risky journey, he pronounces the special blessing <i>Hagomeil</i>. Our Sages, instituted psalm 100 in our daily prayers as an expression of thanks for the many unrecognized miracles God performs in our behalf every day.",
-          "instruction": true
+          "instruction": true,
+          "condition": "MIZMOR_LETODA"
         },
         {
           "he": "<b>מִזְמוֹר לְתוֹדָה</b> הָרִֽיעוּ לַיהוָֹה כָּל־הָאָֽרֶץ: עִבְדוּ אֶת יְהֹוָה בְּשִׂמְחָה בֹּֽאוּ לְפָנָיו בִּרְנָנָה: דְּעוּ כִּי־יְהֹוָה הוּא אֱלֹהִים הוּא עָשָֽׂנוּ וְלוֹ (וְלֹא) אֲנַֽחְנוּ עַמּוֹ וְצֹאן מַרְעִיתוֹ: בֹּֽאוּ שְׁעָרָיו בְּתוֹדָה חֲצֵרֹתָיו בִּתְהִלָּה הֽוֹדוּ לוֹ בָּרְ֒כוּ שְׁמוֹ: כִּי־טוֹב יְהֹוָה לְעוֹלָם חַסְדּוֹ וְעַד־דֹּר וָדֹר אֱמוּנָתוֹ:",
-          "en": "A psalm of thanksgiving: Shout for joy to Adonoy, everyone on earth. Serve Adony with joy, come before Him with exultation. Know that Adonoy is God, He has made us, and we are His, His people and the sheep of His pasturing. Enter His gates with thanksgiving, His courtyards with praise. Give thanks to Him, bless His Name for Adonoy is good, His loving kindness is eternal, and to every generation His faithfulness [extends.]"
+          "en": "A psalm of thanksgiving: Shout for joy to Adonoy, everyone on earth. Serve Adony with joy, come before Him with exultation. Know that Adonoy is God, He has made us, and we are His, His people and the sheep of His pasturing. Enter His gates with thanksgiving, His courtyards with praise. Give thanks to Him, bless His Name for Adonoy is good, His loving kindness is eternal, and to every generation His faithfulness [extends.]",
+          "condition": "MIZMOR_LETODA"
         },
         {
           "he": "שמונה עשר פסוקי יהי כבוד כנגד שמונה עשרה ברכות דשמונה עשרה. ולפיכך הכניסום בתוך פסוקי דזמרה. (ערוך השולחן, אורח חיים נ, ד)",
@@ -1717,7 +1719,7 @@
         {
           "he": "<small>לפסח:</small> חַג הַמַּצּוֹת הַזֶּה",
           "en": "the <i>Festival of Matzos</i>",
-          "condition": "CHOL_HAMOED"
+          "condition": "CHOL_HAMOED_PESACH"
         },
         {
           "he": "<small>לסכות:</small> חַג הַסֻּכּוֹת הַזֶּה",
@@ -2356,20 +2358,24 @@
         },
         {
           "he": "בר\"ח ובחוה\"מ פסח גם שני הימים האחרונים של פסח מדלגין זה:",
-          "instruction": true
+          "instruction": true,
+          "condition": "FULL_HALLEL"
         },
         {
-          "he": "<b>לֹא לָנוּ</b> יְהֹוָה לֹא לָנוּ. כִּי לְשִׁמְךָ תֵּן כָּבוֹד. עַל חַסְדְּךָ עַל אֲמִתֶּךָ: לָמָּה יֹאמְרוּ הַגּוֹיִם. אַיֵה נָא אֱלֹהֵיהֶם: וֵאלֹהֵינוּ בַשָּׁמָיִם. כֹּל אֲשֶׁר חָפֵץ עָשָׂה: עֲצַבֵּיהֶם כֶּסֶף וְזָהָב. מַעֲשֵׂה יְדֵי אָדָם: פֶּה לָהֶם וְלֹא יְדַבֵּרוּ. עֵינַיִם לָהֶם וְלֹא יִרְאוּ: אָזְנַיִם לָהֶם וְלֹא יִשְׁמָעוּ. אַף לָהֶם וְלֹא יְרִיחוּן: יְדֵיהֶם וְלֹא יְמִישׁוּן. רַגְלֵיהֶם וְלֹא יְהַלֵּכוּ. לֹא יֶהְגּוּ בִּגְרוֹנָם: כְּמוֹהֶם יִהְיוּ עֹשֵׂיהֶם. כֹּל אֲשֶׁר בֹּטֵחַ בָּהֶם: יִשְׂרָאֵל בְּטַח בַּיהֹוָה. עֶזְרָם וּמָגִנָּם הוּא: בֵּית אַהֲרֹן בִּטְחוּ בַּיהֹוָה. עֶזְרָם וּמָגִנָּם הוּא: יִרְאֵי יְהֹוָה בִּטְחוּ בַּיהֹוָה. עֶזְרָם וּמָגִנָּם הוּא:"
+          "he": "<b>לֹא לָנוּ</b> יְהֹוָה לֹא לָנוּ. כִּי לְשִׁמְךָ תֵּן כָּבוֹד. עַל חַסְדְּךָ עַל אֲמִתֶּךָ: לָמָּה יֹאמְרוּ הַגּוֹיִם. אַיֵה נָא אֱלֹהֵיהֶם: וֵאלֹהֵינוּ בַשָּׁמָיִם. כֹּל אֲשֶׁר חָפֵץ עָשָׂה: עֲצַבֵּיהֶם כֶּסֶף וְזָהָב. מַעֲשֵׂה יְדֵי אָדָם: פֶּה לָהֶם וְלֹא יְדַבֵּרוּ. עֵינַיִם לָהֶם וְלֹא יִרְאוּ: אָזְנַיִם לָהֶם וְלֹא יִשְׁמָעוּ. אַף לָהֶם וְלֹא יְרִיחוּן: יְדֵיהֶם וְלֹא יְמִישׁוּן. רַגְלֵיהֶם וְלֹא יְהַלֵּכוּ. לֹא יֶהְגּוּ בִּגְרוֹנָם: כְּמוֹהֶם יִהְיוּ עֹשֵׂיהֶם. כֹּל אֲשֶׁר בֹּטֵחַ בָּהֶם: יִשְׂרָאֵל בְּטַח בַּיהֹוָה. עֶזְרָם וּמָגִנָּם הוּא: בֵּית אַהֲרֹן בִּטְחוּ בַּיהֹוָה. עֶזְרָם וּמָגִנָּם הוּא: יִרְאֵי יְהֹוָה בִּטְחוּ בַּיהֹוָה. עֶזְרָם וּמָגִנָּם הוּא:",
+          "condition": "FULL_HALLEL"
         },
         {
           "he": "<b>יְהֹוָה</b> זְכָרָנוּ יְבָרֵךְ, יְבָרֵךְ אֶת בֵּית יִשְׂרָאֵל, יְבָרֵךְ אֶת בֵּית אַהֲרֹן: יְבָרֵךְ יִרְאֵי יְהֹוָה, הַקְּטַנִּים עִם הַגְּדֹלִים: יֹסֵף יְהֹוָה עֲלֵיכֶם, עֲלֵיכֶם וְעַל בְּנֵיכֶם: בְּרוּכִים אַתֶּם לַיהֹוָה, עֹשֵׂה שָׁמַיִם וָאָרֶץ: הַשָּׁמַיִם שָׁמַיִם לַיהֹוָה, וְהָאָרֶץ נָתַן לִבְנֵי אָדָם: לֹא הַמֵּתִים יְהַלְלוּ יָהּ, וְלֹא כָּל יֹרְדֵי דוּמָה: וַאֲנַחְנוּ | נְבָרֵךְ יָהּ, מֵעַתָּה וְעַד עוֹלָם, הַלְלוּיָהּ:"
         },
         {
           "he": "בר\"ח ובחוה\"מ פסח גם שני הימים האחרונים של פסח מדלגין זה:",
-          "instruction": true
+          "instruction": true,
+          "condition": "FULL_HALLEL"
         },
         {
-          "he": "<b>אָהַבְתִּי</b> כִּי יִשְׁמַע יְהֹוָה אֶת קוֹלִי תַּחֲנוּנָי: כִּי הִטָּה אָזְנוֹ לִי. וּבְיָמַי אֶקְרָא: אֲפָפוּנִי חֶבְלֵי מָוֶת. וּמְצָרֵי שְׁאוֹל מְצָאוּנִי. צָרָה וְיָגוֹן אֶמְצָא: וּבְשֵׁם יְהֹוָה אֶקְרָא. אָנָּה יְהֹוָה מַלְּטָה נַפְשִׁי: חַנּוּן יְהֹוָה וְצַדִּיק. וֵאלֹהֵינוּ מְרַחֵם: שֹׁמֵר פְּתָאיִם יְהֹוָה. דַּלּוֹתִי וְלִי יְהוֹשִׁיעַ: שׁוּבִי נַפְשִׁי לִמְנוּחָיְכִי. כִּי יְהֹוָה גָּמַל עָלָיְכִי: כִּי חִלַּצְתָּ נַפְשִׁי מִמָּוֶת. אֶת עֵינִי מִן דִּמְעָה. אֶת רַגְלִי מִדֶּחִי: אֶתְהַלֵךְ לִפְנֵי יְהֹוָה. בְּאַרְצוֹת הַחַיִּים: הֶאֱמַנְתִּי כִּי אֲדַבֵּר. אֲנִי עָנִיתִי מְאֹד: אֲנִי אָמַרְתִּי בְחָפְזִי. כָּל הָאָדָם כֹּזֵב:"
+          "he": "<b>אָהַבְתִּי</b> כִּי יִשְׁמַע יְהֹוָה אֶת קוֹלִי תַּחֲנוּנָי: כִּי הִטָּה אָזְנוֹ לִי. וּבְיָמַי אֶקְרָא: אֲפָפוּנִי חֶבְלֵי מָוֶת. וּמְצָרֵי שְׁאוֹל מְצָאוּנִי. צָרָה וְיָגוֹן אֶמְצָא: וּבְשֵׁם יְהֹוָה אֶקְרָא. אָנָּה יְהֹוָה מַלְּטָה נַפְשִׁי: חַנּוּן יְהֹוָה וְצַדִּיק. וֵאלֹהֵינוּ מְרַחֵם: שֹׁמֵר פְּתָאיִם יְהֹוָה. דַּלּוֹתִי וְלִי יְהוֹשִׁיעַ: שׁוּבִי נַפְשִׁי לִמְנוּחָיְכִי. כִּי יְהֹוָה גָּמַל עָלָיְכִי: כִּי חִלַּצְתָּ נַפְשִׁי מִמָּוֶת. אֶת עֵינִי מִן דִּמְעָה. אֶת רַגְלִי מִדֶּחִי: אֶתְהַלֵךְ לִפְנֵי יְהֹוָה. בְּאַרְצוֹת הַחַיִּים: הֶאֱמַנְתִּי כִּי אֲדַבֵּר. אֲנִי עָנִיתִי מְאֹד: אֲנִי אָמַרְתִּי בְחָפְזִי. כָּל הָאָדָם כֹּזֵב:",
+          "condition": "FULL_HALLEL"
         },
         {
           "he": "<b>מָה</b> אָשִׁיב לַיהֹוָה, כָּל תַּגְמוּלוֹהִי עָלָי: כּוֹס יְשׁוּעוֹת אֶשָּׂא, וּבְשֵׁם יְהֹוָה אֶקְרָא: נְדָרַי לַיהֹוָה אֲשַׁלֵּם, נֶגְדָה נָּא לְכָל עַמּוֹ: יָקָר בְּעֵינֵי יְהֹוָה הַמָּוְתָה לַחֲסִידָיו: אָנָּה יְהֹוָה כִּי אֲנִי עַבְדֶּךָ, אֲנִי עַבְדְּךָ בֶּן אֲמָתֶךָ, פִּתַּחְתָּ לְמוֹסֵרָי: לְךָ אֶזְבַּח זֶבַח תּוֹדָה, וּבְשֵׁם יְהֹוָה אֶקְרָא: נְדָרַי לַיהֹוָה אֲשַׁלֵּם, נֶגְדָה נָּא לְכָל עַמּוֹ: בְּחַצְרוֹת | בֵּית יְהֹוָה בְּתוֹכֵכִי יְרוּשָׁלָיִם, הַלְלוּיָהּ:"
@@ -2688,16 +2694,19 @@
         {
           "he": "אלו ימים שאין אומרים בהם למנצח ואל ארך אפים. ר\"ח חנוכה ופורים ערב פסח וערב יו\"כ ותשעה באב. והוא הדין ביום י\"ד וט\"ו באדר ראשון. גם אין אומרים אותם בבית האבל דכללא הוא דאא\"א ולמנצח דינם שוה. (דה\"ח)",
           "en": "Psalm 20 is omitted on the following days: Rosh Chodesh, the day before Yom Kippur, Chanukah, both days of Purim, the day before Passover, the intermediate days of the Festivals (Chol HaMoed), and Tisha b'Av. It is also omitted when prayers are recited in the house of a mourner, the entire month of Nisssan, Pesach Sheni (14th of Iyar) Lag-b'omer, from Rosh Codesh Sivan through the twelfth of the month i.e., 5 days after Shavuoth, the Fifteenth of av, from Erev Yom Kippur until the end of Tishre, the Fifteenth of Shevat, when there is a circumcision in the Synagogue, or when a bride groom during the seven days of his wedding celebration is present.",
-          "instruction": true
+          "instruction": true,
+          "condition": "LAMNATZEACH"
         },
         {
           "he": "מה שתקנו לאומרו בסוף התפלה מפני שאומר במדרש תלים אמר ר' שמעון בר אבא אתה מוצא י\"ח מזמורים מראש הספר ועד פסוק זה ואשרי האיש ולמה רגשו גוים חד הוא כנגד י\"ח ברכות שאדם מתפלל בכל יום. אדם אומר לחבירו תתעני צלותך כך דוד המלך לאחר ששר י\"ח שירות ותושבחות אמר יענך ה' ביום צרה והכי איתא בירושלמי. ובשבתות ובימים טובים אין אומרים אותו מפני שהוא מזמור של תחנה וגם הוא מתחיל יענך ה' ביום צרה ושבתות וימים טובים אינם ימי צרה אלא ימי שמחה. (אבודרהם)",
           "en": "According to Rabbi S.R. Hirsch, this psalm is addressed to David by the people of Israel. It is a testimonial of trust that the people have in the Divinely-appointed king, who is accustomed to victory and triumph. At the same time, it proclaims the eternal truth that the victories which our king wins for our people are to be attributed not to his bravery, nor to his sword, nor to his soldiers, but solely to his relationship with God, His Sanctuary, and His Law.",
-          "instruction": true
+          "instruction": true,
+          "condition": "LAMNATZEACH"
         },
         {
           "he": "לַמְנַצֵּֽחַ מִזְמוֹר לְדָוִד: יַעַנְ֒ךָ יְהֹוָה בְּיוֹם צָרָה יְשַׂגֶּבְ֒ךָ שֵׁם אֱלֺהֵי יַעֲקֹב: יִשְׁלַח עֶזְרְךָ מִקֹּֽדֶשׁ וּמִצִּיּוֹן יִסְעָדֶֽךָּ: יִזְכֹּר כָּל מִנְחֹתֶֽיךָ וְעוֹלָתְ֒ךָ יְדַשְּׁ֒נֶה סֶּֽלָה: יִתֶּן לְךָ כִלְ֒בָבֶֽךָ וְכָל עֲצָתְ֒ךָ יְמַלֵּא: נְרַנְּ֒נָה בִּישׁוּעָתֶֽךָ וּבְ֒שֵׁם אֱלֺהֵֽינוּ נִדְגֹּל יְמַלֵּא יְהֹוָה כָּל מִשְׁאֲלוֹתֶֽיךָ: עַתָּה יָדַֽעְתִּי כִּי הוֹשִֽׁיעַ יְהֹוָה מְשִׁיחוֹ יַעֲנֵֽהוּ מִשְּׁ֒מֵי קָדְשׁוֹ בִּגְ֒בוּרוֹת יֵֽשַׁע יְמִינוֹ: אֵֽלֶּה בָרֶֽכֶב וְאֵֽלֶּה בַסּוּסִים וַאֲנַֽחְנוּ בְּשֵׁם יְהֹוָה אֱלֺהֵֽינוּ נַזְכִּיר: הֵֽמָּה כָּרְ֒עוּ וְנָפָֽלוּ וַאֲנַֽחְנוּ קַֽמְנוּ וַנִּתְעוֹדָד: יְהֹוָה הוֹשִׁיעָה הַמֶּֽלֶךְ יַעֲנֵֽנוּ בְיוֹם קָרְאֵֽנוּ:",
-          "en": "To Him Who grants victory, a Psalm of David May Adonoy answer you on the day of distress; May the Name of Jacob's God fortify you. May He send your help from the Sanctuary, and support you from Zion. May He remember all your meal-offerings, and accept your burnt sacrifices, Selah. May He grant you what your heart desires, and fulfill all your plans. We will sing at Your deliverance, and in the Name of our God, raise our banners; May Adonoy fulfill all your wishes. Now I know that Adonoy has delivered His anointed one, He will answer him from His holy heavens with the mighty deliverance of His right hand. Some [rely] upon chariots and some upon horses, but as for us, upon the Name of Adonoy, our God, we call. They have bowed down and fallen, but we have risen and stand firm. Adonoy, deliver [us], the King will answer us on the day we call."
+          "en": "To Him Who grants victory, a Psalm of David May Adonoy answer you on the day of distress; May the Name of Jacob's God fortify you. May He send your help from the Sanctuary, and support you from Zion. May He remember all your meal-offerings, and accept your burnt sacrifices, Selah. May He grant you what your heart desires, and fulfill all your plans. We will sing at Your deliverance, and in the Name of our God, raise our banners; May Adonoy fulfill all your wishes. Now I know that Adonoy has delivered His anointed one, He will answer him from His holy heavens with the mighty deliverance of His right hand. Some [rely] upon chariots and some upon horses, but as for us, upon the Name of Adonoy, our God, we call. They have bowed down and fallen, but we have risen and stand firm. Adonoy, deliver [us], the King will answer us on the day we call.",
+          "condition": "LAMNATZEACH"
         },
         {
           "he": "מה שתקנו סדר קדושה בסוף התפלה בעבור עמי הארץ המאחרים לבא לתפלה שלא יפסידו שמיעת הקדושה. דאמרינן בשלהי סוטה אמאי קאי עלמא אסדרא דקדושה ואיהא שמיה רבה דאגדתא. ולכך תקנו לתרגם סדר קדושה זה כדי שיבינו עמי הארץ שאין מכירים לדבר בלשון הקדש אלא בלשון תרגום שהיו רגילין לדבר בו באותו זמן. (אבודרהם)",
@@ -2996,105 +3005,128 @@
         {
           "he": "בראשון בשבת:",
           "en": "On Sunday:",
-          "instruction": true
+          "instruction": true,
+          "weekday": 1
         },
         {
           "he": "הַיּוֹם יוֹם רִאשׁוֹן בַּשַּׁבָּת שֶׁבּוֹ הָיוּ הַלְ֒וִיִּם אוֹמְ֒רִים בְּבֵית הַמִּקְדָּשׁ:",
-          "en": "Today is the first day of the week, on which the Levites used to recite in the Holy Temple:"
+          "en": "Today is the first day of the week, on which the Levites used to recite in the Holy Temple:",
+          "weekday": 1
         },
         {
           "he": "לְדָוִד מִזְמוֹר לַיהוָֹה הָאָֽרֶץ וּמְ֒לוֹאָהּ תֵּבֵל וְיֽשְׁ֒בֵי בָהּ: כִּי הוּא עַל יַמִּים יְסָדָהּ וְעַל נְהָרוֹת יְכוֹנְ֒נֶֽהָ: מִי יַעֲלֶה בְהַר יְהֹוָה וּמִי יָקוּם בִּמְ֒קוֹם קָדְשׁוֹ: נְקִי כַפַּֽיִם וּבַר לֵבָב אֲשֶׁר לֺא נָשָׂא לַשָּׁוְא נַפְשִׁי וְלֺא נִשְׁבַּע לְמִרְמָה: יִשָּׂא בְרָכָה מֵאֵת יְהֹוָה וּצְ֒דָקָה מֵאֱלֺהֵי יִשְׁעוֹ: זֶה דּוֹר דּוֹרְ֒שָׁיו מְבַקְ֒שֵׁי פָנֶֽיךָ יַעֲקֹב סֶֽלָה: שְׂאוּ שְׁעָרִים רָאשֵׁיכֶם וְהִנָּשְׂ֒אוּ פִּתְ֒חֵי עוֹלָם וְיָבוֹא מֶֽלֶךְ הַכָּבוֹד: מִי זֶה מֶֽלֶךְ הַכָּבוֹד יְהֹוָה עִזּוּז וְגִבּוֹר יְהֹוָה גִּבּוֹר מִלְחָמָה: שְׂאוּ שְׁעָרִים רָאשֵׁיכֶם וּשְׂ֒אוּ פִּתְ֒חֵי עוֹלָם וְיָבוֹא מֶֽלֶךְ הַכָּבוֹד: מִי הוּא זֶה מֶֽלֶךְ הַכָּבוֹד יְהֹוָה צְבָאוֹת הוּא מֶֽלֶךְ הַכָּבוֹד סֶֽלָה:",
-          "en": "A psalm of David: the earth is Adonoy's and the fullness thereof, the inhabited world and those who dwell in it. For He founded it upon the seas, and established it upon rivers. Who may ascend the mountain of Adonoy, and who may stand in the place of His holiness? The clean of hands and the pure of heart, who has not borne My soul in vain, and has not sworn deceitfully. He will bear Adonoy's blessing and righteousness from the God of his deliverance. This is the generation of those who seek Him, the seekers of Your Presence, [God of] Jacob, <i>Selah.</i> Lift up your heads, gates, and be uplifted [you] entranceways to eternity, so that the King of Glory may enter. Who is this King of Glory? Adonoy, strong and mighty; Adonoy, the Mighty One in battle. Lift up your heads, gates, and lift, entranceways to eternity, so that the King of Glory may enter. Who is He, this King of Glory? Adonoy of hosts, He is the King of Glory, <i>Selah.</i>"
+          "en": "A psalm of David: the earth is Adonoy's and the fullness thereof, the inhabited world and those who dwell in it. For He founded it upon the seas, and established it upon rivers. Who may ascend the mountain of Adonoy, and who may stand in the place of His holiness? The clean of hands and the pure of heart, who has not borne My soul in vain, and has not sworn deceitfully. He will bear Adonoy's blessing and righteousness from the God of his deliverance. This is the generation of those who seek Him, the seekers of Your Presence, [God of] Jacob, <i>Selah.</i> Lift up your heads, gates, and be uplifted [you] entranceways to eternity, so that the King of Glory may enter. Who is this King of Glory? Adonoy, strong and mighty; Adonoy, the Mighty One in battle. Lift up your heads, gates, and lift, entranceways to eternity, so that the King of Glory may enter. Who is He, this King of Glory? Adonoy of hosts, He is the King of Glory, <i>Selah.</i>",
+          "weekday": 1
         },
         {
           "he": "(הושיענו וכו'. קדיש יתום.)",
           "en": "(Deliver us...; Mourner's Kaddish.)",
-          "instruction": true
+          "instruction": true,
+          "weekday": 1
         },
         {
           "he": "בשני בשבת:",
           "en": "On Monday:",
-          "instruction": true
+          "instruction": true,
+          "weekday": 2
         },
         {
           "he": "הַיּוֹם יוֹם שֵׁנִי בַּשַּׁבָּת שֶׁבּוֹ הָיוּ הַלְ֒וִיִּם אוֹמְ֒רִים בְּבֵית הַמִּקְדָּשׁ:",
-          "en": "Today is the second day of the week, on which the Levites used to recite in the Holy Temple:"
+          "en": "Today is the second day of the week, on which the Levites used to recite in the Holy Temple:",
+          "weekday": 2
         },
         {
           "he": "שִׁיר מִזְמוֹר לִבְנֵי קֹֽרַח: גָּדוֹל יְהֹוָה וּמְהֻלָּל מְאֹד בְּעִיר אֱלֺהֵֽינוּ הַר קָדְשׁוֹ: יְפֵה נוֹף מְשׂוֹשׂ כָּל הָאָֽרֶץ הַר צִיּוֹן יַרְכְּתֵי צָפוֹן קִרְיַת מֶֽלֶךְ רָב: אֱלֺהִים בְּאַרְמְנוֹתֶֽיהָ נוֹדַע לְמִשְׂגָּב: כִּי הִנֵּה הַמְּ֒לָכִים נוֹעֲדוּ עָבְ֒רוּ יַחְדָּו: הֵֽמָּה רָאוּ כֵּן תָּמָֽהוּ נִבְהֲלוּ נֶחְפָּֽזוּ: רְעָדָה אֲחָזָֽתַם שָׁם חִיל כַּיּוֹלֵדָה: בְּרֽוּחַ קָדִים תְּשַׁבֵּר אֳנִיּוֹת תַּרְשִׁישׁ: כַּאֲשֶׁר שָׁמַֽעְנוּ כֵּן רָאִֽינוּ בְּעִיר יְהֹוָה צְבָאוֹת בְּעִיר אֱלֺהֵֽינוּ אֱלֺהִים יְכוֹנְ֒נֶֽהָ עַד עוֹלָם סֶֽלָה: דִּמִּֽינוּ אֱלֺהִים חַסְדֶּֽךָ בְּקֶֽרֶב הֵיכָלֶֽךָ: כְּשִׁמְךָ אֱלֺהִים כֵּן תְּהִלָּתְ֒ךָ עַל קַצְוֵי אֶֽרֶץ צֶֽדֶק מָלְ֒אָה יְמִינֶֽךָ: יִשְׂמַח הַר צִיּוֹן תָּגֵֽלְנָה בְּנוֹת יְהוּדָה לְמַֽעַן מִשְׁפָּטֶֽיךָ: סֹֽבּוּ צִיּוֹן וְהַקִּיפֽוּהָ סִפְ֒רוּ מִגְדָּלֶֽיהָ: שִֽׁיתוּ לִבְּ֒כֶם לְחֵילָה פַּסְּ֒גוּ אַרְמְ֒נוֹתֶֽיהָ לְמַֽעַן תְּסַפְּ֒רוּ לְדוֹר אַחֲרוֹן: כִּי זֶה אֱלֺהִים אֱלֺהֵֽינוּ עוֹלָם וָעֶד הוּא יְנַהֲגֵֽנוּ עַל מוּת:",
-          "en": "A song, a psalm by the sons of Korach. Adonoy is great and highly extolled in the city of our God, the mountain of His Sanctuary. Beautiful in its panoramic vista, the joy of all the earth is Mount Zion, on the northern extremities (of Jerusalem); the city of the great King. God, in its palaces, has become known as a Stronghold. For behold, the kings assembled, they passed by together. They saw and were astounded, they panicked and fled in haste. Trembling siezed them there, like the pangs of a woman in labor. With an east wind You smashed the ships of Tarshish. As we heard, so we saw in the city of Adonoy of hosts, in the city of our God; may God establish it for eternity, <i>Selah.</i> We hoped, God, for Your lovingkindness in the midst of Your Sanctuary. As Your Name, God, so is Your praise— to the ends of the earth; Your right hand is full of righteousness. Let Mount Zion rejoice, let the daughters of Judah exult, because of Your judgments. Rally around Zion and encircle her, count her towers. Consider well her ramparts, raise high her citadels, that you may recount it to future generations. That this is God, our God forever and ever, He will lead us like children."
+          "en": "A song, a psalm by the sons of Korach. Adonoy is great and highly extolled in the city of our God, the mountain of His Sanctuary. Beautiful in its panoramic vista, the joy of all the earth is Mount Zion, on the northern extremities (of Jerusalem); the city of the great King. God, in its palaces, has become known as a Stronghold. For behold, the kings assembled, they passed by together. They saw and were astounded, they panicked and fled in haste. Trembling siezed them there, like the pangs of a woman in labor. With an east wind You smashed the ships of Tarshish. As we heard, so we saw in the city of Adonoy of hosts, in the city of our God; may God establish it for eternity, <i>Selah.</i> We hoped, God, for Your lovingkindness in the midst of Your Sanctuary. As Your Name, God, so is Your praise— to the ends of the earth; Your right hand is full of righteousness. Let Mount Zion rejoice, let the daughters of Judah exult, because of Your judgments. Rally around Zion and encircle her, count her towers. Consider well her ramparts, raise high her citadels, that you may recount it to future generations. That this is God, our God forever and ever, He will lead us like children.",
+          "weekday": 2
         },
         {
           "he": "(הושיענו וכו'. קדיש יתום.)",
           "en": "(Deliver us...; Mourner's Kaddish.)",
-          "instruction": true
+          "instruction": true,
+          "weekday": 2
         },
         {
           "he": "בשלישי בשבת:",
           "en": "On Tuesday:",
-          "instruction": true
+          "instruction": true,
+          "weekday": 3
         },
         {
           "he": "הַיּוֹם יוֹם שְׁלִישִׁי בַּשַּׁבָּת שֶׁבּוֹ הָיוּ הַלְ֒וִיִּם אוֹמְ֒רִים בְּבֵית הַמִּקְדָּשׁ:",
-          "en": "Today is the third day of the week, on which the Levites used to recite in the Holy Temple:"
+          "en": "Today is the third day of the week, on which the Levites used to recite in the Holy Temple:",
+          "weekday": 3
         },
         {
           "he": "מִזְמוֹר לְאָסָף אֱלֺהִים נִצָּב בַּעֲדַת אֵל בְּקֶֽרֶב אֱלֺהִים יִשְׁפֹּט: עַד מָתַי תִּשְׁפְּטוּ עָֽוֶל וּפְ֒נֵי רְשָׁעִים תִּשְׂ֒אוּ סֶֽלָה: שִׁפְ֒טוּ דָל וְיָתוֹם עָנִי וָרָשׁ הַצְדִּֽיקוּ: פַּלְּ֒טוּ דַל וְאֶבְיוֹן מִיַּד רְשָׁעִים הַצִּֽילוּ: לֺא יָדְ֒עוּ וְלֺא יָבִֽינוּ בַּחֲשֵׁכָה יִתְהַלָּֽכוּ יִמּֽוֹטוּ כָּל מֽוֹסְ֒דֵי אָֽרֶץ: אֲנִי אָמַֽרְתִּי אֱלֺהִים אַתֶּם וּבְ֒נֵי עֶלְיוֹן כֻּלְּ֒כֶם: אָכֵן כְּאָדָם תְּמוּתוּן וּכְ֒אַחַד הַשָּׂרִים תִּפֹּֽלוּ: קוּמָה אֱלֺהִים שָׁפְ֒טָה הָאָרֶץ כִּי אַתָּה תִנְחַל בְּכָל הַגּוֹיִם:",
-          "en": "A psalm of Assaf God stands in the congregation of the Almighty, in the midst of the judges He gives judgement. How long will you judge lawlessly and show partiality to the wicked forever? Render justice to the lowly and the orphan, deal righteously with the poor and destitute. Rescue the lowly and the needy, save them from the hand of the wicked. They neither know nor understand, they walk along in darkness, all the foundations of the earth are shaken. I had said \"You are godlike beings, all of you, sons of the Most High.\" Nevertheless, you shall die like men, and fall like one of the princes. Arise, God, judge the earth, for You will inherit all the nations."
+          "en": "A psalm of Assaf God stands in the congregation of the Almighty, in the midst of the judges He gives judgement. How long will you judge lawlessly and show partiality to the wicked forever? Render justice to the lowly and the orphan, deal righteously with the poor and destitute. Rescue the lowly and the needy, save them from the hand of the wicked. They neither know nor understand, they walk along in darkness, all the foundations of the earth are shaken. I had said \"You are godlike beings, all of you, sons of the Most High.\" Nevertheless, you shall die like men, and fall like one of the princes. Arise, God, judge the earth, for You will inherit all the nations.",
+          "weekday": 3
         },
         {
           "he": "(הושיענו וכו'. קדיש יתום.)",
           "en": "(Deliver us...; Mourner's Kaddish.)",
-          "instruction": true
+          "instruction": true,
+          "weekday": 3
         },
         {
           "he": "ברביעי בשבת:",
           "en": "On Wednesday:",
-          "instruction": true
+          "instruction": true,
+          "weekday": 4
         },
         {
           "he": "הַיּוֹם יוֹם רְבִיעִי בַּשַּׁבָּת שֶׁבּוֹ הָיוּ הַלְ֒וִיִּם אוֹמְ֒רִים בְּבֵית הַמִּקְדָּשׁ:",
-          "en": "Today is the fourth day of the week, on which the Levites used to recite in the Holy Temple:"
+          "en": "Today is the fourth day of the week, on which the Levites used to recite in the Holy Temple:",
+          "weekday": 4
         },
         {
           "he": "אֵל נְקָמוֹת יְהֹוָה אֵל נְקָמוֹת הוֹפִֽיעַ: הִנָּשֵׂא שֹׁפֵט הָאָֽרֶץ הָשֵׁב גְּמוּל עַל גֵּאִים: עַד מָתַי רְשָׁעִים יְהֹוָה עַד מָתַי רְשָׁעִים יַעֲלֺֽזוּ: יַבִּֽיעוּ יְדַבְּ֒רוּ עָתָק יִתְאַמְּ֒רוּ כָּל פֹּֽעֲלֵי אָֽוֶן: עַמְּ֒ךָ יְהֹוָה יְדַכְּ֒אוּ וְנַחֲלָתְ֒ךָ יְעַנּוּ: אַלְמָנָה וְגֵר יַהֲרֹֽגוּ וִיתוֹמִים יְרַצֵּֽחוּ: וַיֹּאמְ֒רוּ לֺא יִרְאֶה יָהּ וְלֺא יָבִין אֱלֺהֵי יַעֲקֹב: בִּֽינוּ בֹּעֲרִים בָּעָם וּכְ֒סִילִים מָתַי תַּשְׂכִּֽילוּ: הֲנֹֽטַע אֹֽזֶן הֲלֺא יִשְׁמָע אִם יוֹצֵר עַֽיִן הֲלֺא יַבִּיט: הֲיֹסֵר גּוֹיִם הֲלֺא יוֹכִֽיחַ הַמְ֒לַמֵּד אָדָם דָּֽעַת: יְהֹוָה יֹדֵֽעַ מַחְשְׁ֒בוֹת אָדָם כִּי הֵֽמָּה הָֽבֶל: אַשְׁרֵי הַגֶּֽבֶר אֲשֶׁר תְּיַסְּ֒רֶֽנּוּ יָהּ וּמִתּוֹרָתְ֒ךָ תְלַמְּ֒דֶֽנּוּ: לְהַשְׁקִיט לוֹ מִֽימֵי רָע עַד יִכָּרֶה לָרָשָׁע שָֽׁחַת: כִּי לֺא יִטּשׁ יְהֹוָה עַמּוֹ וְנַחֲלָתוֹ לֺא יַעֲזֹב: כִּי עַד צֶֽדֶק יָשׁוּב מִשְׁפָּט וְאַחֲרָיו כָּל יִשְׁ֒רֵי לֵב: מִי יָקוּם לִי עִם מְרֵעִים מִי יִתְיַצֵּב לִי עִם פֹּֽעֲלֵי אָֽוֶן: לוּלֵי יְהֹוָה עֶזְרָֽתָה לִּי כִּמְ֒עַט שָׁכְ֒נָה דוּמָה נַפְשִׁי: אִם אָמַֽרְתִּי מָֽטָה רַגְלִי חַסְדְּ֒ךָ יְהֹוָה יִסְעָדֵֽנִי: בְּרֹב שַׂרְעַפַּי בְּקִרְבִּי תַּנְחוּמֶֽיךָ יְשַׁעַשְׁ֒עוּ נַפְשִׁי: הַיְ֒חָבְרְךָ כִּסֵּא הַוָּוֹת יֹצֵר עָמָל עֲלֵי חֹק: יָגֽוֹדּוּ עַל נֶֽפֶשׁ צַדִּיק וְדָם נָקִי יַרְשִֽׁיעוּ: וַיְ֒הִי יְהֹוָה לִי לְמִשְׂגָּב וֵאלֺהַי לְצוּר מַחְסִי: וַיָּֽשֶׁב עֲלֵיהֶם אֶת אוֹנָם וּבְ֒רָעָתָם יַצְמִיתֵם יַצְמִיתֵם יְהֹוָה אֱלֺהֵֽינוּ: לְכוּ נְרַנְּ֒נָה לַיהוָֹה נָרִֽיעָה לְצוּר יִשְׁעֵֽנוּ: נְקַדְּ֒מָה פָנָיו בְּתוֹדָה בִּזְמִרוֹת נָרִֽיעַ לוֹ: כִּי אֵל גָּדוֹל יְהֹוָה וּמֶֽלֶךְ גָּדוֹל עַל כָּל אֱלֺהִים:",
-          "en": "Almighty of vengeance, Adonoy, Almighty of vengeance, reveal Yourself. Arise Judge of the earth, repay the arrogant their just reward. How long shall the wicked— Adonoy— how long shall the wicked exult? They express, they speak with arrogance; all the evildoers are boastful. Adonoy, they crush Your people and Your heritage they oppress. The widow and stranger they kill, and orphans they murder. And they say, \"God does not see, the God of Jacob is not concerned.\" Consider, [you] stupid [ones] among the people,— and you fools when will you become wise? He Who implanted the ear, does He not hear? He Who formed the eye, does He not see? He Who chastises nations, does He not reprove— He that teaches man knowledge? Adonoy knows the thoughts of men, that they are vanity. Fortunate is the man whom You chastise, God, and whom You instruct from Your Torah. To grant him tranquility from days of evil, until the pit is dug for the wicked. for Adonoy will not abandon His people and His inheritance, He will not forsake. For justice shall return unto righteousness, and all the upright in heart will follow it. Who will rise up for me against the wicked, who will stand up for me against the evildoers? Had Adonoy not been my help, in an instant my soul would have dwelt in the silent grave. If [Whenever] I said, my foot has slipped, Your kindliness, Adonoy upheld me. When (worrisome) thoughts multiply within me, Your consolations soothe my soul. Can a tribunal of evil have accord with You— [a tribunal] that makes iniquity into law? They gang up against the life of the righteous, and blood of the innocent they condemn. Adonoy has been my stronghold, my God the Rock of my refuge. He turns their violence against them, and with their own wickedness destroys them; Adonoy, my God, destroys them. Come let us sing to Adonoy; let us shout for joy to the Rock of our Deliverance. Let us greet Him with thanksgiving; with song let us shout for joy to Him. for a great Almighty is Adonoy; a great King over all godlike beings."
+          "en": "Almighty of vengeance, Adonoy, Almighty of vengeance, reveal Yourself. Arise Judge of the earth, repay the arrogant their just reward. How long shall the wicked— Adonoy— how long shall the wicked exult? They express, they speak with arrogance; all the evildoers are boastful. Adonoy, they crush Your people and Your heritage they oppress. The widow and stranger they kill, and orphans they murder. And they say, \"God does not see, the God of Jacob is not concerned.\" Consider, [you] stupid [ones] among the people,— and you fools when will you become wise? He Who implanted the ear, does He not hear? He Who formed the eye, does He not see? He Who chastises nations, does He not reprove— He that teaches man knowledge? Adonoy knows the thoughts of men, that they are vanity. Fortunate is the man whom You chastise, God, and whom You instruct from Your Torah. To grant him tranquility from days of evil, until the pit is dug for the wicked. for Adonoy will not abandon His people and His inheritance, He will not forsake. For justice shall return unto righteousness, and all the upright in heart will follow it. Who will rise up for me against the wicked, who will stand up for me against the evildoers? Had Adonoy not been my help, in an instant my soul would have dwelt in the silent grave. If [Whenever] I said, my foot has slipped, Your kindliness, Adonoy upheld me. When (worrisome) thoughts multiply within me, Your consolations soothe my soul. Can a tribunal of evil have accord with You— [a tribunal] that makes iniquity into law? They gang up against the life of the righteous, and blood of the innocent they condemn. Adonoy has been my stronghold, my God the Rock of my refuge. He turns their violence against them, and with their own wickedness destroys them; Adonoy, my God, destroys them. Come let us sing to Adonoy; let us shout for joy to the Rock of our Deliverance. Let us greet Him with thanksgiving; with song let us shout for joy to Him. for a great Almighty is Adonoy; a great King over all godlike beings.",
+          "weekday": 4
         },
         {
           "he": "(הושיענו וכו'. קדיש יתום.)",
           "en": "(Deliver us...; Mourner's Kaddish.)",
-          "instruction": true
+          "instruction": true,
+          "weekday": 4
         },
         {
           "he": "בחמישי בשבת:",
           "en": "On Thursday:",
-          "instruction": true
+          "instruction": true,
+          "weekday": 5
         },
         {
           "he": "הַיּוֹם יוֹם חֲמִישִׁי בַּשַּׁבָּת שֶׁבּוֹ הָיוּ הַלְ֒וִיִּם אוֹמְ֒רִים בְּבֵית הַמִּקְדָּשׁ:",
-          "en": "Today is the fifth day of the week, on which the Levites used to recite in the Holy Temple:"
+          "en": "Today is the fifth day of the week, on which the Levites used to recite in the Holy Temple:",
+          "weekday": 5
         },
         {
           "he": "לַמְנַצֵּֽחַ עַל הַגִּתִּית לְאָסָף: הַרְנִֽינוּ לֵאלֺהִים עֻזֵּנוּ הָרִֽיעוּ לֵאלֺהֵי יַעֲקֹב: שְׂאוּ זִמְרָה וּתְ֒נוּ תֹף כִּנּוֹר נָעִים עִם נָֽבֶל: תִּקְ֒עוּ בַחֹֽדֶשׁ שׁוֹפָר בַּכֶּֽסֶה לְיוֹם חַגֵּֽנוּ: כִּי חֹק לְיִשְׂרָאֵל הוּא מִשְׁפָּט לֵאלֺהֵי יַעֲקֹב: עֵדוּת בִּיהוֹסֵף שָׂמוֹ בְּצֵאתוֹ עַל אֶֽרֶץ מִצְרָֽיִם שְׂפַת לֺא יָדַֽעְתִּי אֶשְׁמָע: הֲסִירֽוֹתִי מִסֵּֽבֶל שִׁכְמוֹ כַּפָּיו מִדּוּד תַּעֲבֹֽרְ֒נָה: בַּצָּרָה קָרָֽאתָ וָאֲחַלְּ֒צֶֽךָ אֶעֶנְךָ בְּסֵֽתֶר רַֽעַם אֶבְחָנְ֒ךָ עַל מֵי מְרִיבָה סֶֽלָה: שְׁמַע עַמִּי וְאָעִֽידָה בָּךְ יִשְׂרָאֵל אִם תִּשְׁמַע לִי: לֺא יִהְיֶה בְךָ אֵל זָר וְלֺא תִשְׁתַּחֲוֶה לְאֵל נֵכָר: אָנֹכִי יְהֹוָה אֱלֺהֶֽיךָ הַמַּעַלְ֒ךָ מֵאֶֽרֶץ מִצְרָֽיִם הַרְחֶב פִּֽיךָ וַאֲמַלְ֒אֵֽהוּ: וְלֺא שָׁמַע עַמִּי לְקוֹלִי וְיִשְׂרָאֵל לֺא אָֽבָה לִי: וָאֲשַׁלְּ֒חֵֽהוּ בִּשְׁרִירוּת לִבָּם יֵלְ֒כוּ בְּמוֹעֲצוֹתֵיהֶם: לוּ עַמִּי שֹׁמֵֽעַ לִי יִשְׂרָאֵל בִּדְ֒רָכַי יְהַלֵּֽכוּ: כִּמְ֒עַט אוֹיְ֒בֵיהֶם אַכְנִֽיעַ וְעַל צָרֵיהֶם אָשִׁיב יָדִי: מְשַׂנְ֒אֵי יְהֹוָה יְכַחֲשׁוּ לוֹ וִיהִי עִתָּם לְעוֹלָם: וַיַּאֲכִילֵֽהוּ מֵחֵֽלֶב חִטָּה וּמִצּוּר דְּבַשׁ אַשְׂבִּיעֶֽךָּ:",
-          "en": "To Him Who grants victory— upon the Gittis, a psalm of Assaf: Sing joyously to God, our strength, shout for joy to the God of Jacob. Take up the hymn, sound the drum, the pleasant harp and the lute. Blow the <i>shofar</i> on the <i>Rosh Chodesh,</i> at the appointed time for our festive day. For it is a statute for Israel, a [day of] judgement of the God of Jacob. As a testimony for Yehosef, He ordained it when he went out over the land of Egypt, [where] an unfamiliar language I heard. From the burden, I removed his shoulder, his hands were removed from the cauldron. In distress you called out, and I released you, I answered you [though you called] in secret [I answered you] thunderously; I tested you at the waters of Merivah. <i>Selah.</i> Hear, My people, I will testify about you, Israel, if you would just listen to Me. Let no strange god be within you, nor bow before a foreign god. I am Adonoy, your God, Who brought you up from the land of Egypt, open your mouth wide, and I will fill it. But My people did not heed My voice, and Israel did not want Me. So I sent them to follow their heart's desires, let them follow their own devices. If only My people would heed Me, if Israel would walk in My ways. I would immediately subdue their enemies, and turn My hand against their tormentors. Those who cause hate of Adonoy deceive [pretend obedience to] Him, but their time (of punishment) will be forever. But He would feed him (Israel) from the cream of the wheat, and from the rock, I would sate you with honey."
+          "en": "To Him Who grants victory— upon the Gittis, a psalm of Assaf: Sing joyously to God, our strength, shout for joy to the God of Jacob. Take up the hymn, sound the drum, the pleasant harp and the lute. Blow the <i>shofar</i> on the <i>Rosh Chodesh,</i> at the appointed time for our festive day. For it is a statute for Israel, a [day of] judgement of the God of Jacob. As a testimony for Yehosef, He ordained it when he went out over the land of Egypt, [where] an unfamiliar language I heard. From the burden, I removed his shoulder, his hands were removed from the cauldron. In distress you called out, and I released you, I answered you [though you called] in secret [I answered you] thunderously; I tested you at the waters of Merivah. <i>Selah.</i> Hear, My people, I will testify about you, Israel, if you would just listen to Me. Let no strange god be within you, nor bow before a foreign god. I am Adonoy, your God, Who brought you up from the land of Egypt, open your mouth wide, and I will fill it. But My people did not heed My voice, and Israel did not want Me. So I sent them to follow their heart's desires, let them follow their own devices. If only My people would heed Me, if Israel would walk in My ways. I would immediately subdue their enemies, and turn My hand against their tormentors. Those who cause hate of Adonoy deceive [pretend obedience to] Him, but their time (of punishment) will be forever. But He would feed him (Israel) from the cream of the wheat, and from the rock, I would sate you with honey.",
+          "weekday": 5
         },
         {
           "he": "(הושיענו וכו'. קדיש יתום.)",
           "en": "(Deliver us...; Mourner's Kaddish.)",
-          "instruction": true
+          "instruction": true,
+          "weekday": 5
         },
         {
           "he": "בשישי בשבת:",
           "en": "On Friday:",
-          "instruction": true
+          "instruction": true,
+          "weekday": 6
         },
         {
           "he": "הַיּוֹם יוֹם שִׁשִּׁי בַּשַּׁבָּת שֶׁבּוֹ הָיוּ הַלְ֒וִיִּם אוֹמְ֒רִים בְּבֵית הַמִּקְדָּשׁ:",
-          "en": "Today is the sixth day of the week, on which the Levites used to recite in the Holy Temple:"
+          "en": "Today is the sixth day of the week, on which the Levites used to recite in the Holy Temple:",
+          "weekday": 6
         },
         {
           "he": "יְהֹוָה מָלָךְ גֵּאוּת לָבֵשׁ לָבֵשׁ יְהֹוָה עֹז הִתְאַזָּר אַף תִּכּוֹן תֵּבֵל בַּל תִּמּוֹט: נָכוֹן כִּסְאֲךָ מֵאָז מֵעוֹלָם אָֽתָּה: נָשְׂ֒אוּ נְהָרוֹת יְהֹוָה נָשְׂ֒אוּ נְהָרוֹת קוֹלָם יִשְׂ֒אוּ נְהָרוֹת דָּכְיָם: מִקֹּלוֹת מַֽיִם רַבִּים אַדִּירִים מִשְׁבְּ֒רֵי יָם אַדִּיר בַּמָּרוֹם יְהֹוָה: עֵדֹתֶֽיךָ נֶאֶמְ֒נוּ מְאֹד לְבֵיתְ֒ךָ נָאֲוָה קֹֽדֶשׁ יְהֹוָה לְאֹֽרֶךְ יָמִים:",
-          "en": "Adonoy has begun His reign, with majesty He has clothed Himself; Adonoy clothed Himself, with strength He has girded Himself; He has firmly established the world, so that it cannot be moved. Your throne stands firm from of old, You are from eternity. The rivers have raised—Adonoy— the rivers have raised their voice, the rivers raise their raging waves. More than the roar of many waters, mightier than the breakers of the sea, mighty on high are You \"Adonoy.\" Your testimonies are extremely faithful; holiness is becoming to Your House, Adonoy,—for the length of days."
+          "en": "Adonoy has begun His reign, with majesty He has clothed Himself; Adonoy clothed Himself, with strength He has girded Himself; He has firmly established the world, so that it cannot be moved. Your throne stands firm from of old, You are from eternity. The rivers have raised—Adonoy— the rivers have raised their voice, the rivers raise their raging waves. More than the roar of many waters, mightier than the breakers of the sea, mighty on high are You \"Adonoy.\" Your testimonies are extremely faithful; holiness is becoming to Your House, Adonoy,—for the length of days.",
+          "weekday": 6
         },
         {
           "he": "הוֹשִׁיעֵֽנוּ אֱלֹהֵי יִשְׁעֵֽנוּ וְקַבְּ֒צֵֽנוּ וְהַצִּילֵֽנוּ מִן־הַגּוֹיִם לְהוֹדוֹת לְשֵׁם קָדְשֶֽׁךָ לְהִשְׁתַּבֵּֽחַ בִּתְהִלָּתֶֽךָ: בָּרוּךְ יְהֹוָה אֱלֹהֵי יִשְׂרָאֵל מִן־הָעוֹלָם וְעַד הָעֹלָם וְאָמַר כָל־הָעָם אָמֵן הַלְ֒לוּיָה. בָּרוּךְ יְהֹוָה מִצִּיּוֹן שֹׁכֵן יְרוּשָׁלָֽיִם הַלְ֒לוּיָהּ: בְּרוּךְ יְהֹוָה אֱלֹהִים אֱלֹהֵי יִשְׂרָאֵל עֹשֵׂה נִפְלָאוֹת לְבַדּוֹ: וּבָרוּךְ שֵׁם כְּבוֹדוֹ לְעוֹלָם וְיִמָּלֵא כְבוֹדוֹ אֶת־כָּל־הָאָרֶץ אָמֵן וְאָמֵן:",

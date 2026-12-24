@@ -1,4 +1,5 @@
 import 'civil_time.dart';
+import 'davening_location.dart';
 import 'hebrew_calendar.dart';
 
 const List<String> kosherJavaHebrewMonths = [
@@ -118,3 +119,8 @@ CivilDate gregorianDateOf(JewishDate jewishDate) => CivilDate(
 
 CivilDate gregorianDateOfHebrew(int jewishYear, int jewishMonth, int jewishDay) =>
     gregorianDateOf(JewishCalendar.initDate(jewishYear, jewishMonth, jewishDay));
+
+bool isJerusalemLocation(DaveningLocation? location) =>
+    location != null &&
+    (location.latitude - 31.778).abs() <= 0.15 &&
+    (location.longitude - 35.235).abs() <= 0.15;

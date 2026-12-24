@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'calendar/davening_location.dart';
 import 'calendar/israel_mode.dart';
 import 'calendar/jewish_date_provider.dart';
+import 'calendar/kosher_support.dart';
 import 'calendar/location_repository.dart';
 import 'calendar/zmanim_calculator.dart';
 import 'liturgy/liturgy_engine.dart';
@@ -169,8 +170,15 @@ final tefillaProvider = FutureProvider.family<Tefilla, TefillaType>((ref, type) 
 final rulingProvider = FutureProvider.family<LiturgyRuling?, TefillaType>((ref, type) async {
   final settings = ref.watch(liturgySettingsProvider);
   if (!settings.enabled) return null;
+  final nusach = ref.watch(preferencesProvider.select((preferences) => preferences.nusach));
   final day = await ref.watch(liturgicalDayProvider.future);
-  return LiturgyEngine.evaluateDay(type, day, settings);
+  return LiturgyEngine.evaluateDay(
+    type,
+    day,
+    settings,
+    nusach: nusach,
+    inJerusalem: day.inIsrael && isJerusalemLocation(day.location),
+  );
 });
 
 final visibleTefillaProvider = FutureProvider.family<VisibleTefilla, TefillaType>((ref, type) async {

@@ -6,7 +6,7 @@ The bundled texts were generated from the Sefaria library (https://www.sefaria.o
 
 | Nusach | Version title | License | Source | Used for |
 |---|---|---|---|---|
-| Ashkenaz | The Metsudah siddur, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | Shacharit, Mincha (including Vidui and 13 Middot), Maariv, Birkat HaMazon, Kiddush Levana (`ashkenaz/kiddush_levana.json`, shared with Sefard) |
+| Ashkenaz | The Metsudah siddur, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | Shacharit, Mincha, Maariv, Birkat HaMazon, Kiddush Levana (`ashkenaz/kiddush_levana.json`, shared with Sefard) |
 | Ashkenaz | The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981 | CC-BY | https://www.nli.org.il/he/books/NNL_ALEPH002211687 | Rosh Chodesh Hallel (Psalms 113–118, closing blessing) |
 | Ashkenaz | Daat Siddur Ashkenaz | Public Domain | http://www.daat.ac.il/daat/sidurim/tohen3.htm | Berachot, Chanukah, blessing before Hallel, Musaf for Rosh Chodesh |
 | Ashkenaz | Tanach with Nikkud | Public Domain | http://www.tanach.us/Tanach.xml | Shacharit, Ten Commandments (Exodus 20:2–14) |

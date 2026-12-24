@@ -99,12 +99,25 @@ VisibleTefilla buildVisibleTefilla(Tefilla tefilla, LiturgyRuling? ruling) => Vi
     );
 
 VisibleSection? visibleSection(TefillaSection section, LiturgyRuling? ruling) {
-  bool isShown(TefillaCondition? condition) => ruling == null || condition == null || ruling.isSaid(condition);
+  bool isConditionShown(TefillaCondition? condition) =>
+      ruling == null || condition == null || ruling.isSaid(condition);
 
-  if (!isShown(section.condition)) return null;
+  bool isParagraphShown(TefillaParagraph paragraph) {
+    if (ruling == null) return true;
+    if (!isConditionShown(section.effectiveCondition(paragraph))) return false;
+    if (paragraph.weekday != null && ruling.dayOfWeek != null && paragraph.weekday != ruling.dayOfWeek) {
+      return false;
+    }
+    if (paragraph.omerDay != null && ruling.omerCount != null && paragraph.omerDay != ruling.omerCount) {
+      return false;
+    }
+    return true;
+  }
+
+  if (!isConditionShown(section.condition)) return null;
   final shown = [
     for (final paragraph in section.paragraphs)
-      if (isShown(section.effectiveCondition(paragraph))) paragraph,
+      if (isParagraphShown(paragraph)) paragraph,
   ];
   if (shown.isEmpty) return null;
 

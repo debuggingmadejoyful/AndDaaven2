@@ -22,6 +22,15 @@ CONDITIONS = (
     "SUKKOT",
     "OMER",
     "LEDAVID",
+    "TISHA_BEAV",
+    "CHOL_HAMOED_PESACH",
+    "FULL_HALLEL",
+    "MOTZAEI_SHABBAT",
+    "DIASPORA_ONLY",
+    "SHABBAT",
+    "YOM_TOV",
+    "MIZMOR_LETODA",
+    "LAMNATZEACH",
 )
 
 LABELS = (

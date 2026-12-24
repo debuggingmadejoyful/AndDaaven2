@@ -2,6 +2,7 @@ import '../calendar/civil_time.dart';
 import '../calendar/hebrew_calendar.dart';
 import '../calendar/jewish_date_provider.dart';
 import '../calendar/kosher_support.dart';
+import '../tefilla/nusach.dart';
 import '../tefilla/tefilla_condition.dart';
 import '../tefilla/tefilla_type.dart';
 import 'tefila_rules.dart';
@@ -83,12 +84,14 @@ class LiturgyRuling {
     required this.recentlySwitched,
     required this.omerCount,
     required this.omerCountHebrew,
+    this.dayOfWeek,
   });
 
   final Map<TefillaCondition, bool> saidToday;
   final Set<TefillaCondition> recentlySwitched;
   final int? omerCount;
   final String? omerCountHebrew;
+  final int? dayOfWeek;
 
   bool isSaid(TefillaCondition condition) => saidToday[condition] ?? true;
 }
@@ -96,15 +99,30 @@ class LiturgyRuling {
 abstract final class LiturgyEngine {
   static const int recentSwitchWindowDays = 30;
 
-  static LiturgyRuling? evaluateDay(TefillaType type, LiturgicalDay day, LiturgySettings settings) =>
-      evaluate(type, day.gregorianDate, day.inIsrael, settings);
+  static LiturgyRuling? evaluateDay(
+    TefillaType type,
+    LiturgicalDay day,
+    LiturgySettings settings, {
+    Nusach nusach = Nusach.ashkenaz,
+    bool? inJerusalem,
+  }) =>
+      evaluate(
+        type,
+        day.gregorianDate,
+        day.inIsrael,
+        settings,
+        nusach: nusach,
+        inJerusalem: inJerusalem ?? (day.inIsrael && isJerusalemLocation(day.location)),
+      );
 
   static LiturgyRuling? evaluate(
     TefillaType type,
     CivilDate date,
     bool inIsrael,
-    LiturgySettings settings,
-  ) {
+    LiturgySettings settings, {
+    Nusach nusach = Nusach.ashkenaz,
+    bool inJerusalem = false,
+  }) {
     if (!settings.enabled) return null;
     final rules = LiturgyRules();
     final jc = jewishCalendarFor(date, inIsrael: inIsrael);
@@ -116,26 +134,50 @@ abstract final class LiturgyEngine {
       _ => tachanunShacharis,
     };
     final dayOfWeek = jc.getDayOfWeek();
+    final jewishMonth = jc.getJewishMonth();
+    final jewishDay = jc.getJewishDayOfMonth();
     final yomTovIndex = jc.getYomTovIndex();
-    final aseresYemeiTeshuva = jc.getJewishMonth() == JewishDate.TISHREI && jc.getJewishDayOfMonth() <= 10;
-    final fastDay = jc.isTaanis() && yomTovIndex != JewishCalendar.YOM_KIPPUR;
+    final isErevYomKippur = jewishMonth == JewishDate.TISHREI && jewishDay == 9;
+    final aseresYemeiTeshuva = jewishMonth == JewishDate.TISHREI && jewishDay <= 10;
+    final isTishaBeav = yomTovIndex == JewishCalendar.TISHA_BEAV;
+    final fastDay =
+        type == TefillaType.maariv ? isTishaBeav : (jc.isTaanis() && yomTovIndex != JewishCalendar.YOM_KIPPUR);
+    final avinuMalkenuExcluded = dayOfWeek == JewishDate.saturday ||
+        isErevYomKippur ||
+        (dayOfWeek == JewishDate.friday && type == TefillaType.mincha);
+    final avinuMalkenu =
+        !avinuMalkenuExcluded && (aseresYemeiTeshuva || (fastDay && !isTishaBeav));
+
+    final bool mashivHaruach;
+    final bool moridHatal;
+    if (jewishMonth == JewishDate.TISHREI && jewishDay == 22) {
+      mashivHaruach = type == TefillaType.mincha || type == TefillaType.maariv;
+      moridHatal = !mashivHaruach && nusach != Nusach.ashkenaz;
+    } else if (jewishMonth == JewishDate.NISSAN && jewishDay == 15) {
+      mashivHaruach = type == TefillaType.shacharit || type == TefillaType.maariv;
+      moridHatal = !mashivHaruach && nusach != Nusach.ashkenaz;
+    } else {
+      mashivHaruach = rules.isMashivHaruachRecited(jc);
+      moridHatal = nusach != Nusach.ashkenaz && rules.isMoridHatalRecited(jc);
+    }
+
+    final purimToday = inJerusalem ? yomTovIndex == JewishCalendar.SHUSHAN_PURIM : jc.isPurim();
     final dayOfOmer = jc.getDayOfOmer();
     final inOmer = dayOfOmer >= 1 && dayOfOmer <= 49;
 
     final said = <TefillaCondition, bool>{
       TefillaCondition.yaalehVeyavo: rules.isYaalehVeyavoRecited(jc),
-      TefillaCondition.alHanissim: rules.isAlHanissimRecited(jc),
+      TefillaCondition.alHanissim: purimToday || jc.isChanukah(),
       TefillaCondition.alHanissimChanuka: jc.isChanukah(),
-      TefillaCondition.alHanissimPurim: jc.isPurim(),
-      TefillaCondition.mashivHaruach: rules.isMashivHaruachRecited(jc),
-      TefillaCondition.moridHatal: rules.isMoridHatalRecited(jc),
+      TefillaCondition.alHanissimPurim: purimToday,
+      TefillaCondition.mashivHaruach: mashivHaruach,
+      TefillaCondition.moridHatal: moridHatal,
       TefillaCondition.vtenTalUmatar: rules.isVeseinTalUmatarRecited(jc),
       TefillaCondition.vtenBracha: rules.isVeseinBerachaRecited(jc),
       TefillaCondition.tachanun: tachanun,
       TefillaCondition.vehuRachum:
           tachanunShacharis && (dayOfWeek == JewishDate.monday || dayOfWeek == JewishDate.thursday),
-      TefillaCondition.avinuMalkenu:
-          aseresYemeiTeshuva || (fastDay && yomTovIndex != JewishCalendar.TISHA_BEAV),
+      TefillaCondition.avinuMalkenu: avinuMalkenu,
       TefillaCondition.aseretYemeiTeshuva: aseresYemeiTeshuva,
       TefillaCondition.fastDay: fastDay,
       TefillaCondition.hallel: rules.isHallelRecited(jc),
@@ -143,8 +185,18 @@ abstract final class LiturgyEngine {
       TefillaCondition.cholHamoed: jc.isCholHamoed(),
       TefillaCondition.sukkot: jc.isCholHamoedSuccos() || yomTovIndex == JewishCalendar.HOSHANA_RABBA,
       TefillaCondition.omer: inOmer,
-      TefillaCondition.ledavid: jc.getJewishMonth() == JewishDate.ELUL ||
-          (jc.getJewishMonth() == JewishDate.TISHREI && jc.getJewishDayOfMonth() <= 21),
+      TefillaCondition.ledavid: jewishMonth == JewishDate.ELUL ||
+          (jewishMonth == JewishDate.TISHREI && jewishDay <= 21),
+      TefillaCondition.tishaBeav: isTishaBeav,
+      TefillaCondition.cholHamoedPesach: jc.isCholHamoedPesach(),
+      TefillaCondition.fullHallel: rules.isHallelShalemRecited(jc),
+      TefillaCondition.motzaeiShabbat: type == TefillaType.maariv && dayOfWeek == JewishDate.sunday,
+      TefillaCondition.diasporaOnly: !inIsrael,
+      TefillaCondition.shabbat: dayOfWeek == JewishDate.saturday,
+      TefillaCondition.yomTov: jc.isYomTovAssurBemelacha(),
+      TefillaCondition.mizmorLetoda:
+          !(jc.isCholHamoedPesach() || yomTovIndex == JewishCalendar.EREV_PESACH || isErevYomKippur),
+      TefillaCondition.lamnatzeach: tachanunShacharis,
     };
 
     switch (settings.rainOverride) {
@@ -178,11 +230,15 @@ abstract final class LiturgyEngine {
       final formatted = hebrewFormatter().formatOmer(jc);
       omerHebrew = formatted.isEmpty ? null : formatted;
     }
+    final recentlySwitched = settings.rainOverride == RainOverride.auto
+        ? _recentlySwitched(date, inIsrael, rules)
+        : const <TefillaCondition>{};
     return LiturgyRuling(
       saidToday: Map.unmodifiable(said),
-      recentlySwitched: Set.unmodifiable(_recentlySwitched(date, inIsrael, rules)),
+      recentlySwitched: Set.unmodifiable(recentlySwitched),
       omerCount: omerCount,
       omerCountHebrew: omerHebrew,
+      dayOfWeek: dayOfWeek,
     );
   }
 

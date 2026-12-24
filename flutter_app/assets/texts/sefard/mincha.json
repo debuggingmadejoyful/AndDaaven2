@@ -509,13 +509,13 @@
         {
           "he": "במנחת תשעה באב:",
           "en": "During Mincha services on the Ninth of Av, the following petition is added here:",
-          "condition": "FAST_DAY",
+          "condition": "TISHA_BEAV",
           "instruction": true
         },
         {
           "he": "נַחֵם יְהֹוָה אֱלֹהֵֽינוּ אֶת אֲבֵלֵי צִיּוֹן וְאֶת אֲבֵלֵי יְרוּשָׁלָֽיִם. וְאֶת הָעִיר הָאֲבֵלָה וְהַחֲרֵבָה וְהַבְּ֒זוּיָה וְהַשּוֹמֵמָה. הָאֲבֵלָה מִבְּ֒לִי בָנֶֽיהָ. וְהַחֲרֵבָה מִמְּ֒עוֹנוֹתֶֽיהָ. וְהַבְּ֒זוּיָה מִכְּ֒בוֹדָהּ. וְהַשוֹמֵמָה מֵאֵין יוֹשֵׁב. וְהִיא יוֹשֶֽׁבֶת וְרֹאשָׁהּ חָפוּי כְּאִשָּׁה עֲקָרָה שֶׁלֹּא יָלָֽדָה. וַיְבַלְּ֒עֽוּהָ לִיגְיוֹנוֹת. וְיִירָשֽׁוּהָ עוֹבְ֒דֵי כוֹכָבִים. וַיָטִּֽילוֹ אֶת עַמְּ֒ךָ יִשְׂרָאֵל לֶחָֽרֶב. וַיַּהַרְגוּ בְזָדוֹן חֲסִידֵי עֶלְיוֹן. עַל כֵּן צִיּוֹן בְּמַר תִבְכֶּה. וִירוּשָׁלַֽיִם תִּתֵּן קוֹלָהּ. לִבִּי לִבִּי עַל חַלְלֵיהֶם. מֵעַי מֵעַי עַל חַלְלֵיהֶם. כִּי אַתָּה יְהֹוָה בָּאֵשׁ הִצַּתָּהּ. וּבָאֵשׁ אַתָּה עָתִיד לִבְנוֹתָהּ. כָּאָמוּר וַאֲנִי אֶהְיֶה לָהּ נְאֻם יְהֹוָה חוֹמַת אֵשׁ סָבִיב וּלְכָבוֹד אֶהְיֶה בְּתוֹכָהּ: בָּרוּךְ אַתָּה יְהֹוָה מְנַחֵם צִיּוֹן וּבוֹנֵה יְרוּשָׁלָֽיִם:",
           "en": "<small>Adonoy, our God, console the mourners of Zion and the mourners of Jerusalem and the city that is in mourning and in ruins, despised and desolate. Mourning because she is bereft of her children, ruined of her dwellings, despised in contrast to her former glory, desolate without inhabitants, she sits alone with her head covered like a barren woman who never gave birth. Legions have devoured her, idolaters have deprived her of her inheritance; they have put Your people Israel to the sword and have wantonly murdered the pious ones of the Most High. Therefore, Zion weeps bitterly, and Jerusalem raises her voice, “My heart, my heart [grieves] for their slain, my innards, my innards, [ache] for their slain. For you, Adonoy, set her afire, and with fire You will ultimately rebuild her, as it is said, “I will be to her, says Adonoy, a wall of fire around [her], and I shall be for glory in her midst.” Blessed are You, Adonoy, Consoler of Zion and Builder of Jerusalem.</small>",
-          "condition": "FAST_DAY"
+          "condition": "TISHA_BEAV"
         },
         {
           "he": "(אֶת צֶֽמַח <small>וגו')</small>",
@@ -589,7 +589,7 @@
         {
           "he": "<small>לפסח:</small> חַג הַמַּצּוֹת הַזֶּה",
           "en": "the <i>Festival of Matzos</i>",
-          "condition": "CHOL_HAMOED"
+          "condition": "CHOL_HAMOED_PESACH"
         },
         {
           "he": "<small>לסכות:</small> חַג הַסֻּכּוֹת הַזֶּה",

@@ -17,7 +17,16 @@ enum TefillaCondition {
   cholHamoed('CHOL_HAMOED', 'Chol HaMoed additions'),
   sukkot('SUKKOT', 'Sukkot additions'),
   omer('OMER', 'Sefirat HaOmer'),
-  ledavid('LEDAVID', "L'David (Elul–Sukkot)");
+  ledavid('LEDAVID', "L'David (Elul–Sukkot)"),
+  tishaBeav('TISHA_BEAV', "Tisha B'Av (Nachem)"),
+  cholHamoedPesach('CHOL_HAMOED_PESACH', 'Chol HaMoed Pesach'),
+  fullHallel('FULL_HALLEL', 'Full Hallel additions'),
+  motzaeiShabbat('MOTZAEI_SHABBAT', 'Motzaei Shabbat'),
+  diasporaOnly('DIASPORA_ONLY', 'Diaspora additions'),
+  shabbat('SHABBAT', 'Shabbat additions'),
+  yomTov('YOM_TOV', 'Yom Tov additions'),
+  mizmorLetoda('MIZMOR_LETODA', "Mizmor L'Toda"),
+  lamnatzeach('LAMNATZEACH', 'Lamnatzeach (Psalm 20)');
 
   const TefillaCondition(this.key, this.displayName);
 

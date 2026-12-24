@@ -165,11 +165,13 @@
         {
           "he": "בשבת מוסיפים:",
           "en": "On regular weekdays, continue, “Rebuild”. On Shabbos add:",
-          "instruction": true
+          "instruction": true,
+          "condition": "SHABBAT"
         },
         {
           "he": "<b>רְצֵה</b> וְהַחֲלִיצֵֽנוּ יְהֹוָה אֱלֺהֵֽינוּ בְּמִצְוֹתֶֽיךָ וּבְמִצְוַת יוֹם הַשְּׁ֒בִיעִי הַשַּׁבָּת הַגָּדוֹל וְהַקָּדוֹשׁ הַזֶּה כִּי יוֹם זֶה גָדוֹל וְקָדוֹשׁ הוּא לְפָנֶֽיךָ לִשְׁבָּת בּוֹ וְלָנֽוּחַ בּוֹ בְּאַהֲבָה כְּמִצְוַת רְצוֹנֶֽךָ וּבִרְצוֹנְ֒ךָ הָנִֽיחַ לָֽנוּ יְהֹוָה אֱלֺהֵֽינוּ שֶׁלֺּא תְהֵא צָרָה וְיָגוֹן וַאֲנָחָה בְּיוֹם מְנוּחָתֵֽנוּ וְהַרְאֵֽנוּ יְהֹוָה אֱלֺהֵֽינוּ בְּנֶחָמַת צִיּוֹן עִירֶֽךָ וּבְבִנְיַן יְרוּשָׁלַֽיִם עִיר קָדְשֶֽׁךָ כִּי אַתָּה הוּא בַּעַל הַיְשׁוּעוֹת וּבַעַל הַנֶּחָמוֹת:",
-          "en": "May it please You, to strengthen us Adonoy, our God, through Your commandments, and through the commandment of the seventh day, this great and holy Sabbath. For this day is great and holy before You, to refrain from work on it and to rest on it with love, as ordained by Your will. And by Your will, grant us repose Adonoy, our God, that there be no distress, sorrow, or sighing on the day of our rest. Show us Adonoy, our God, the consolation of Zion, Your city, and the rebuilding of Jerusalem, city of Your Sanctuary, for You are the Master of deliverance and the Master of consolation."
+          "en": "May it please You, to strengthen us Adonoy, our God, through Your commandments, and through the commandment of the seventh day, this great and holy Sabbath. For this day is great and holy before You, to refrain from work on it and to rest on it with love, as ordained by Your will. And by Your will, grant us repose Adonoy, our God, that there be no distress, sorrow, or sighing on the day of our rest. Show us Adonoy, our God, the consolation of Zion, Your city, and the rebuilding of Jerusalem, city of Your Sanctuary, for You are the Master of deliverance and the Master of consolation.",
+          "condition": "SHABBAT"
         },
         {
           "he": "בראש חודש ובחול המועד אומרים כאן \"יעלה ויבא\":",
@@ -194,7 +196,7 @@
         },
         {
           "he": "<small>בשבועות:</small> חַג הַשָּׁבֻעוֹת",
-          "condition": "YAALEH_VEYAVO"
+          "condition": "YOM_TOV"
         },
         {
           "he": "<small>לְסֻכּוֹת:</small> חַג הַסֻּכּוֹת הַזֶּה",
@@ -204,16 +206,16 @@
         {
           "he": "<small>לש\"ע וש\"ת:</small> שְׁמִינִי עֲצֶֽרֶת הַחַג הַזֶּה",
           "en": "the <i>Festival of Shmini Atseres</i>",
-          "condition": "YAALEH_VEYAVO"
+          "condition": "YOM_TOV"
         },
         {
           "he": "<small>לר\"ה:</small> הַזִּכָּרוֹן הַזֶּה",
           "en": "<i>Remembrance</i>",
-          "condition": "YAALEH_VEYAVO"
+          "condition": "YOM_TOV"
         },
         {
           "he": "<small>ילדים האוכלים ביו\"כ:</small> הַכִּפּוּרִים",
-          "condition": "YAALEH_VEYAVO"
+          "condition": "YOM_TOV"
         },
         {
           "he": "זָכְרֵֽנוּ יְהֹוָה אֱלֹהֵֽינוּ בּוֹ לְטוֹבָה, וּפָקְדֵֽנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵֽנוּ בוֹ לְחַיִּים, וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחָנֵּֽנוּ, וְרַחֵם עָלֵֽינוּ וְהוֹשִׁיעֵֽנוּ, כִּי אֵלֶֽיךָ עֵינֵֽינוּ, כִּי אֵל מֶֽלֶךְ חַנּוּן וְרַחוּם אָֽתָּה:",
@@ -325,22 +327,24 @@
         {
           "he": "ביו\"ט אומר:",
           "en": "On Yom Tov say:",
-          "instruction": true
+          "instruction": true,
+          "condition": "YOM_TOV"
         },
         {
           "he": "<b>הָרַחֲמָן</b> הוּא יַנְחִילֵֽנוּ יוֹם שֶׁכֻּלּוֹ טוֹב:",
-          "en": "May the Merciful One let us inherit that day which is completely good."
+          "en": "May the Merciful One let us inherit that day which is completely good.",
+          "condition": "YOM_TOV"
         },
         {
           "he": "בראש השנה:",
           "en": "On Rosh Hashono say:",
-          "condition": "YAALEH_VEYAVO",
+          "condition": "YOM_TOV",
           "instruction": true
         },
         {
           "he": "<b>הָרַחֲמָן</b> הוּא יְחַדֵּשׁ עָלֵֽינוּ אֶת הַשָּׁנָה הַזֹּאת לְטוֹבָה וְלִבְרָכָה:",
           "en": "May the Merciful One renew for us this year for good and for blessing.",
-          "condition": "YAALEH_VEYAVO"
+          "condition": "YOM_TOV"
         },
         {
           "he": "בסוכות:",
@@ -503,7 +507,11 @@
           "he": "<small>על פירות משבעת המינים—</small>עַל הָעֵץ וְעַל פְּרִי הָעֵץ"
         },
         {
-          "he": "וְעַל תְּנוּבַת הַשָּׂדֶה וְעַל אֶרֶץ חֶמְדָּה טוֹבָה וּרְחָבָה שֶׁרָצִיתָ וְהִנְחַלְתָּ לַאֲבוֹתֵינוּ לֶאֱכוֹל מִפִּרְיָהּ וְלִשְׂבּוֹעַ מִטּוּבָהּ. רַחֵם (נָא) יְיָ אֱלֹהֵינוּ עַל יִשְׂרָאֵל עַמֶּךָ וְעַל יְרוּשָׁלַיִם עִירֶךָ וְעַל צִיּוֹן מִשְׁכַּן כְּבוֹדֶךָ, וְעַל מִזְבְּחֶךָ, וְעַל הֵיכָלֶךָ. וּבְנֵה יְרוּשָׁלַיִם עִיר הַקּדֶשׁ בִּמְהֵרָה בְיָמֵינוּ. וְהַעֲלֵנוּ לְתוֹכָהּ וְשַׂמְּחֵנוּ בְּבִנְיָנָהּ, וְנֹאכַל מִפִּרְיָּהּ וְנִשְׂבַּע מִטּוּבָהּ וּנְבָרֶכְךָ עָלֶיהָ בִּקְדֻשָּׁה וּבְטָהֳרָה.<br><small>בשבת:</small> וּרְצֵה וְהַחֲלִיצֵנוּ בְּיוֹם הַשַׁבָּת הַזֶּה."
+          "he": "וְעַל תְּנוּבַת הַשָּׂדֶה וְעַל אֶרֶץ חֶמְדָּה טוֹבָה וּרְחָבָה שֶׁרָצִיתָ וְהִנְחַלְתָּ לַאֲבוֹתֵינוּ לֶאֱכוֹל מִפִּרְיָהּ וְלִשְׂבּוֹעַ מִטּוּבָהּ. רַחֵם (נָא) יְיָ אֱלֹהֵינוּ עַל יִשְׂרָאֵל עַמֶּךָ וְעַל יְרוּשָׁלַיִם עִירֶךָ וְעַל צִיּוֹן מִשְׁכַּן כְּבוֹדֶךָ, וְעַל מִזְבְּחֶךָ, וְעַל הֵיכָלֶךָ. וּבְנֵה יְרוּשָׁלַיִם עִיר הַקּדֶשׁ בִּמְהֵרָה בְיָמֵינוּ. וְהַעֲלֵנוּ לְתוֹכָהּ וְשַׂמְּחֵנוּ בְּבִנְיָנָהּ, וְנֹאכַל מִפִּרְיָּהּ וְנִשְׂבַּע מִטּוּבָהּ וּנְבָרֶכְךָ עָלֶיהָ בִּקְדֻשָּׁה וּבְטָהֳרָה."
+        },
+        {
+          "he": "<small>בשבת:</small> וּרְצֵה וְהַחֲלִיצֵנוּ בְּיוֹם הַשַׁבָּת הַזֶּה.",
+          "condition": "SHABBAT"
         },
         {
           "he": "<small>בר\"ח:</small> וְזָכְרֵנוּ לְטוֹבָה בְּיוֹם רֹאשׁ הַחֹדֶשׁ הַזֶּה.",
@@ -511,7 +519,7 @@
         },
         {
           "he": "<small>בר\"ה:</small> וְזָכְרֵנוּ לְטוֹבָה בְּיוֹם הַזִּכָּרוֹן הַזֶּה.",
-          "condition": "YAALEH_VEYAVO"
+          "condition": "YOM_TOV"
         },
         {
           "he": "<small>ביום טוב ובחוה\"מ:</small> וְשַׂמְּחֵנוּ בְיוֹם",
@@ -523,7 +531,7 @@
         },
         {
           "he": "<small>בשבועות:</small> חַג הַשָּׁבוּעוֹת הַזֶּה,",
-          "condition": "YAALEH_VEYAVO"
+          "condition": "YOM_TOV"
         },
         {
           "he": "<small>בסוכות:</small> חַג הַסֻּכּוֹת הַזֶּה,",
@@ -531,10 +539,11 @@
         },
         {
           "he": "<small>בשמיני עצרת:</small> שְׁמִינִי, חַג עֲצֶרֶת הַזֶּה,",
-          "condition": "YAALEH_VEYAVO"
+          "condition": "YOM_TOV"
         },
         {
-          "he": "בְּיוֹם (טוֹב) מִקְרָא קֹדֶשׁ הַזֶּה."
+          "he": "בְּיוֹם (טוֹב) מִקְרָא קֹדֶשׁ הַזֶּה.",
+          "condition": "YOM_TOV"
         },
         {
           "he": "כִּי אַתָּה יְיָ טוֹב וּמֵטִיב לַכּל וְנוֹדֶה לְּךָ עַל הָאָרֶץ"

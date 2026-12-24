@@ -16,7 +16,7 @@ TYPES = ("SHACHARIT", "MINCHA", "MAARIV", "BERACHOT", "KIDDUSH_LEVANA", "CHANUKK
 FILE_KEYS = {"type", "nusach", "source", "translationSource", "sections"}
 FILE_REQUIRED = {"type", "nusach", "source", "sections"}
 SECTION_KEYS = {"title", "titleEn", "condition", "paragraphs"}
-PARAGRAPH_KEYS = {"he", "en", "condition", "instruction"}
+PARAGRAPH_KEYS = {"he", "en", "condition", "instruction", "weekday", "omerDay"}
 TAG = re.compile(r"<[^>]*>")
 ALLOWED_TAG = re.compile(r"^<(/?)(b|i|small)>$|^<br>$")
 ENTITY = re.compile(r"&(#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);")
@@ -151,6 +151,14 @@ def check_file(path, relative, expected_type, expected_nusach, problems):
             check_condition(paragraph.get("condition"), spot, problems)
             if "condition" in paragraph and paragraph["condition"] is None:
                 problems.add(spot, "condition is null; omit the key instead")
+            if "weekday" in paragraph:
+                weekday = paragraph["weekday"]
+                if isinstance(weekday, bool) or not isinstance(weekday, int) or not 1 <= weekday <= 7:
+                    problems.add(spot, "weekday must be an integer 1..7")
+            if "omerDay" in paragraph:
+                omer_day = paragraph["omerDay"]
+                if isinstance(omer_day, bool) or not isinstance(omer_day, int) or not 1 <= omer_day <= 49:
+                    problems.add(spot, "omerDay must be an integer 1..49")
             effective = paragraph.get("condition") or section.get("condition")
             if effective:
                 stats["conditions"][effective] += 1

@@ -3,13 +3,52 @@ import 'dart:io';
 
 import 'package:davening/data/calendar/city_preset.dart';
 import 'package:davening/data/calendar/civil_time.dart';
+import 'package:davening/data/calendar/hebrew_calendar.dart';
 import 'package:davening/data/calendar/israel_mode.dart';
 import 'package:davening/data/calendar/jewish_date_provider.dart';
+import 'package:davening/data/calendar/kosher_support.dart';
 import 'package:davening/data/calendar/zmanim_calculator.dart';
 import 'package:davening/data/liturgy/liturgy_engine.dart';
+import 'package:davening/data/tefilla/nusach.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/data/tefilla/tefilla_type.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+const List<TefillaCondition> legacyConditions = [
+  TefillaCondition.yaalehVeyavo,
+  TefillaCondition.alHanissim,
+  TefillaCondition.alHanissimChanuka,
+  TefillaCondition.alHanissimPurim,
+  TefillaCondition.mashivHaruach,
+  TefillaCondition.moridHatal,
+  TefillaCondition.vtenTalUmatar,
+  TefillaCondition.vtenBracha,
+  TefillaCondition.tachanun,
+  TefillaCondition.vehuRachum,
+  TefillaCondition.avinuMalkenu,
+  TefillaCondition.aseretYemeiTeshuva,
+  TefillaCondition.fastDay,
+  TefillaCondition.hallel,
+  TefillaCondition.roshChodesh,
+  TefillaCondition.cholHamoed,
+  TefillaCondition.sukkot,
+  TefillaCondition.omer,
+  TefillaCondition.ledavid,
+];
+
+String expectedSaidBits(String kosherJavaBits, CivilDate date, bool inIsrael) {
+  final jc = jewishCalendarFor(date, inIsrael: inIsrael);
+  final chars = kosherJavaBits.split('');
+  if (jc.getJewishMonth() == JewishDate.NISSAN && jc.getJewishDayOfMonth() == 15) {
+    chars[4] = '1';
+    chars[5] = '0';
+  }
+  if (jc.getDayOfWeek() == JewishDate.saturday ||
+      (jc.getJewishMonth() == JewishDate.TISHREI && jc.getJewishDayOfMonth() == 9)) {
+    chars[10] = '0';
+  }
+  return chars.join();
+}
 
 CivilDate parseDate(String value) {
   final parts = value.split('-').map(int.parse).toList();
@@ -39,18 +78,39 @@ void main() {
       final date = parseDate(fields[0]);
       final inIsrael = fields[1] == '1';
       const settings = LiturgySettings();
-      final shacharit = LiturgyEngine.evaluate(TefillaType.shacharit, date, inIsrael, settings)!;
-      final mincha = LiturgyEngine.evaluate(TefillaType.mincha, date, inIsrael, settings)!;
-      final maariv = LiturgyEngine.evaluate(TefillaType.maariv, date, inIsrael, settings)!;
+      final shacharit = LiturgyEngine.evaluate(
+        TefillaType.shacharit,
+        date,
+        inIsrael,
+        settings,
+        nusach: Nusach.sefard,
+      )!;
+      final mincha = LiturgyEngine.evaluate(
+        TefillaType.mincha,
+        date,
+        inIsrael,
+        settings,
+        nusach: Nusach.sefard,
+      )!;
+      final maariv = LiturgyEngine.evaluate(
+        TefillaType.maariv,
+        date,
+        inIsrael,
+        settings,
+        nusach: Nusach.sefard,
+      )!;
       final actual = [
-        bits(TefillaCondition.values.map(shacharit.isSaid)),
+        bits(legacyConditions.map(shacharit.isSaid)),
         bits([mincha.isSaid(TefillaCondition.tachanun)]),
         bits([maariv.isSaid(TefillaCondition.tachanun)]),
-        bits(TefillaCondition.values.map(shacharit.recentlySwitched.contains)),
+        bits(legacyConditions.map(shacharit.recentlySwitched.contains)),
         shacharit.omerCount?.toString() ?? '',
         shacharit.omerCountHebrew ?? '',
       ];
-      final expected = fields.sublist(2, 8);
+      final expected = [
+        expectedSaidBits(fields[2], date, inIsrael),
+        ...fields.sublist(3, 8),
+      ];
       for (var i = 0; i < expected.length; i++) {
         if (expected[i] != actual[i]) {
           mismatches.add('${fields[0]} israel=$inIsrael field=$i expected=${expected[i]} actual=${actual[i]}');
@@ -68,8 +128,20 @@ void main() {
       final date = parseDate(fields[0]);
       final inIsrael = fields[1] == '1';
       const settings = LiturgySettings();
-      final shacharit = LiturgyEngine.evaluate(TefillaType.shacharit, date, inIsrael, settings)!;
-      final mincha = LiturgyEngine.evaluate(TefillaType.mincha, date, inIsrael, settings)!;
+      final shacharit = LiturgyEngine.evaluate(
+        TefillaType.shacharit,
+        date,
+        inIsrael,
+        settings,
+        nusach: Nusach.sefard,
+      )!;
+      final mincha = LiturgyEngine.evaluate(
+        TefillaType.mincha,
+        date,
+        inIsrael,
+        settings,
+        nusach: Nusach.sefard,
+      )!;
       final day = JewishDateProvider.liturgicalDay(
         instantAt(date, utc, 12),
         null,
@@ -77,15 +149,18 @@ void main() {
         utc,
       );
       final actual = [
-        bits(TefillaCondition.values.map(shacharit.isSaid)),
+        bits(legacyConditions.map(shacharit.isSaid)),
         bits([mincha.isSaid(TefillaCondition.tachanun)]),
-        bits(TefillaCondition.values.map(shacharit.recentlySwitched.contains)),
+        bits(legacyConditions.map(shacharit.recentlySwitched.contains)),
         shacharit.omerCount?.toString() ?? '',
         day.hebrewDate,
         day.englishDate,
         day.parsha,
       ];
-      final expected = fields.sublist(2);
+      final expected = [
+        expectedSaidBits(fields[2], date, inIsrael),
+        ...fields.sublist(3),
+      ];
       for (var i = 0; i < expected.length; i++) {
         if (expected[i] != actual[i]) {
           mismatches.add('${fields[0]} israel=$inIsrael field=$i expected=${expected[i]} actual=${actual[i]}');

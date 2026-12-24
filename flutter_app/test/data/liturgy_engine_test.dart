@@ -2,6 +2,7 @@ import 'package:davening/data/calendar/civil_time.dart';
 import 'package:davening/data/calendar/hebrew_calendar.dart';
 import 'package:davening/data/calendar/kosher_support.dart';
 import 'package:davening/data/liturgy/liturgy_engine.dart';
+import 'package:davening/data/tefilla/nusach.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/data/tefilla/tefilla_type.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,8 +17,17 @@ LiturgyRuling evaluate(
   bool inIsrael = false,
   TefillaType type = TefillaType.shacharit,
   LiturgySettings settings = defaults,
+  Nusach nusach = Nusach.ashkenaz,
+  bool inJerusalem = false,
 }) =>
-    LiturgyEngine.evaluate(type, date, inIsrael, settings)!;
+    LiturgyEngine.evaluate(
+      type,
+      date,
+      inIsrael,
+      settings,
+      nusach: nusach,
+      inJerusalem: inJerusalem,
+    )!;
 
 extension on LiturgyRuling {
   bool said(TefillaCondition condition) => saidToday[condition]!;
@@ -109,22 +119,55 @@ void main() {
     expect(evaluate(const CivilDate(2026, 12, 10)).said(TefillaCondition.vtenBracha), isFalse);
   });
 
-  test('mashiv haruach in winter, morid hatal in summer', () {
+  test('mashiv haruach in winter, morid hatal in summer for sefard/edot, omitted for ashkenaz', () {
     final winter = evaluate(dateOf(5787, JewishDate.CHESHVAN, 11));
     expect(winter.said(TefillaCondition.mashivHaruach), isTrue);
     expect(winter.said(TefillaCondition.moridHatal), isFalse);
 
-    final summer = evaluate(dateOf(5786, JewishDate.IYAR, 4));
-    expect(summer.said(TefillaCondition.mashivHaruach), isFalse);
-    expect(summer.said(TefillaCondition.moridHatal), isTrue);
+    final summerAshk = evaluate(dateOf(5786, JewishDate.IYAR, 4), nusach: Nusach.ashkenaz);
+    expect(summerAshk.said(TefillaCondition.mashivHaruach), isFalse);
+    expect(summerAshk.said(TefillaCondition.moridHatal), isFalse);
+
+    final summerSefard = evaluate(dateOf(5786, JewishDate.IYAR, 4), nusach: Nusach.sefard);
+    expect(summerSefard.said(TefillaCondition.mashivHaruach), isFalse);
+    expect(summerSefard.said(TefillaCondition.moridHatal), isTrue);
+
+    final summerEdot = evaluate(dateOf(5786, JewishDate.IYAR, 4), nusach: Nusach.edotHamizrach);
+    expect(summerEdot.said(TefillaCondition.mashivHaruach), isFalse);
+    expect(summerEdot.said(TefillaCondition.moridHatal), isTrue);
   });
 
   test('rain text is marked recently-switched for 30 days after the switch', () {
     final justSwitched = evaluate(dateOf(5787, JewishDate.TISHREI, 25));
     expect(justSwitched.recentlySwitched, contains(TefillaCondition.mashivHaruach));
 
+    final forced = evaluate(
+      dateOf(5787, JewishDate.TISHREI, 25),
+      settings: const LiturgySettings(rainOverride: RainOverride.winter),
+    );
+    expect(forced.recentlySwitched, isEmpty);
+
     final longSettled = evaluate(dateOf(5786, JewishDate.SHEVAT, 15));
     expect(longSettled.recentlySwitched, isEmpty);
+  });
+
+  test('shemini atzeret and pesach I transition days follow service timing', () {
+    final sheminiAtzeret = dateOf(5787, JewishDate.TISHREI, 22);
+    expect(evaluate(sheminiAtzeret, type: TefillaType.shacharit, nusach: Nusach.ashkenaz).said(TefillaCondition.mashivHaruach), isFalse);
+    expect(evaluate(sheminiAtzeret, type: TefillaType.shacharit, nusach: Nusach.ashkenaz).said(TefillaCondition.moridHatal), isFalse);
+    expect(evaluate(sheminiAtzeret, type: TefillaType.shacharit, nusach: Nusach.sefard).said(TefillaCondition.moridHatal), isTrue);
+    expect(evaluate(sheminiAtzeret, type: TefillaType.mincha).said(TefillaCondition.mashivHaruach), isTrue);
+    expect(evaluate(sheminiAtzeret, type: TefillaType.mincha, nusach: Nusach.sefard).said(TefillaCondition.moridHatal), isFalse);
+    expect(evaluate(sheminiAtzeret, type: TefillaType.maariv).said(TefillaCondition.mashivHaruach), isTrue);
+
+    final pesachI = dateOf(5786, JewishDate.NISSAN, 15);
+    expect(evaluate(pesachI, type: TefillaType.maariv).said(TefillaCondition.mashivHaruach), isTrue);
+    expect(evaluate(pesachI, type: TefillaType.maariv, nusach: Nusach.sefard).said(TefillaCondition.moridHatal), isFalse);
+    expect(evaluate(pesachI, type: TefillaType.shacharit).said(TefillaCondition.mashivHaruach), isTrue);
+    expect(evaluate(pesachI, type: TefillaType.shacharit, nusach: Nusach.sefard).said(TefillaCondition.moridHatal), isFalse);
+    expect(evaluate(pesachI, type: TefillaType.mincha).said(TefillaCondition.mashivHaruach), isFalse);
+    expect(evaluate(pesachI, type: TefillaType.mincha, nusach: Nusach.ashkenaz).said(TefillaCondition.moridHatal), isFalse);
+    expect(evaluate(pesachI, type: TefillaType.mincha, nusach: Nusach.sefard).said(TefillaCondition.moridHatal), isTrue);
   });
 
   test('omer count on lag baomer', () {
@@ -223,6 +266,100 @@ void main() {
       expect(jewishCalendarFor(shabbat).getDayOfWeek(), JewishDate.saturday);
       expect(evaluate(shabbat).said(TefillaCondition.fastDay), isFalse);
       expect(evaluate(shabbat.plusDays(1)).said(TefillaCondition.fastDay), isTrue);
+    });
+  });
+
+  group('Phase 2 liturgy and calendar fixes', () {
+    test('avinu malkenu is excluded on shabbat, erev yom kippur, and friday mincha', () {
+      final shabbatShuva = firstMatching(5787, JewishDate.TISHREI, 3, (jc) => jc.getDayOfWeek() == JewishDate.saturday);
+      expect(evaluate(shabbatShuva).said(TefillaCondition.avinuMalkenu), isFalse);
+      expect(evaluate(shabbatShuva, type: TefillaType.mincha).said(TefillaCondition.avinuMalkenu), isFalse);
+
+      final erevYomKippur = dateOf(5787, JewishDate.TISHREI, 9);
+      expect(evaluate(erevYomKippur).said(TefillaCondition.avinuMalkenu), isFalse);
+      expect(evaluate(erevYomKippur, type: TefillaType.mincha).said(TefillaCondition.avinuMalkenu), isFalse);
+
+      final yomKippurWeekday = dateOf(5787, JewishDate.TISHREI, 10);
+      expect(jewishCalendarFor(yomKippurWeekday).getDayOfWeek(), isNot(JewishDate.saturday));
+      expect(evaluate(yomKippurWeekday).said(TefillaCondition.avinuMalkenu), isTrue);
+
+      final fridayTevet10 = dateOf(5785, JewishDate.TEVES, 10);
+      expect(jewishCalendarFor(fridayTevet10).getDayOfWeek(), JewishDate.friday);
+      expect(evaluate(fridayTevet10, type: TefillaType.shacharit).said(TefillaCondition.avinuMalkenu), isTrue);
+      expect(evaluate(fridayTevet10, type: TefillaType.mincha).said(TefillaCondition.avinuMalkenu), isFalse);
+    });
+
+    test('minor fasts do not trigger fastDay at maariv, while tisha beav does', () {
+      final tevet10 = dateOf(5786, JewishDate.TEVES, 10);
+      expect(evaluate(tevet10, type: TefillaType.shacharit).said(TefillaCondition.fastDay), isTrue);
+      expect(evaluate(tevet10, type: TefillaType.mincha).said(TefillaCondition.fastDay), isTrue);
+      expect(evaluate(tevet10, type: TefillaType.maariv).said(TefillaCondition.fastDay), isFalse);
+      expect(evaluate(tevet10, type: TefillaType.mincha).said(TefillaCondition.tishaBeav), isFalse);
+
+      final tishaBeav = dateOf(5786, JewishDate.AV, 9);
+      expect(evaluate(tishaBeav, type: TefillaType.maariv).said(TefillaCondition.fastDay), isTrue);
+      expect(evaluate(tishaBeav, type: TefillaType.mincha).said(TefillaCondition.tishaBeav), isTrue);
+    });
+
+    test('shushan purim applies in jerusalem and not outside jerusalem', () {
+      final month = purimMonth(5786);
+      final purim14 = dateOf(5786, month, 14);
+      final shushan15 = dateOf(5786, month, 15);
+
+      expect(evaluate(purim14, inIsrael: true, inJerusalem: false).said(TefillaCondition.alHanissimPurim), isTrue);
+      expect(evaluate(shushan15, inIsrael: true, inJerusalem: false).said(TefillaCondition.alHanissimPurim), isFalse);
+
+      expect(evaluate(purim14, inIsrael: true, inJerusalem: true).said(TefillaCondition.alHanissim), isFalse);
+      expect(evaluate(purim14, inIsrael: true, inJerusalem: true).said(TefillaCondition.alHanissimPurim), isFalse);
+      expect(evaluate(shushan15, inIsrael: true, inJerusalem: true).said(TefillaCondition.alHanissim), isTrue);
+      expect(evaluate(shushan15, inIsrael: true, inJerusalem: true).said(TefillaCondition.alHanissimPurim), isTrue);
+    });
+
+    test('new conditions evaluate accurately across calendar dates', () {
+      final cholPesach = dateOf(5786, JewishDate.NISSAN, 17);
+      final cholSukkot = dateOf(5787, JewishDate.TISHREI, 17);
+      expect(evaluate(cholPesach).said(TefillaCondition.cholHamoedPesach), isTrue);
+      expect(evaluate(cholSukkot).said(TefillaCondition.cholHamoedPesach), isFalse);
+      expect(evaluate(cholPesach).said(TefillaCondition.fullHallel), isFalse);
+      expect(evaluate(cholSukkot).said(TefillaCondition.fullHallel), isTrue);
+
+      final pesachI = dateOf(5786, JewishDate.NISSAN, 15);
+      final pesachII = dateOf(5786, JewishDate.NISSAN, 16);
+      expect(evaluate(pesachI).said(TefillaCondition.fullHallel), isTrue);
+      expect(evaluate(pesachII, inIsrael: false).said(TefillaCondition.fullHallel), isTrue);
+      expect(evaluate(pesachII, inIsrael: true).said(TefillaCondition.fullHallel), isFalse);
+
+      final sunday = firstMatching(5787, JewishDate.CHESHVAN, 11, (jc) => jc.getDayOfWeek() == JewishDate.sunday);
+      expect(sunday, isNotNull);
+      expect(evaluate(sunday, type: TefillaType.maariv).said(TefillaCondition.motzaeiShabbat), isTrue);
+      expect(evaluate(sunday, type: TefillaType.shacharit).said(TefillaCondition.motzaeiShabbat), isFalse);
+      expect(evaluate(sunday.plusDays(1), type: TefillaType.maariv).said(TefillaCondition.motzaeiShabbat), isFalse);
+      expect(evaluate(sunday).dayOfWeek, JewishDate.sunday);
+
+      expect(evaluate(sunday, inIsrael: false).said(TefillaCondition.diasporaOnly), isTrue);
+      expect(evaluate(sunday, inIsrael: true).said(TefillaCondition.diasporaOnly), isFalse);
+
+      final shabbat = firstMatching(5787, JewishDate.CHESHVAN, 11, (jc) => jc.getDayOfWeek() == JewishDate.saturday);
+      expect(evaluate(shabbat).said(TefillaCondition.shabbat), isTrue);
+      expect(evaluate(sunday).said(TefillaCondition.shabbat), isFalse);
+
+      final shavuot = dateOf(5786, JewishDate.SIVAN, 6);
+      final roshChodesh = dateOf(5786, JewishDate.IYAR, 1);
+      final chanuka = dateOf(5786, JewishDate.KISLEV, 26);
+      expect(evaluate(shavuot).said(TefillaCondition.yomTov), isTrue);
+      expect(evaluate(cholPesach).said(TefillaCondition.yomTov), isFalse);
+      expect(evaluate(roshChodesh).said(TefillaCondition.yomTov), isFalse);
+      expect(evaluate(chanuka).said(TefillaCondition.yomTov), isFalse);
+
+      final erevPesach = dateOf(5786, JewishDate.NISSAN, 14);
+      final erevYk = dateOf(5787, JewishDate.TISHREI, 9);
+      expect(evaluate(erevPesach).said(TefillaCondition.mizmorLetoda), isFalse);
+      expect(evaluate(cholPesach).said(TefillaCondition.mizmorLetoda), isFalse);
+      expect(evaluate(erevYk).said(TefillaCondition.mizmorLetoda), isFalse);
+      expect(evaluate(roshChodesh).said(TefillaCondition.mizmorLetoda), isTrue);
+
+      expect(evaluate(roshChodesh).said(TefillaCondition.lamnatzeach), isFalse);
+      expect(evaluate(sunday).said(TefillaCondition.lamnatzeach), isTrue);
     });
   });
 }

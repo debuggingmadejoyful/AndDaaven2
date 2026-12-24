@@ -1,3 +1,6 @@
+import 'package:davening/data/calendar/civil_time.dart';
+import 'package:davening/data/calendar/hebrew_calendar.dart';
+import 'package:davening/data/calendar/kosher_support.dart';
 import 'package:davening/data/liturgy/liturgy_engine.dart';
 import 'package:davening/data/liturgy/visible_tefilla.dart';
 import 'package:davening/data/tefilla/nusach.dart';
@@ -14,12 +17,14 @@ LiturgyRuling ruling({
   Set<TefillaCondition> recentlySwitched = const {},
   int? omerCount,
   String? omerCountHebrew,
+  int? dayOfWeek,
 }) =>
     LiturgyRuling(
       saidToday: {for (final condition in TefillaCondition.values) condition: said.contains(condition)},
       recentlySwitched: recentlySwitched,
       omerCount: omerCount,
       omerCountHebrew: omerCountHebrew,
+      dayOfWeek: dayOfWeek,
     );
 
 List<String> texts(VisibleSection section) => [for (final paragraph in section.paragraphs) paragraph.he];
@@ -164,5 +169,330 @@ void main() {
     expect(modim.hasInstructions, isTrue);
     expect(modim.heWithoutInstructions, '<b>מודים</b> אנחנו לך שאתה');
     expect(removeInlineInstructions('<SMALL>bow</SMALL> here'), 'here');
+  });
+
+  test('weekday and omerDay filter paragraphs only when ruling carries a value', () {
+    const section = TefillaSection(
+      title: 'שיר של יום',
+      paragraphs: [
+        TefillaParagraph(he: 'ראשון', weekday: 1),
+        TefillaParagraph(he: 'שני', weekday: 2),
+        TefillaParagraph(he: 'משותף'),
+      ],
+    );
+    expect(texts(visibleSection(section, ruling(dayOfWeek: 2))!), ['שני', 'משותף']);
+    expect(texts(visibleSection(section, ruling())!), ['ראשון', 'שני', 'משותף']);
+    expect(texts(visibleSection(section, null)!), ['ראשון', 'שני', 'משותף']);
+
+    const omerSection = TefillaSection(
+      title: 'ספירת העומר',
+      condition: TefillaCondition.omer,
+      paragraphs: [
+        TefillaParagraph(he: 'ברכה'),
+        TefillaParagraph(he: 'יום א', omerDay: 1),
+        TefillaParagraph(he: 'יום לג', omerDay: 33),
+      ],
+    );
+    expect(
+      texts(visibleSection(omerSection, ruling(said: {TefillaCondition.omer}, omerCount: 33))!),
+      ['ברכה', 'יום לג'],
+    );
+    expect(texts(visibleSection(omerSection, null)!), ['ברכה', 'יום א', 'יום לג']);
+  });
+
+  group('bundled texts Phase 2 regression checks', () {
+    late TefillaRepository assetsRepo;
+
+    setUpAll(() {
+      assetsRepo = TefillaRepository(bundle: DiskAssetBundle('assets'), basePath: 'texts');
+    });
+
+    CivilDate dateOf(int year, int month, int day) => gregorianDateOfHebrew(year, month, day);
+
+    String plainHebrew(String text) => text
+        .replaceAll('\u05BE', ' ')
+        .replaceAll(RegExp(r'<[^>]*>|[\u0591-\u05C7]'), '');
+
+    String allText(VisibleTefilla visible) =>
+        visible.sections.expand((s) => s.paragraphs).map((p) => p.he).join('\n');
+
+    String allWithInstructions(VisibleTefilla visible) => visible.sections
+        .expand((s) => s.paragraphs)
+        .expand((p) => [...p.instructionsBefore.map((i) => i.he), p.he, ...p.instructionsAfter.map((i) => i.he)])
+        .join('\n');
+
+    test('edot hamizrach yaaleh veyavo continuation hides on plain weekdays and shows on rosh chodesh', () async {
+      final weekday = dateOf(5787, JewishDate.CHESHVAN, 11);
+      final rc = dateOf(5786, JewishDate.IYAR, 1);
+      for (final type in [TefillaType.shacharit, TefillaType.mincha, TefillaType.maariv, TefillaType.berachot]) {
+        final t = await assetsRepo.load(type, Nusach.edotHamizrach);
+        final hidden = buildVisibleTefilla(t, LiturgyEngine.evaluate(type, weekday, false, const LiturgySettings(), nusach: Nusach.edotHamizrach));
+        final shown = buildVisibleTefilla(t, LiturgyEngine.evaluate(type, rc, false, const LiturgySettings(), nusach: Nusach.edotHamizrach));
+        expect(allText(hidden), isNot(contains('לְרַחֵם בּוֹ')));
+        expect(allText(shown), contains('לְרַחֵם בּוֹ'));
+      }
+    });
+
+    test('ashkenaz musaf chanukah al hanissim hides on non-chanukah rosh chodesh and shows on chanukah', () async {
+      final shacharit = await assetsRepo.load(TefillaType.shacharit, Nusach.ashkenaz);
+      final rcIyar = buildVisibleTefilla(
+        shacharit,
+        LiturgyEngine.evaluate(TefillaType.shacharit, dateOf(5786, JewishDate.IYAR, 1), false, const LiturgySettings()),
+      );
+      final rcTevet = buildVisibleTefilla(
+        shacharit,
+        LiturgyEngine.evaluate(TefillaType.shacharit, dateOf(5786, JewishDate.TEVES, 1), false, const LiturgySettings()),
+      );
+      expect(allText(rcIyar), isNot(contains('וְאַתָּה בְּרַחֲמֶיךָ')));
+      expect(allText(rcIyar), isNot(contains('וְאַחַר כֵּן בָּאוּ בָנֶיךָ')));
+      expect(allText(rcTevet), contains('וְאַתָּה בְּרַחֲמֶיךָ'));
+      expect(allText(rcTevet), contains('וְאַחַר כֵּן בָּאוּ בָנֶיךָ'));
+    });
+
+    test('nachem shows only on tisha beav mincha across all nusachim', () async {
+      final tevet10 = dateOf(5786, JewishDate.TEVES, 10);
+      final tishaBeav = dateOf(5786, JewishDate.AV, 9);
+      for (final nusach in Nusach.values) {
+        final mincha = await assetsRepo.load(TefillaType.mincha, nusach);
+        final minorFast = buildVisibleTefilla(
+          mincha,
+          LiturgyEngine.evaluate(TefillaType.mincha, tevet10, false, const LiturgySettings(), nusach: nusach),
+        );
+        final av9 = buildVisibleTefilla(
+          mincha,
+          LiturgyEngine.evaluate(TefillaType.mincha, tishaBeav, false, const LiturgySettings(), nusach: nusach),
+        );
+        expect(allText(minorFast), isNot(contains('נַחֵם')));
+        expect(allText(av9), contains('נַחֵם'));
+      }
+    });
+
+    test('chol hamoed pesach and sukkot clauses do not cross-leak across all nusachim', () async {
+      final pesach = dateOf(5786, JewishDate.NISSAN, 17);
+      final sukkot = dateOf(5787, JewishDate.TISHREI, 17);
+      for (final nusach in Nusach.values) {
+        for (final type in [TefillaType.shacharit, TefillaType.mincha, TefillaType.maariv]) {
+          final tefilla = await assetsRepo.load(type, nusach);
+          final onPesach = buildVisibleTefilla(
+            tefilla,
+            LiturgyEngine.evaluate(type, pesach, false, const LiturgySettings(), nusach: nusach),
+          );
+          final onSukkot = buildVisibleTefilla(
+            tefilla,
+            LiturgyEngine.evaluate(type, sukkot, false, const LiturgySettings(), nusach: nusach),
+          );
+          final avodaPesach = onPesach.sections.firstWhere(
+            (s) => s.title == 'עבודה',
+            orElse: () => onPesach.sections.firstWhere((s) => s.title == 'עמידה'),
+          );
+          final avodaSukkot = onSukkot.sections.firstWhere(
+            (s) => s.title == 'עבודה',
+            orElse: () => onSukkot.sections.firstWhere((s) => s.title == 'עמידה'),
+          );
+          final pesachBody = plainHebrew(avodaPesach.paragraphs.map((p) => p.he).join('\n'));
+          final sukkotBody = plainHebrew(avodaSukkot.paragraphs.map((p) => p.he).join('\n'));
+          expect(pesachBody, contains('המצות'));
+          expect(pesachBody, isNot(contains('הסכות')));
+          expect(sukkotBody, contains('הסכות'));
+          expect(sukkotBody, isNot(contains('המצות')));
+        }
+      }
+    });
+
+    test('edot hamizrach psalm 22 shows on purim/shushan purim and avinu malkenu katvenu only on AYT', () async {
+      final shacharit = await assetsRepo.load(TefillaType.shacharit, Nusach.edotHamizrach);
+      final mincha = await assetsRepo.load(TefillaType.mincha, Nusach.edotHamizrach);
+      final taanitEsther = dateOf(5786, JewishDate.ADAR, 13);
+      final purim = dateOf(5786, JewishDate.ADAR, 14);
+      final shushan = dateOf(5786, JewishDate.ADAR, 15);
+      final tevet10 = dateOf(5786, JewishDate.TEVES, 10);
+      final ayt = dateOf(5787, JewishDate.TISHREI, 5);
+
+      expect(
+        allText(buildVisibleTefilla(shacharit, LiturgyEngine.evaluate(TefillaType.shacharit, taanitEsther, false, const LiturgySettings(), nusach: Nusach.edotHamizrach))),
+        isNot(contains('אַיֶּ֥לֶת הַשַּׁ֗חַר')),
+      );
+      expect(
+        allText(buildVisibleTefilla(shacharit, LiturgyEngine.evaluate(TefillaType.shacharit, purim, false, const LiturgySettings(), nusach: Nusach.edotHamizrach))),
+        contains('אַיֶּ֥לֶת הַשַּׁ֗חַר'),
+      );
+      expect(
+        allText(buildVisibleTefilla(shacharit, LiturgyEngine.evaluate(TefillaType.shacharit, shushan, true, const LiturgySettings(), nusach: Nusach.edotHamizrach, inJerusalem: true))),
+        contains('אַיֶּ֥לֶת הַשַּׁ֗חַר'),
+      );
+
+      for (final tefilla in [shacharit, mincha]) {
+        final onFast = buildVisibleTefilla(
+          tefilla,
+          LiturgyEngine.evaluate(tefilla.type, tevet10, false, const LiturgySettings(), nusach: Nusach.edotHamizrach),
+        );
+        final onAyt = buildVisibleTefilla(
+          tefilla,
+          LiturgyEngine.evaluate(tefilla.type, ayt, false, const LiturgySettings(), nusach: Nusach.edotHamizrach),
+        );
+        expect(allText(onFast), isNot(contains('כָּתְבֵנוּ בְּסֵפֶר חַיִּים')));
+        expect(allText(onAyt), contains('כָּתְבֵנוּ בְּסֵפֶר חַיִּים'));
+      }
+    });
+
+    test('motzaei shabbat and baruch hashem lolam filter accurately across nusachim', () async {
+      var sunday = dateOf(5787, JewishDate.CHESHVAN, 11);
+      while (jewishCalendarFor(sunday).getDayOfWeek() != JewishDate.sunday) {
+        sunday = sunday.plusDays(1);
+      }
+      final tuesday = sunday.plusDays(2);
+
+      for (final nusach in Nusach.values) {
+        final maariv = await assetsRepo.load(TefillaType.maariv, nusach);
+        final motzaei = buildVisibleTefilla(
+          maariv,
+          LiturgyEngine.evaluate(TefillaType.maariv, sunday, false, const LiturgySettings(), nusach: nusach),
+        );
+        final weeknight = buildVisibleTefilla(
+          maariv,
+          LiturgyEngine.evaluate(TefillaType.maariv, tuesday, false, const LiturgySettings(), nusach: nusach),
+        );
+        expect(allText(motzaei), contains('חוֹנַנְתָּ'));
+        expect(allText(weeknight), isNot(contains('חוֹנַנְתָּ')));
+      }
+
+      final ashkMaariv = await assetsRepo.load(TefillaType.maariv, Nusach.ashkenaz);
+      final diaspora = buildVisibleTefilla(
+        ashkMaariv,
+        LiturgyEngine.evaluate(TefillaType.maariv, tuesday, false, const LiturgySettings()),
+      );
+      final israel = buildVisibleTefilla(
+        ashkMaariv,
+        LiturgyEngine.evaluate(TefillaType.maariv, tuesday, true, const LiturgySettings()),
+      );
+      expect(sectionTitled(diaspora, 'ברוך ה׳ לעולם'), isNotNull);
+      expect(sectionTitled(israel, 'ברוך ה׳ לעולם'), isNull);
+    });
+
+    test('birkat hamazon shabbat and yom tov clauses hide on rosh chodesh weekday across all nusachim', () async {
+      final rcSivan = dateOf(5786, JewishDate.SIVAN, 1);
+      final shavuot = dateOf(5786, JewishDate.SIVAN, 6);
+      var shabbat = dateOf(5787, JewishDate.CHESHVAN, 11);
+      while (jewishCalendarFor(shabbat).getDayOfWeek() != JewishDate.saturday) {
+        shabbat = shabbat.plusDays(1);
+      }
+
+      for (final nusach in Nusach.values) {
+        final berachot = await assetsRepo.load(TefillaType.berachot, nusach);
+        expect(berachot.sections.first.title, 'ברכת המזון');
+
+        final onRc = buildVisibleTefilla(
+          berachot,
+          LiturgyEngine.evaluate(TefillaType.berachot, rcSivan, false, const LiturgySettings(), nusach: nusach),
+        );
+        final onShabbat = buildVisibleTefilla(
+          berachot,
+          LiturgyEngine.evaluate(TefillaType.berachot, shabbat, false, const LiturgySettings(), nusach: nusach),
+        );
+        final onShavuot = buildVisibleTefilla(
+          berachot,
+          LiturgyEngine.evaluate(TefillaType.berachot, shavuot, false, const LiturgySettings(), nusach: nusach),
+        );
+        final rcPlain = plainHebrew(allText(onRc));
+        final shabbatPlain = plainHebrew(allText(onShabbat));
+        final shavuotPlain = plainHebrew(allText(onShavuot));
+        expect(rcPlain, isNot(contains('והחליצנו')));
+        expect(rcPlain, isNot(contains('הזכרון הזה')));
+        expect(rcPlain, isNot(contains('עצרת')));
+        if (nusach == Nusach.ashkenaz) {
+          expect(rcPlain, isNot(contains('מקרא קדש')));
+        }
+        expect(shabbatPlain, contains('והחליצנו'));
+        expect(shavuotPlain, contains('הזכרון הזה'));
+      }
+    });
+
+    test('half hallel hides lo lanu and ahavti while full hallel shows them across all nusachim', () async {
+      final rcIyar = dateOf(5786, JewishDate.IYAR, 1);
+      final chanuka = dateOf(5786, JewishDate.KISLEV, 26);
+      for (final nusach in Nusach.values) {
+        final shacharit = await assetsRepo.load(TefillaType.shacharit, nusach);
+        final half = buildVisibleTefilla(
+          shacharit,
+          LiturgyEngine.evaluate(TefillaType.shacharit, rcIyar, false, const LiturgySettings(), nusach: nusach),
+        );
+        final full = buildVisibleTefilla(
+          shacharit,
+          LiturgyEngine.evaluate(TefillaType.shacharit, chanuka, false, const LiturgySettings(), nusach: nusach),
+        );
+        final halfHallel = plainHebrew(
+          half.sections
+              .where((s) => s.title.contains('הלל'))
+              .expand((s) => s.paragraphs)
+              .map((p) => p.he)
+              .join('\n'),
+        );
+        final fullHallel = plainHebrew(
+          full.sections
+              .where((s) => s.title.contains('הלל'))
+              .expand((s) => s.paragraphs)
+              .map((p) => p.he)
+              .join('\n'),
+        );
+        expect(halfHallel, contains('בצאת'));
+        expect(halfHallel, isNot(contains('לא לנו')));
+        expect(halfHallel, isNot(contains('אהבתי')));
+        expect(fullHallel, contains('לא לנו'));
+        expect(fullHallel, contains('אהבתי'));
+      }
+    });
+
+    test('mizmor letoda, lamnatzeach, and shir shel yom filter accurately across all nusachim', () async {
+      final erevPesach = dateOf(5786, JewishDate.NISSAN, 14);
+      final rcIyar = dateOf(5786, JewishDate.IYAR, 1);
+      var tuesday = dateOf(5787, JewishDate.CHESHVAN, 11);
+      while (jewishCalendarFor(tuesday).getDayOfWeek() != JewishDate.tuesday) {
+        tuesday = tuesday.plusDays(1);
+      }
+
+      for (final nusach in Nusach.values) {
+        final shacharit = await assetsRepo.load(TefillaType.shacharit, nusach);
+        final onErevPesach = buildVisibleTefilla(
+          shacharit,
+          LiturgyEngine.evaluate(TefillaType.shacharit, erevPesach, false, const LiturgySettings(), nusach: nusach),
+        );
+        final onRc = buildVisibleTefilla(
+          shacharit,
+          LiturgyEngine.evaluate(TefillaType.shacharit, rcIyar, false, const LiturgySettings(), nusach: nusach),
+        );
+        final onTuesday = buildVisibleTefilla(
+          shacharit,
+          LiturgyEngine.evaluate(TefillaType.shacharit, tuesday, false, const LiturgySettings(), nusach: nusach),
+        );
+        expect(plainHebrew(allText(onErevPesach)), isNot(contains('הריעו ל')));
+        expect(plainHebrew(allText(onTuesday)), contains('הריעו ל'));
+        expect(plainHebrew(allText(onRc)), isNot(contains('יענך')));
+        final shir = plainHebrew(sectionTitled(onTuesday, 'שיר של יום')!.paragraphs.map((p) => p.he).join('\n'));
+        expect(shir, contains('עד מתי תשפטו עול'));
+        expect(shir, isNot(contains('לה הארץ ומלואה')));
+      }
+    });
+
+    test('sefirat haomer shows only today count alongside shared prayers across all nusachim', () async {
+      final lagBaomer = dateOf(5786, JewishDate.IYAR, 18);
+      for (final nusach in Nusach.values) {
+        final maariv = await assetsRepo.load(TefillaType.maariv, nusach);
+        final visible = buildVisibleTefilla(
+          maariv,
+          LiturgyEngine.evaluate(TefillaType.maariv, lagBaomer, false, const LiturgySettings(), nusach: nusach),
+        );
+        final omer = sectionTitled(visible, 'ספירת העומר')!;
+        final text = plainHebrew(texts(omer).join('\n'));
+        final withInstr = plainHebrew(allWithInstructions(VisibleTefilla(tefilla: maariv, ruling: visible.ruling, sections: [omer])));
+        expect(omer.omerCount, 33);
+        expect(text, contains('ברוך אתה'));
+        expect(text, contains('הרחמן'));
+        expect(text, contains('שלשה ושלשים'));
+        expect(text, isNot(contains('יום אחד')));
+        expect(text, isNot(contains('תשעה וארבעים')));
+        expect(withInstr, contains('י"ח אייר'));
+        expect(withInstr, isNot(contains('ט"ז ניסן')));
+      }
+    });
   });
 }

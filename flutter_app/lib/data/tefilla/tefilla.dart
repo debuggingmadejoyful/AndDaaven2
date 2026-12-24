@@ -8,6 +8,8 @@ class TefillaParagraph {
     this.en,
     this.condition,
     this.instruction = false,
+    this.weekday,
+    this.omerDay,
   });
 
   factory TefillaParagraph.fromJson(Map<String, dynamic> json) {
@@ -17,6 +19,8 @@ class TefillaParagraph {
       en: en == null || en.isEmpty ? null : en,
       condition: TefillaCondition.fromKey(json['condition'] as String?),
       instruction: json['instruction'] as bool? ?? false,
+      weekday: json['weekday'] as int?,
+      omerDay: json['omerDay'] as int?,
     );
   }
 
@@ -24,6 +28,8 @@ class TefillaParagraph {
   final String? en;
   final TefillaCondition? condition;
   final bool instruction;
+  final int? weekday;
+  final int? omerDay;
 }
 
 class TefillaSection {
