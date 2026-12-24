@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:kosher_dart/kosher_dart.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import 'civil_time.dart';
 import 'davening_location.dart';
+import 'hebrew_calendar.dart';
 import 'israel_mode.dart';
 import 'kosher_support.dart';
 import 'kosher_zmanim.dart';

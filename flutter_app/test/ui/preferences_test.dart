@@ -136,5 +136,36 @@ void main() {
     expect(find.text('Hebrew source versions'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Fonts'), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text('Fonts'), findsOneWidget);
+    expect(find.textContaining('Siddur Veshinantam'), findsNothing);
+    expect(find.textContaining('unknown'), findsNothing);
+
+    await tester.scrollUntilVisible(find.text('Bundled licence texts'), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Bundled licence texts'), findsOneWidget);
+
+    final shofarTile = find.text('Shofar — LICENSE');
+    await tester.scrollUntilVisible(shofarTile, 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(shofarTile);
+    await settleApp(tester);
+    expect(find.textContaining('"Shofar" fonts are copyright (C) 2012 by Yoram Gnat'), findsOneWidget);
+
+    final mitTile = find.text('Hebrew OpenType layout logic — MIT License');
+    await tester.scrollUntilVisible(mitTile, 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(mitTile);
+    await settleApp(tester);
+    expect(find.textContaining('THE SOFTWARE IS PROVIDED "AS IS"'), findsOneWidget);
+
+    final gplTile = find.text('GNU General Public License, Version 2');
+    await tester.scrollUntilVisible(gplTile, 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(gplTile);
+    await settleApp(tester);
+    expect(find.textContaining('GNU GENERAL PUBLIC LICENSE'), findsOneWidget);
+  });
+
+  test('MarkdownBlock.parse handles bare pipe and hash lines without throwing', () {
+    final blocks = MarkdownBlock.parse('#\n###\n|\n||\n# Heading\n| A | B |\n|---|---|\n| 1 | 2 |');
+    expect(blocks.whereType<MarkdownHeading>().single.text, 'Heading');
+    expect(blocks.whereType<MarkdownTable>().single.rows, [
+      ['1', '2'],
+    ]);
   });
 }

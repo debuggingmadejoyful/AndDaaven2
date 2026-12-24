@@ -18,9 +18,8 @@ import 'preference_widgets.dart';
 class PreferencesScreen extends ConsumerWidget {
   const PreferencesScreen({super.key});
 
-  static const String kosherAttribution =
-      'Zmanim and Hebrew calendar powered by the kosher_dart package (LGPL 2.1), '
-      'a Dart port of the KosherJava zmanim library (kosherjava.com).';
+  static const String calendarHelp =
+      'Zmanim and the Hebrew calendar are calculated on-device from your location.';
 
   static String themeLabel(AppThemeMode mode) => switch (mode) {
         AppThemeMode.system => 'System/Auto',
@@ -130,7 +129,7 @@ class PreferencesScreen extends ConsumerWidget {
               const HelpText(
                 'Zmanim and the sunset rollover of the Hebrew date use this location. '
                 '"Device location" needs the (coarse) location permission; without any location '
-                'the Hebrew date changes at a fixed 18:00 instead of at sunset. $kosherAttribution',
+                'the Hebrew date changes at a fixed 18:00 instead of at sunset. $calendarHelp',
               ),
               const SectionHeading('Advanced'),
               PreferenceSwitchRow(

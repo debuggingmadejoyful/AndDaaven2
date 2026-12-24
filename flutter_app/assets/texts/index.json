@@ -8,7 +8,7 @@
         "MINCHA": "ashkenaz/mincha.json",
         "MAARIV": "ashkenaz/maariv.json",
         "BERACHOT": "ashkenaz/berachot.json",
-        "KIDDUSH_LEVANA": "common/kiddush_levana.json",
+        "KIDDUSH_LEVANA": "ashkenaz/kiddush_levana.json",
         "CHANUKKA": "ashkenaz/chanukka.json",
         "ESTHER": "common/esther.json"
       }
@@ -21,7 +21,7 @@
         "MINCHA": "sefard/mincha.json",
         "MAARIV": "sefard/maariv.json",
         "BERACHOT": "sefard/berachot.json",
-        "KIDDUSH_LEVANA": "common/kiddush_levana.json",
+        "KIDDUSH_LEVANA": "ashkenaz/kiddush_levana.json",
         "CHANUKKA": "sefard/chanukka.json",
         "ESTHER": "common/esther.json"
       }
@@ -34,7 +34,7 @@
         "MINCHA": "edot_hamizrach/mincha.json",
         "MAARIV": "edot_hamizrach/maariv.json",
         "BERACHOT": "edot_hamizrach/berachot.json",
-        "KIDDUSH_LEVANA": "common/kiddush_levana.json",
+        "KIDDUSH_LEVANA": "edot_hamizrach/kiddush_levana.json",
         "CHANUKKA": "edot_hamizrach/chanukka.json",
         "ESTHER": "common/esther.json"
       }

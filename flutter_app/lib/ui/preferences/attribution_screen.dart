@@ -2,19 +2,66 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-class AttributionScreen extends StatelessWidget {
+class AttributionScreen extends StatefulWidget {
   const AttributionScreen({super.key});
 
   static const String assetPath = 'assets/texts/ATTRIBUTION.md';
 
   @override
+  State<AttributionScreen> createState() => _AttributionScreenState();
+}
+
+class _AttributionScreenState extends State<AttributionScreen> {
+  static const List<({String title, String path})> _licenseAssets = [
+    (title: 'Shofar — LICENSE', path: 'assets/fonts/shofar/LICENSE'),
+    (title: 'Keter YG — LICENSE', path: 'assets/fonts/keter_yg/LICENSE'),
+    (title: 'Taamey D — LICENSE', path: 'assets/fonts/taamey_d/LICENSE'),
+    (title: 'Taamey David CLM — LICENSE', path: 'assets/fonts/taamey_david_clm/LICENSE'),
+    (title: 'GNU General Public License, Version 2', path: 'assets/fonts/shofar/GNU-GPL'),
+  ];
+
+  static const String _mitLicenseText = '''Copyright (c) 2003 & 2007, Ralph Hancock & John Hudson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.''';
+
+  AssetBundle? _bundle;
+  Future<_AttributionContent>? _future;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final bundle = DefaultAssetBundle.of(context);
+    if (!identical(bundle, _bundle)) {
+      _bundle = bundle;
+      _future = _loadContent(bundle);
+    }
+  }
+
+  Future<_AttributionContent> _loadContent(AssetBundle bundle) async {
+    final markdownFuture = bundle.loadString(AttributionScreen.assetPath);
+    final licenseFutures = [for (final item in _licenseAssets) bundle.loadString(item.path)];
+    final results = await Future.wait([markdownFuture, ...licenseFutures]);
+    final licenses = <({String title, String body})>[];
+    for (var i = 0; i < 4; i++) {
+      licenses.add((title: _licenseAssets[i].title, body: results[i + 1].trim()));
+    }
+    licenses.add((title: 'Hebrew OpenType layout logic — MIT License', body: _mitLicenseText));
+    licenses.add((title: _licenseAssets[4].title, body: results[5].trim()));
+    return _AttributionContent(markdown: results[0], licenses: licenses);
+  }
+
+  @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Text sources and licences')),
-        body: FutureBuilder<String>(
-          future: DefaultAssetBundle.of(context).loadString(assetPath),
+        body: FutureBuilder<_AttributionContent>(
+          future: _future,
           builder: (context, snapshot) {
-            final markdown = snapshot.data;
-            if (markdown == null) {
+            final content = snapshot.data;
+            if (content == null) {
               return snapshot.hasError
                   ? Padding(
                       padding: const EdgeInsets.all(16),
@@ -22,15 +69,58 @@ class AttributionScreen extends StatelessWidget {
                     )
                   : const SizedBox.shrink();
             }
+            final bottomInset = MediaQuery.paddingOf(context).bottom;
             return SelectionArea(
               child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [for (final block in MarkdownBlock.parse(markdown)) block.build(context)],
+                padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottomInset),
+                children: [
+                  for (final block in MarkdownBlock.parse(content.markdown)) block.build(context),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 24, bottom: 8),
+                    child: Text('Bundled licence texts', style: Theme.of(context).textTheme.titleLarge),
+                  ),
+                  for (final license in content.licenses) _LicenseTile(title: license.title, body: license.body),
+                ],
               ),
             );
           },
         ),
       );
+}
+
+class _AttributionContent {
+  const _AttributionContent({required this.markdown, required this.licenses});
+
+  final String markdown;
+  final List<({String title, String body})> licenses;
+}
+
+class _LicenseTile extends StatelessWidget {
+  const _LicenseTile({required this.title, required this.body});
+
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      color: theme.colorScheme.surfaceContainerLow,
+      margin: const EdgeInsets.only(bottom: 8),
+      clipBehavior: Clip.antiAlias,
+      child: ExpansionTile(
+        title: Text(title, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            body,
+            style: theme.textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 sealed class MarkdownBlock {
@@ -57,10 +147,13 @@ sealed class MarkdownBlock {
       final line = raw.trim();
       if (line.startsWith('|')) {
         flushParagraph();
-        final cells = line.substring(1, line.endsWith('|') ? line.length - 1 : line.length).split('|');
-        final trimmed = [for (final cell in cells) cell.trim()];
-        if (trimmed.every((cell) => RegExp(r'^:?-+:?$').hasMatch(cell))) continue;
-        table.add(trimmed);
+        if (line.length > 1) {
+          final end = line.endsWith('|') ? line.length - 1 : line.length;
+          final cells = line.substring(1, end).split('|');
+          final trimmed = [for (final cell in cells) cell.trim()];
+          if (trimmed.every((cell) => cell.isEmpty || RegExp(r'^:?-+:?$').hasMatch(cell))) continue;
+          table.add(trimmed);
+        }
         continue;
       }
       flushTable();
@@ -69,7 +162,12 @@ sealed class MarkdownBlock {
       } else if (line.startsWith('#')) {
         flushParagraph();
         final level = line.indexOf(RegExp('[^#]'));
-        blocks.add(MarkdownHeading(line.substring(level).trim(), level));
+        if (level > 0) {
+          final heading = line.substring(level).trim();
+          if (heading.isNotEmpty) {
+            blocks.add(MarkdownHeading(heading, level));
+          }
+        }
       } else {
         paragraph.add(line);
       }

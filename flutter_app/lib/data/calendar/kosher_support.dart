@@ -1,6 +1,5 @@
-import 'package:kosher_dart/kosher_dart.dart';
-
 import 'civil_time.dart';
+import 'hebrew_calendar.dart';
 
 const List<String> kosherJavaHebrewMonths = [
   'ניסן',
@@ -104,6 +103,7 @@ class KosherJavaJewishCalendar extends JewishCalendar {
 
   bool isSimchasTorah() => getYomTovIndex() == JewishCalendar.SIMCHAS_TORAH;
 
+  @override
   bool isPurim() => getYomTovIndex() == JewishCalendar.PURIM;
 }
 

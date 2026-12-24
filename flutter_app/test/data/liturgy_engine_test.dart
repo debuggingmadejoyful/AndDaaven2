@@ -1,10 +1,10 @@
 import 'package:davening/data/calendar/civil_time.dart';
+import 'package:davening/data/calendar/hebrew_calendar.dart';
 import 'package:davening/data/calendar/kosher_support.dart';
 import 'package:davening/data/liturgy/liturgy_engine.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/data/tefilla/tefilla_type.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kosher_dart/kosher_dart.dart';
 
 const defaults = LiturgySettings();
 
@@ -198,7 +198,7 @@ void main() {
     expect(ruling.said(TefillaCondition.vtenBracha), isTrue);
   });
 
-  group('divergences from kosher_dart fixed by porting KosherJava', () {
+  group('KosherJava calendar parity edge cases', () {
     test('erev rosh hashana is not yom tov, so tachanun is said at shacharit', () {
       final erevRoshHashana = dateOf(5786, JewishDate.ELUL, 29);
       expect(evaluate(erevRoshHashana).said(TefillaCondition.tachanun), isTrue);

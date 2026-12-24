@@ -1,5 +1,6 @@
 import 'package:davening/data/calendar/city_preset.dart';
 import 'package:davening/data/calendar/civil_time.dart';
+import 'package:davening/data/calendar/hebrew_calendar.dart';
 import 'package:davening/data/calendar/kosher_support.dart';
 import 'package:davening/data/calendar/location_repository.dart';
 import 'package:davening/data/preferences/preference_enums.dart';
@@ -12,7 +13,6 @@ import 'package:davening/data/tefilla/tefilla_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kosher_dart/kosher_dart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/disk_asset_bundle.dart';

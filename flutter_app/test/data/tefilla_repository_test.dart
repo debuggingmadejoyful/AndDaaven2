@@ -108,4 +108,36 @@ void main() {
     expect(parsed.sections.length, inline.sections.length);
     expect(parsed.sections[1].paragraphs[4].condition, TefillaCondition.yaalehVeyavo);
   });
+
+  test('bundled assets map verified texts across all nusachim', () async {
+    final assetsRepo = TefillaRepository(bundle: DiskAssetBundle('assets'), basePath: 'texts');
+    final index = await assetsRepo.index();
+    for (final nusach in Nusach.values) {
+      expect(index.typesFor(nusach), TefillaType.values);
+    }
+    expect(index.pathFor(Nusach.ashkenaz, TefillaType.kiddushLevana), 'ashkenaz/kiddush_levana.json');
+    expect(index.pathFor(Nusach.sefard, TefillaType.kiddushLevana), 'ashkenaz/kiddush_levana.json');
+    expect(index.pathFor(Nusach.edotHamizrach, TefillaType.kiddushLevana), 'edot_hamizrach/kiddush_levana.json');
+
+    final shacharit = await assetsRepo.load(TefillaType.shacharit, Nusach.ashkenaz);
+    final tenCommandments = shacharit.sections.firstWhere((s) => s.title == 'עשרת הדברות');
+    expect(tenCommandments.paragraphs.first.en, contains('I am the LORD thy God'));
+    expect(shacharit.source, contains('Tanach with Nikkud'));
+
+    final ashMaariv = await assetsRepo.load(TefillaType.maariv, Nusach.ashkenaz);
+    expect(ashMaariv.source, isNot(contains('Siddur Veshinantam')));
+    expect(ashMaariv.sections.any((s) => s.title == 'ויתן לך'), isFalse);
+
+    final edotMaariv = await assetsRepo.load(TefillaType.maariv, Nusach.edotHamizrach);
+    final omer = edotMaariv.sections.last;
+    expect(omer.title, 'ספירת העומר');
+    expect(omer.condition, TefillaCondition.omer);
+    expect(omer.paragraphs, isNotEmpty);
+
+    final esther = await assetsRepo.load(TefillaType.esther, Nusach.ashkenaz);
+    expect(esther.sections, hasLength(10));
+    expect(esther.sections.first.title, 'פרק א');
+    expect(esther.sections.last.title, 'פרק י');
+    expect(esther.sections.first.paragraphs.first.en, contains('Ahasuerus'));
+  });
 }
