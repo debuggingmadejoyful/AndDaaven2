@@ -588,12 +588,15 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.format_list_bulleted));
     await tester.pumpAndSettle();
+    final section20 = find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 20'));
     await tester.scrollUntilVisible(
-      find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 20')),
+      section20,
       200,
       scrollable: find.descendant(of: find.byType(SectionDrawer), matching: find.byType(Scrollable)),
     );
-    await tester.tap(find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 20')));
+    await tester.ensureVisible(section20);
+    await tester.pumpAndSettle();
+    await tester.tap(section20);
     await tester.pumpAndSettle();
 
     final savedOrder = container.read(tefillaScrollMemoryProvider)[TefillaType.shacharit];

@@ -1,6 +1,6 @@
 # Store listing for Davening Made Joyful - Siddur
 
-Ready-to-paste copy and graphics for Google Play Console and Apple App Store Connect. Image assets sit beside this file: `play-store-icon-512.png` (512x512 RGB), `app-store-icon-1024.png` (1024x1024 RGB), and `feature-graphic-1024x500.png` (1024x500 RGB).
+Ready-to-paste copy and graphics for Google Play Console and Apple App Store Connect. Image assets sit beside this file: `play-store-icon-512.png` (512x512 RGB), `app-store-icon-1024.png` (1024x1024 RGB), `feature-graphic-1024x500.png` (1024x500 RGB), and six framed 1080x1920 phone screenshots under `screenshots/`.
 
 ## Metadata and links
 

@@ -24,7 +24,7 @@ class SectionDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final bottomPadding = MediaQuery.paddingOf(context).bottom;
+    final padding = MediaQuery.paddingOf(context);
     return Drawer(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.horizontal(left: Radius.circular(16)),
@@ -32,7 +32,7 @@ class SectionDrawer extends StatelessWidget {
       child: Directionality(
         textDirection: TextDirection.rtl,
         child: ListView.builder(
-          padding: EdgeInsets.only(top: 28, bottom: 28 + bottomPadding),
+          padding: EdgeInsets.only(top: padding.top + 12, bottom: padding.bottom + 28),
           itemCount: sections.length,
           itemBuilder: (context, index) {
             final entry = sections[index];
