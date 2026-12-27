@@ -1,6 +1,6 @@
-# Davening Made Joyful
+# Ner Tefilla
 
-Flutter siddur application (`tech.debuggingmadejoyful.davening`) supporting Ashkenaz, Sefard, and Edot HaMizrach nusachot with local zmanim and Hebrew calendar awareness.
+Flutter siddur application (`tech.debuggingmadejoyful.nertefilla`) supporting Ashkenaz, Sefard, and Edot HaMizrach nusachot with local zmanim and Hebrew calendar awareness.
 
 ## Architecture
 
@@ -29,7 +29,7 @@ flutter build appbundle --release
 
 `android/app/build.gradle.kts` applies `com.google.gms.google-services` and `com.google.firebase.crashlytics` only when `android/app/google-services.json` is present.
 
-Release builds read `DAVENING_UPLOAD_STORE_FILE`, `DAVENING_UPLOAD_STORE_PASSWORD`, `DAVENING_UPLOAD_KEY_ALIAS`, and `DAVENING_UPLOAD_KEY_PASSWORD` from Gradle properties (for example `~/.gradle/gradle.properties`), falling back to debug signing when `DAVENING_UPLOAD_STORE_FILE` is unset.
+Release builds read `NERTEFILLA_UPLOAD_STORE_FILE`, `NERTEFILLA_UPLOAD_STORE_PASSWORD`, `NERTEFILLA_UPLOAD_KEY_ALIAS`, and `NERTEFILLA_UPLOAD_KEY_PASSWORD` from Gradle properties (for example `~/.gradle/gradle.properties`), falling back to debug signing when `NERTEFILLA_UPLOAD_STORE_FILE` is unset.
 
 ## iOS Build and CI
 

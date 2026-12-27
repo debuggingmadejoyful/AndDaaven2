@@ -1,4 +1,4 @@
-package tech.debuggingmadejoyful.davening
+package tech.debuggingmadejoyful.nertefilla
 
 import android.os.Build
 import android.view.WindowInsets

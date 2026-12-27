@@ -1,8 +1,8 @@
 Read `/home/dovi/repos/mobile-playbook/README.md` first for account, signing, release, and store conventions.
 
-# Davening Made Joyful - Repository Guide
+# Ner Tefilla - Repository Guide
 
-`Davening Made Joyful - Siddur` (`tech.debuggingmadejoyful.davening`) is a free, offline siddur for Android and iOS. The active codebase is the Flutter app under `flutter_app/`. The original Kotlin app under `app/` and root `CLAUDE.md` remain as reference notes only and can be retired once no longer needed (at which point `CLAUDE.md` should be replaced with `@AGENTS.md`).
+`Ner Tefilla - Siddur` (`tech.debuggingmadejoyful.nertefilla`) is a free, offline siddur for Android and iOS. The active codebase is the Flutter app under `flutter_app/`. The original Kotlin app under `app/` and root `CLAUDE.md` remain as reference notes only and can be retired once no longer needed (at which point `CLAUDE.md` should be replaced with `@AGENTS.md`).
 
 ## Directory layout
 
@@ -11,11 +11,11 @@ Read `/home/dovi/repos/mobile-playbook/README.md` first for account, signing, re
 - `flutter_app/lib/data/liturgy/`: Liturgical rules (`LiturgyRules`, `LiturgyEngine`, `VisibleTefilla`) hiding unsaid conditional paragraphs/sections, bolding recently switched rain texts, and computing the Omer day banner.
 - `flutter_app/lib/data/tefilla/`: Bundled JSON asset loader (`TefillaRepository`), `Nusach` (`ashkenaz`, `sefard`, `edot_hamizrach`), and `TefillaType` (`SHACHARIT`, `MINCHA`, `MAARIV`, `BERACHOT`, `KIDDUSH_LEVANA`, `CHANUKKA`, `ESTHER`).
 - `flutter_app/lib/data/preferences/`: `shared_preferences`-backed user settings and Riverpod providers.
-- `flutter_app/lib/data/analytics/`: Optional Firebase Core, Analytics, and Crashlytics wrapper gated by `analyticsEnabled` (*Help improve Davening* in Preferences).
+- `flutter_app/lib/data/analytics/`: Optional Firebase Core, Analytics, and Crashlytics wrapper gated by `analyticsEnabled` (*Help improve Ner Tefilla* in Preferences).
 - `flutter_app/lib/ui/`: Home, tefilla reader (pinch-to-zoom, section-jump drawer, long-press instruction reveal), zmanim, preferences, attribution/licences screen, and tekhelet/gold/parchment Material 3 theme.
 - `flutter_app/assets/texts/`: Bundled JSON liturgical texts (`index.json`, `ashkenaz/`, `sefard/`, `edot_hamizrach/`, `common/`, and `ATTRIBUTION.md`). Hand-edited JSON is the source of truth, with no runtime Sefaria network calls.
 - `flutter_app/tool/import_texts/validate.py`: Schema, markup, encoding, and index validator for `flutter_app/assets/texts/`.
-- `site/`: Static website and support pages for `https://davening.debuggingmadejoyful.tech` (landing page, `/privacy/`, and `/licenses/` with bundled GPL v2 font source archives under `site/licenses/sources/`).
+- `site/`: Static website and support pages for `https://nertefilla.debuggingmadejoyful.tech` (landing page, `/privacy/`, and `/licenses/` with bundled GPL v2 font source archives under `site/licenses/sources/`).
 - `docs/store-listing/`: Google Play and Apple App Store copy, data safety tables, icons, and feature graphic.
 
 ## Commands
@@ -42,5 +42,5 @@ Key parity and unit tests live under `flutter_app/test/data/` (including `kosher
 
 - Never write comments in code. Names and structure carry the meaning.
 - Do not commit without explicit direction.
-- `flutter_app/android/app/build.gradle.kts` applies Google Services and Crashlytics only when `android/app/google-services.json` exists, and reads upload keystore properties from Gradle properties.
+- `flutter_app/android/app/build.gradle.kts` applies Google Services and Crashlytics only when `android/app/google-services.json` exists, and reads `NERTEFILLA_UPLOAD_*` upload keystore properties from Gradle properties.
 - `.github/workflows/ios-release.yml` handles manual iOS builds and optional TestFlight uploads on `macos-latest`.

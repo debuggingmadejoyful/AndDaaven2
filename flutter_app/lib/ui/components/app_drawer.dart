@@ -101,7 +101,7 @@ class DrawerLogoHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Davening Made Joyful', style: theme.textTheme.titleMedium),
+                Text('Ner Tefilla', style: theme.textTheme.titleMedium),
                 if (hebrewDate != null)
                   HebrewText(
                     hebrewDate!,

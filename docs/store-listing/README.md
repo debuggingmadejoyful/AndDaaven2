@@ -1,18 +1,18 @@
-# Store listing for Davening Made Joyful - Siddur
+# Store listing for Ner Tefilla - Siddur
 
-Ready-to-paste copy and graphics for Google Play Console and Apple App Store Connect. Image assets sit beside this file: `play-store-icon-512.png` (512x512 RGB), `app-store-icon-1024.png` (1024x1024 RGB), `feature-graphic-1024x500.png` (1024x500 RGB), and six framed 1080x1920 phone screenshots under `screenshots/`.
+Ready-to-paste copy and graphics for Google Play Console and Apple App Store Connect. Image assets sit beside this file: `play-store-icon-512.png` (512x512 RGB), `app-store-icon-1024.png` (1024x1024 RGB), `feature-graphic-1024x500.png` (1024x500 RGB), and six framed 1080x1920 phone screenshots under `screenshots/`. The store listing icons and feature graphic are hand-coded flat vector graphics (not AI-generated).
 
 ## Metadata and links
 
-- **App name (Play and App Store, 29 of 30 chars):** Davening Made Joyful - Siddur
+- **App name (Play and App Store, 20 of 30 chars):** Ner Tefilla - Siddur
 - **Google Play category:** Books & Reference
 - **App Store primary category:** Reference
 - **App Store secondary category:** Lifestyle
 - **Developer:** Debugging Made Joyful (Pty) Ltd
 - **Contact email:** privacy@debuggingmadejoyful.tech
-- **Website / Marketing URL:** https://davening.debuggingmadejoyful.tech
-- **Support URL:** https://davening.debuggingmadejoyful.tech
-- **Privacy policy URL:** https://davening.debuggingmadejoyful.tech/privacy/
+- **Website / Marketing URL:** https://nertefilla.debuggingmadejoyful.tech
+- **Support URL:** https://nertefilla.debuggingmadejoyful.tech
+- **Privacy policy URL:** https://nertefilla.debuggingmadejoyful.tech/privacy/
 
 ## Store copy
 
@@ -30,11 +30,11 @@ Ready-to-paste copy and graphics for Google Play Console and Apple App Store Con
 
 ### App Store keywords (93 of 100 chars)
 
-> siddur,davening,tefillah,jewish,prayer,zmanim,ashkenaz,sefard,hebrew,calendar,halacha,offline
+> siddur,tefilla,tefillah,davening,jewish,prayer,zmanim,ashkenaz,sefard,hebrew,calendar,offline
 
 ### Full description (Google Play and App Store)
 
-> Davening Made Joyful is a free, offline siddur for Android and iOS.
+> Ner Tefilla is a free, offline siddur for Android and iOS.
 >
 > Open the app and start praying with no accounts, no ads, and no internet connection required.
 >
@@ -63,7 +63,7 @@ Ready-to-paste copy and graphics for Google Play Console and Apple App Store Con
 > • Optional halachic instructions (long-press any paragraph to reveal its note when hidden)
 > • Light, dark, and system themes, plus keep-screen-on while praying
 >
-> 100% free with no ads and no accounts. Privacy policy: https://davening.debuggingmadejoyful.tech/privacy/
+> 100% free with no ads and no accounts. Privacy policy: https://nertefilla.debuggingmadejoyful.tech/privacy/
 
 ## App content declarations
 
@@ -78,10 +78,10 @@ Ready-to-paste copy and graphics for Google Play Console and Apple App Store Con
 
 ## Google Play Data safety
 
-- **Does your app collect or share any of the required user data types?** Yes (optional anonymous diagnostics via Firebase, enabled by default and switchable off under Preferences, *Help improve Davening*).
+- **Does your app collect or share any of the required user data types?** Yes (optional anonymous diagnostics via Firebase, enabled by default and switchable off under Preferences, *Help improve Ner Tefilla*).
 - **Is all of the user data collected by your app encrypted in transit?** Yes.
 - **Which methods of account creation does your app support?** None.
-- **Do you provide a way for users to request that their data is deleted?** Yes, users can turn off *Help improve Davening* in Preferences and contact privacy@debuggingmadejoyful.tech.
+- **Do you provide a way for users to request that their data is deleted?** Yes, users can turn off *Help improve Ner Tefilla* in Preferences and contact privacy@debuggingmadejoyful.tech.
 
 | Category | Data type | Collected | Shared | Required or optional | Purposes | Source |
 |---|---|---|---|---|---|---|
@@ -98,7 +98,7 @@ Ready-to-paste copy and graphics for Google Play Console and Apple App Store Con
 - **Data Used to Track You:** None.
 - **Data Linked to You:** None.
 - **Data Not Linked to You:**
-  - **Location (Coarse Location):** Analytics (approximate IP-derived region sent by Firebase when *Help improve Davening* is enabled). On-device `When In Use` location for zmanim stays on-device and is not collected.
-  - **Usage Data (Product Interaction):** Analytics (screen views and feature interactions via Firebase Analytics when *Help improve Davening* is enabled).
-  - **Diagnostics (Crash Data, Other Diagnostic Data):** App Functionality and Analytics (crash reports and device/OS diagnostics via Firebase Crashlytics when *Help improve Davening* is enabled).
-  - **Identifiers (Device ID):** Analytics (Firebase installation ID when *Help improve Davening* is enabled).
+  - **Location (Coarse Location):** Analytics (approximate IP-derived region sent by Firebase when *Help improve Ner Tefilla* is enabled). On-device `When In Use` location for zmanim stays on-device and is not collected.
+  - **Usage Data (Product Interaction):** Analytics (screen views and feature interactions via Firebase Analytics when *Help improve Ner Tefilla* is enabled).
+  - **Diagnostics (Crash Data, Other Diagnostic Data):** App Functionality and Analytics (crash reports and device/OS diagnostics via Firebase Crashlytics when *Help improve Ner Tefilla* is enabled).
+  - **Identifiers (Device ID):** Analytics (Firebase installation ID when *Help improve Ner Tefilla* is enabled).

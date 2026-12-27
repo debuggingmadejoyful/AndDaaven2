@@ -31,7 +31,7 @@ class DaveningApp extends ConsumerWidget {
     );
     final mode = ref.watch(preferencesProvider.select((preferences) => preferences.themeMode));
     return MaterialApp(
-      title: 'Davening Made Joyful',
+      title: 'Ner Tefilla',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,

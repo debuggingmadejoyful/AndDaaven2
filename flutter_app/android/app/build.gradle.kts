@@ -9,7 +9,7 @@ if (file("google-services.json").exists()) {
 }
 
 android {
-    namespace = "tech.debuggingmadejoyful.davening"
+    namespace = "tech.debuggingmadejoyful.nertefilla"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -19,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "tech.debuggingmadejoyful.davening"
+        applicationId = "tech.debuggingmadejoyful.nertefilla"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -28,19 +28,19 @@ android {
 
     signingConfigs {
         create("release") {
-            val storeFilePath = project.findProperty("DAVENING_UPLOAD_STORE_FILE")?.toString()?.takeIf { it.isNotBlank() }
+            val storeFilePath = project.findProperty("NERTEFILLA_UPLOAD_STORE_FILE")?.toString()?.takeIf { it.isNotBlank() }
             if (storeFilePath != null) {
                 storeFile = file(storeFilePath)
-                storePassword = project.findProperty("DAVENING_UPLOAD_STORE_PASSWORD")?.toString()
-                keyAlias = project.findProperty("DAVENING_UPLOAD_KEY_ALIAS")?.toString()
-                keyPassword = project.findProperty("DAVENING_UPLOAD_KEY_PASSWORD")?.toString()
+                storePassword = project.findProperty("NERTEFILLA_UPLOAD_STORE_PASSWORD")?.toString()
+                keyAlias = project.findProperty("NERTEFILLA_UPLOAD_KEY_ALIAS")?.toString()
+                keyPassword = project.findProperty("NERTEFILLA_UPLOAD_KEY_PASSWORD")?.toString()
             }
         }
     }
 
     buildTypes {
         release {
-            val hasUploadKeystore = !project.findProperty("DAVENING_UPLOAD_STORE_FILE")?.toString().isNullOrBlank()
+            val hasUploadKeystore = !project.findProperty("NERTEFILLA_UPLOAD_STORE_FILE")?.toString().isNullOrBlank()
             signingConfig = if (hasUploadKeystore) {
                 signingConfigs.getByName("release")
             } else {

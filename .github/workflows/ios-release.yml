@@ -93,7 +93,7 @@ jobs:
             <string>${TEAM_ID}</string>
             <key>provisioningProfiles</key>
             <dict>
-              <key>tech.debuggingmadejoyful.davening</key>
+              <key>tech.debuggingmadejoyful.nertefilla</key>
               <string>${PROFILE_UUID}</string>
             </dict>
           </dict>

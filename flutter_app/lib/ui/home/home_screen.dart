@@ -37,7 +37,7 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       drawer: const AppDrawer(),
       appBar: BrandTopAppBar(
-        title: 'Davening Made Joyful',
+        title: 'Ner Tefilla',
         actions: [
           MenuAnchor(
             alignmentOffset: const Offset(-64, 0),

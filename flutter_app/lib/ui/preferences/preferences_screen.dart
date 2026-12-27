@@ -215,7 +215,7 @@ class PreferencesScreen extends ConsumerWidget {
                   const SectionHeading('Privacy & diagnostics'),
                   PreferenceSwitchRow(
                     key: const ValueKey('pref-analytics'),
-                    label: 'Help improve Davening',
+                    label: 'Help improve Ner Tefilla',
                     value: preferences.analyticsEnabled,
                     onChanged: notifier.setAnalyticsEnabled,
                   ),
