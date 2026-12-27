@@ -11,6 +11,7 @@ const double instructionScale = smallMarkupScale;
 
 TextStyle _plainStyle(BuildContext context, double size, {Color? color}) => TextStyle(
       inherit: false,
+      fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
       fontSize: size,
       color: color ?? Theme.of(context).colorScheme.onSurface,
       textBaseline: TextBaseline.alphabetic,
