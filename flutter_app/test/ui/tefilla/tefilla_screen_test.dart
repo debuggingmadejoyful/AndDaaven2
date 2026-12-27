@@ -105,16 +105,60 @@ Text richTextContaining(WidgetTester tester, String text) => tester.widget<Text>
 
 void main() {
   testWidgets('renders title, sections, paragraphs and the source footer', (tester) async {
-    await pumpScreen(tester);
+    await pumpScreen(tester, preferences: {PreferenceKeys.showTranslation: true});
     expect(find.text('Shacharit'), findsOneWidget);
     expect(find.text('מודה אני'), findsOneWidget);
     expect(find.text('מודה אני לפניך'), findsOneWidget);
     expect(find.text('I give thanks'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Test source · Test translation'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Test source · Test translation'), findsOneWidget);
   });
 
-  testWidgets('instructions are hidden by default', (tester) async {
-    await pumpScreen(tester);
+  testWidgets('defaults show instructions in English only while hiding prayer translation', (tester) async {
+    const withUntranslated = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        TefillaSection(
+          title: 'מודה אני',
+          paragraphs: [
+            TefillaParagraph(he: 'הוראה באנגלית', en: 'English instruction', instruction: true),
+            TefillaParagraph(he: 'הוראה ללא תרגום', instruction: true),
+            TefillaParagraph(he: 'מודה אני לפניך', en: 'I give thanks'),
+          ],
+        ),
+      ],
+    );
+    await pumpScreen(tester, tefilla: withUntranslated);
+    expect(find.text('I give thanks'), findsNothing);
+    expect(find.text('מודה אני לפניך'), findsOneWidget);
+    expect(find.text('English instruction'), findsOneWidget);
+    expect(find.text('הוראה באנגלית'), findsNothing);
+    expect(find.text('הוראה ללא תרגום'), findsOneWidget);
+  });
+
+  testWidgets('instructions show in Hebrew when Instructions in English is off', (tester) async {
+    await pumpScreen(
+      tester,
+      preferences: {
+        PreferenceKeys.showTranslation: false,
+        PreferenceKeys.showInstructions: true,
+        PreferenceKeys.showInstructionsInEnglish: false,
+      },
+    );
+    expect(find.text('הוראה לפני'), findsOneWidget);
+    expect(find.text('Instruction before'), findsNothing);
+  });
+
+  testWidgets('instructions are hidden when Show instructions is off', (tester) async {
+    await pumpScreen(
+      tester,
+      preferences: {PreferenceKeys.showTranslation: true, PreferenceKeys.showInstructions: false},
+    );
     expect(find.text('הוראה לפני'), findsNothing);
     expect(find.text('Instruction before'), findsNothing);
     expect(find.textContaining('בלחש'), findsNothing);
@@ -123,7 +167,10 @@ void main() {
   });
 
   testWidgets('long-press reveals and hides one paragraph\'s instructions', (tester) async {
-    await pumpScreen(tester);
+    await pumpScreen(
+      tester,
+      preferences: {PreferenceKeys.showTranslation: true, PreferenceKeys.showInstructions: false},
+    );
     await tester.longPress(find.text('ברוך אתה לעולם'));
     await tester.pumpAndSettle();
     expect(find.text('Show instructions'), findsOneWidget);
@@ -149,7 +196,7 @@ void main() {
   });
 
   testWidgets('paragraphs without instructions offer no menu', (tester) async {
-    await pumpScreen(tester);
+    await pumpScreen(tester, preferences: {PreferenceKeys.showInstructions: false});
     await tester.longPress(find.text('מודה אני לפניך'));
     await tester.pumpAndSettle();
     expect(find.text('Show instructions'), findsNothing);
@@ -157,7 +204,10 @@ void main() {
   });
 
   testWidgets('with Show instructions on everything is shown and long-press has no menu', (tester) async {
-    await pumpScreen(tester, preferences: {PreferenceKeys.showInstructions: true});
+    await pumpScreen(
+      tester,
+      preferences: {PreferenceKeys.showTranslation: true, PreferenceKeys.showInstructions: true},
+    );
     expect(find.text('הוראה לפני'), findsOneWidget);
     expect(find.text('ברוך אתה בלחש לעולם'), findsOneWidget);
     await tester.longPress(find.text('ברוך אתה בלחש לעולם'));
@@ -175,7 +225,7 @@ void main() {
         TefillaSection(title: 'גוף', paragraphs: [TefillaParagraph(he: 'תפילה')]),
       ],
     );
-    await pumpScreen(tester, tefilla: orphan);
+    await pumpScreen(tester, tefilla: orphan, preferences: {PreferenceKeys.showInstructions: false});
     expect(find.text('רק הוראה'), findsNothing);
     expect(find.text('הקדמה'), findsNothing);
     await pumpScreen(tester, tefilla: orphan, preferences: {PreferenceKeys.showInstructions: true});
@@ -184,7 +234,7 @@ void main() {
   });
 
   testWidgets('translation below the Hebrew', (tester) async {
-    await pumpScreen(tester);
+    await pumpScreen(tester, preferences: {PreferenceKeys.showTranslation: true});
     final hebrew = tester.getRect(find.text('מודה אני לפניך'));
     final english = tester.getRect(find.text('I give thanks'));
     expect(english.top, greaterThanOrEqualTo(hebrew.bottom));
@@ -194,7 +244,13 @@ void main() {
   });
 
   testWidgets('side by side with Hebrew right', (tester) async {
-    await pumpScreen(tester, preferences: {PreferenceKeys.translationLayout: 'SIDE_HEBREW_RIGHT'});
+    await pumpScreen(
+      tester,
+      preferences: {
+        PreferenceKeys.showTranslation: true,
+        PreferenceKeys.translationLayout: 'SIDE_HEBREW_RIGHT',
+      },
+    );
     final hebrew = tester.getRect(find.text('מודה אני לפניך'));
     final english = tester.getRect(find.text('I give thanks'));
     expect(hebrew.left, greaterThan(english.right));
@@ -202,7 +258,13 @@ void main() {
   });
 
   testWidgets('side by side with Hebrew left', (tester) async {
-    await pumpScreen(tester, preferences: {PreferenceKeys.translationLayout: 'SIDE_HEBREW_LEFT'});
+    await pumpScreen(
+      tester,
+      preferences: {
+        PreferenceKeys.showTranslation: true,
+        PreferenceKeys.translationLayout: 'SIDE_HEBREW_LEFT',
+      },
+    );
     final hebrew = tester.getRect(find.text('מודה אני לפניך'));
     final english = tester.getRect(find.text('I give thanks'));
     expect(english.left, greaterThan(hebrew.right));
@@ -216,7 +278,10 @@ void main() {
   });
 
   testWidgets('overflow menu toggles translation and instructions', (tester) async {
-    final harness = await pumpScreen(tester);
+    final harness = await pumpScreen(
+      tester,
+      preferences: {PreferenceKeys.showTranslation: true, PreferenceKeys.showInstructions: false},
+    );
     await tester.tap(find.byIcon(Icons.more_vert));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Hide translation'));
@@ -229,7 +294,7 @@ void main() {
     await tester.tap(find.text('Show instructions'));
     await tester.pumpAndSettle();
     expect(harness.repository.current.showInstructions, isTrue);
-    expect(find.text('הוראה לפני'), findsOneWidget);
+    expect(find.text('Instruction before'), findsOneWidget);
   });
 
   testWidgets('overflow has no translation item when the tefilla has no translation', (tester) async {
@@ -242,7 +307,8 @@ void main() {
     await tester.tap(find.byIcon(Icons.more_vert));
     await tester.pumpAndSettle();
     expect(find.text('Hide translation'), findsNothing);
-    expect(find.text('Show instructions'), findsOneWidget);
+    expect(find.text('Show translation'), findsNothing);
+    expect(find.text('Hide instructions'), findsOneWidget);
   });
 
   testWidgets('Omer banner on the Omer section', (tester) async {
@@ -296,13 +362,16 @@ void main() {
   }
 
   testWidgets('the default Hebrew font reaches Hebrew spans and section titles but not English', (tester) async {
-    await pumpScreen(tester);
+    await pumpScreen(tester, preferences: {PreferenceKeys.showTranslation: true});
     expect(HebrewFont.shofar.fontFamily, 'Shofar');
     expectHebrewFamily(tester, 'Shofar');
   });
 
   testWidgets('a stored Hebrew font is used and the drawer titles follow it', (tester) async {
-    await pumpScreen(tester, preferences: {'hebrew_font': 'TAAMEY_DAVID_CLM'});
+    await pumpScreen(
+      tester,
+      preferences: {PreferenceKeys.showTranslation: true, 'hebrew_font': 'TAAMEY_DAVID_CLM'},
+    );
     expectHebrewFamily(tester, 'TaameyDavidCLM');
     await tester.tap(find.byIcon(Icons.format_list_bulleted));
     await tester.pumpAndSettle();
@@ -313,7 +382,7 @@ void main() {
   });
 
   testWidgets('changing the Hebrew font updates an open tefilla', (tester) async {
-    final harness = await pumpScreen(tester);
+    final harness = await pumpScreen(tester, preferences: {PreferenceKeys.showTranslation: true});
     expectHebrewFamily(tester, 'Shofar');
     for (final font in [HebrewFont.keterYg, HebrewFont.taameyD, HebrewFont.system]) {
       await harness.container.read(preferencesProvider.notifier).setHebrewFont(font);
@@ -349,7 +418,11 @@ void main() {
           ),
       ],
     );
-    await pumpScreen(tester, tefilla: long);
+    await pumpScreen(
+      tester,
+      tefilla: long,
+      preferences: {PreferenceKeys.showTranslation: true},
+    );
     expect(find.text('פרק 35'), findsNothing);
     await tester.tap(find.byIcon(Icons.format_list_bulleted));
     await tester.pumpAndSettle();
@@ -407,7 +480,10 @@ void main() {
   });
 
   testWidgets('revealed instructions survive a re-rule', (tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({
+      PreferenceKeys.showTranslation: true,
+      PreferenceKeys.showInstructions: false,
+    });
     final repository = PreferencesRepository(await SharedPreferences.getInstance());
     final liturgy = StateProvider<LiturgyRuling?>((ref) => ruling());
     final container = ProviderContainer(
@@ -519,7 +595,11 @@ void main() {
         ),
       ],
     );
-    final harness = await pumpScreen(tester, tefilla: withTitles);
+    final harness = await pumpScreen(
+      tester,
+      tefilla: withTitles,
+      preferences: {PreferenceKeys.showTranslation: true},
+    );
     await tester.tap(find.byIcon(Icons.format_list_bulleted));
     await tester.pumpAndSettle();
 
@@ -634,7 +714,11 @@ void main() {
           ),
       ],
     );
-    await pumpScreen(tester, tefilla: long);
+    await pumpScreen(
+      tester,
+      tefilla: long,
+      preferences: {PreferenceKeys.showTranslation: true},
+    );
     await tester.tap(find.byIcon(Icons.format_list_bulleted));
     await tester.pumpAndSettle();
     final targetDrawerItem = find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 10'));
@@ -752,7 +836,7 @@ void main() {
   });
 
   testWidgets('paragraphs with hidden instructions show a subtle accent bar', (tester) async {
-    await pumpScreen(tester);
+    await pumpScreen(tester, preferences: {PreferenceKeys.showInstructions: false});
     final withInstructions = find.ancestor(
       of: find.text('ברוך אתה לעולם'),
       matching: find.byType(TefillaParagraphView),

@@ -10,6 +10,7 @@ import '../../data/tefilla/tefilla_type.dart';
 import '../components/app_drawer.dart';
 import '../components/book_glyph.dart';
 import '../components/hebrew_text.dart';
+import '../components/home_zmanim_picker.dart';
 import '../navigation.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -102,11 +103,12 @@ class HomeScreen extends ConsumerWidget {
                     const SizedBox(height: 16),
                   ],
                   TefillaButtons(suggested: suggested),
-                  if (day != null) ...[
+                  if (day != null && preferences.showHomeZmanim) ...[
                     const SizedBox(height: 16),
-                    _NextZmanSummaryCard(
+                    _HomeZmanimCard(
                       day: day,
                       zmanim: zmanim,
+                      selectedZmanim: preferences.homeZmanim,
                       now: now,
                       use24Hour: use24Hour,
                     ),
@@ -152,70 +154,206 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _NextZmanSummaryCard extends StatelessWidget {
-  const _NextZmanSummaryCard({
+class _HomeZmanimCard extends StatelessWidget {
+  const _HomeZmanimCard({
     required this.day,
     required this.zmanim,
+    required this.selectedZmanim,
     required this.now,
     required this.use24Hour,
   });
 
   final LiturgicalDay day;
   final ZmanimTable? zmanim;
+  final List<Zman> selectedZmanim;
   final DateTime now;
   final bool use24Hour;
-
-  String _summaryLabel() {
-    final location = day.location;
-    if (location == null) return 'Zmanim · Set location';
-    final table = zmanim;
-    if (table == null) return 'Zmanim · View schedule';
-    final idx = ZmanimCalculator.nextZmanIndex(table, now);
-    ZmanEntry? nextEntry = idx != null ? table.entries[idx] : null;
-    if (nextEntry == null) {
-      final tomorrow = ZmanimCalculator.tableForDate(location, table.date.plusDays(1), use24Hour: use24Hour);
-      for (final entry in tomorrow.entries) {
-        if (entry.time != null) {
-          nextEntry = entry;
-          break;
-        }
-      }
-    }
-    if (nextEntry == null) return 'Zmanim · View schedule';
-    final formatted = ZmanimCalculator.formatTime(nextEntry.time, location.timeZone, use24Hour: use24Hour);
-    return 'Next zman · ${nextEntry.name} $formatted';
-  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final location = day.location;
+    final table = zmanim;
+
+    if (location == null || table == null) {
+      return Card(
+        color: scheme.surfaceContainerLow,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: const ValueKey('home-zmanim-card'),
+          onTap: () => openZmanim(context),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              children: [
+                Icon(
+                  location == null ? Icons.location_off_outlined : Icons.schedule,
+                  size: 20,
+                  color: scheme.primary,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    location == null ? 'Zmanim · Set location' : 'Zmanim · View schedule',
+                    style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurface),
+                  ),
+                ),
+                Icon(Icons.chevron_right, size: 20, color: scheme.onSurfaceVariant),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    final byZman = {for (final entry in table.entries) entry.zman: entry};
+    final visibleEntries = [
+      for (final zman in selectedZmanim)
+        if (byZman[zman] != null) byZman[zman]!,
+    ];
+    Zman? nextZman;
+    for (final entry in visibleEntries) {
+      if (entry.time != null && entry.time!.isAfter(now)) {
+        nextZman = entry.zman;
+        break;
+      }
+    }
+
     return Card(
       color: scheme.surfaceContainerLow,
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        key: const ValueKey('home-next-zman'),
-        onTap: () => openZmanim(context),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              Icon(
-                day.location == null ? Icons.location_off_outlined : Icons.schedule,
-                size: 20,
-                color: scheme.primary,
-              ),
-              const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  _summaryLabel(),
-                  style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurface),
+                child: InkWell(
+                  key: const ValueKey('home-zmanim-card'),
+                  onTap: () => openZmanim(context),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+                    child: Row(
+                      children: [
+                        Icon(Icons.schedule, size: 18, color: scheme.primary),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Zmanim · ${location.description}',
+                            style: theme.textTheme.labelLarge?.copyWith(color: scheme.onSurface),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Icon(Icons.chevron_right, size: 18, color: scheme.onSurfaceVariant),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              Icon(Icons.chevron_right, size: 20, color: scheme.onSurfaceVariant),
+              IconButton(
+                key: const ValueKey('home-zmanim-customize'),
+                tooltip: 'Choose home zmanim',
+                icon: Icon(Icons.tune, size: 18, color: scheme.onSurfaceVariant),
+                onPressed: () => HomeZmanimPickerSheet.show(context),
+              ),
             ],
           ),
-        ),
+          const Divider(height: 1),
+          InkWell(
+            onTap: () => openZmanim(context),
+            child: Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                children: [
+                  for (var i = 0; i < visibleEntries.length; i += 2) ...[
+                    if (i > 0) const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _ZmanTile(
+                            entry: visibleEntries[i],
+                            formattedTime: ZmanimCalculator.formatTime(
+                              visibleEntries[i].time,
+                              location.timeZone,
+                              use24Hour: use24Hour,
+                            ),
+                            highlighted: visibleEntries[i].zman == nextZman,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: i + 1 < visibleEntries.length
+                              ? _ZmanTile(
+                                  entry: visibleEntries[i + 1],
+                                  formattedTime: ZmanimCalculator.formatTime(
+                                    visibleEntries[i + 1].time,
+                                    location.timeZone,
+                                    use24Hour: use24Hour,
+                                  ),
+                                  highlighted: visibleEntries[i + 1].zman == nextZman,
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ZmanTile extends StatelessWidget {
+  const _ZmanTile({
+    required this.entry,
+    required this.formattedTime,
+    required this.highlighted,
+  });
+
+  final ZmanEntry entry;
+  final String formattedTime;
+  final bool highlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final labelColor = highlighted ? scheme.onPrimaryContainer : scheme.onSurfaceVariant;
+    final timeColor = highlighted ? scheme.onPrimaryContainer : scheme.onSurface;
+    return Container(
+      key: ValueKey('home-zman-${entry.zman.key}'),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      decoration: BoxDecoration(
+        color: highlighted ? scheme.primaryContainer : scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              entry.zman.shortName,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: labelColor,
+                fontWeight: highlighted ? FontWeight.w600 : null,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            formattedTime,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: timeColor,
+              fontWeight: FontWeight.w600,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -234,39 +372,29 @@ class TefillaButtons extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final type in mainTefillot)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: _TefillaButton(
-              type: type,
-              suggested: type == suggested,
-              theme: theme,
-              scheme: scheme,
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final type in mainTefillot)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: _TefillaButton(
+                type: type,
+                suggested: type == suggested,
+              ),
             ),
-          ),
-      ],
-    );
-  }
+        ],
+      );
 }
 
 class _TefillaButton extends StatelessWidget {
   const _TefillaButton({
     required this.type,
     required this.suggested,
-    required this.theme,
-    required this.scheme,
   });
 
   final TefillaType type;
   final bool suggested;
-  final ThemeData theme;
-  final ColorScheme scheme;
 
   @override
   Widget build(BuildContext context) {
@@ -278,27 +406,7 @@ class _TefillaButton extends StatelessWidget {
     final child = Row(
       children: [
         Expanded(
-          child: Row(
-            children: [
-              Flexible(
-                child: Text(type.englishName, overflow: TextOverflow.ellipsis),
-              ),
-              if (suggested) ...[
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: scheme.onPrimary.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    'Suggested',
-                    style: theme.textTheme.labelSmall?.copyWith(color: scheme.onPrimary),
-                  ),
-                ),
-              ],
-            ],
-          ),
+          child: Text(type.englishName, overflow: TextOverflow.ellipsis),
         ),
         const SizedBox(width: 12),
         HebrewText(type.hebrewName),

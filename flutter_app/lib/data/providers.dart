@@ -82,6 +82,11 @@ class PreferencesNotifier extends Notifier<AppPreferences> {
     state = _repository.current;
   }
 
+  Future<void> setShowInstructionsInEnglish(bool show) async {
+    await _repository.setShowInstructionsInEnglish(show);
+    state = _repository.current;
+  }
+
   Future<void> setOnboardingDone() async {
     await _repository.setOnboardingDone();
     state = _repository.current;
@@ -124,6 +129,16 @@ class PreferencesNotifier extends Notifier<AppPreferences> {
 
   Future<void> setTimeFormat(TimeFormatMode mode) async {
     await _repository.setTimeFormat(mode);
+    state = _repository.current;
+  }
+
+  Future<void> setShowHomeZmanim(bool show) async {
+    await _repository.setShowHomeZmanim(show);
+    state = _repository.current;
+  }
+
+  Future<void> setHomeZmanim(Iterable<Zman> zmanim) async {
+    await _repository.setHomeZmanim(zmanim);
     state = _repository.current;
   }
 }

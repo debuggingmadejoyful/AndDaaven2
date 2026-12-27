@@ -1,5 +1,6 @@
 import '../calendar/city_preset.dart';
 import '../calendar/israel_mode.dart';
+import '../calendar/zmanim_calculator.dart';
 import '../liturgy/liturgy_engine.dart';
 import '../tefilla/nusach.dart';
 import '../tefilla/tefilla_condition.dart';
@@ -11,9 +12,10 @@ class AppPreferences {
     this.textSize = defaultTextSize,
     this.hebrewFont = HebrewFont.shofar,
     this.nusach = Nusach.ashkenaz,
-    this.showTranslation = true,
+    this.showTranslation = false,
     this.translationLayout = TranslationLayout.below,
-    this.showInstructions = false,
+    this.showInstructions = true,
+    this.showInstructionsInEnglish = true,
     this.onboardingDone = false,
     this.manualCityId = '',
     this.israelMode = IsraelMode.auto,
@@ -23,6 +25,8 @@ class AppPreferences {
     this.keepScreenOn = true,
     this.analyticsEnabled = true,
     this.timeFormat = TimeFormatMode.system,
+    this.showHomeZmanim = true,
+    this.homeZmanim = Zman.defaultHomeZmanim,
   });
 
   static const double defaultTextSize = 16;
@@ -36,6 +40,7 @@ class AppPreferences {
   final bool showTranslation;
   final TranslationLayout translationLayout;
   final bool showInstructions;
+  final bool showInstructionsInEnglish;
   final bool onboardingDone;
   final String manualCityId;
   final IsraelMode israelMode;
@@ -45,6 +50,8 @@ class AppPreferences {
   final bool keepScreenOn;
   final bool analyticsEnabled;
   final TimeFormatMode timeFormat;
+  final bool showHomeZmanim;
+  final List<Zman> homeZmanim;
 
   CityPreset? get manualCity => CityPreset.fromId(manualCityId);
 
@@ -65,6 +72,7 @@ class AppPreferences {
     bool? showTranslation,
     TranslationLayout? translationLayout,
     bool? showInstructions,
+    bool? showInstructionsInEnglish,
     bool? onboardingDone,
     String? manualCityId,
     IsraelMode? israelMode,
@@ -74,6 +82,8 @@ class AppPreferences {
     bool? keepScreenOn,
     bool? analyticsEnabled,
     TimeFormatMode? timeFormat,
+    bool? showHomeZmanim,
+    List<Zman>? homeZmanim,
   }) =>
       AppPreferences(
         themeMode: themeMode ?? this.themeMode,
@@ -83,6 +93,7 @@ class AppPreferences {
         showTranslation: showTranslation ?? this.showTranslation,
         translationLayout: translationLayout ?? this.translationLayout,
         showInstructions: showInstructions ?? this.showInstructions,
+        showInstructionsInEnglish: showInstructionsInEnglish ?? this.showInstructionsInEnglish,
         onboardingDone: onboardingDone ?? this.onboardingDone,
         manualCityId: manualCityId ?? this.manualCityId,
         israelMode: israelMode ?? this.israelMode,
@@ -92,7 +103,17 @@ class AppPreferences {
         keepScreenOn: keepScreenOn ?? this.keepScreenOn,
         analyticsEnabled: analyticsEnabled ?? this.analyticsEnabled,
         timeFormat: timeFormat ?? this.timeFormat,
+        showHomeZmanim: showHomeZmanim ?? this.showHomeZmanim,
+        homeZmanim: homeZmanim ?? this.homeZmanim,
       );
+
+  static bool _sameZmanim(List<Zman> a, List<Zman> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
 
   @override
   bool operator ==(Object other) =>
@@ -104,13 +125,16 @@ class AppPreferences {
       other.showTranslation == showTranslation &&
       other.translationLayout == translationLayout &&
       other.showInstructions == showInstructions &&
+      other.showInstructionsInEnglish == showInstructionsInEnglish &&
       other.onboardingDone == onboardingDone &&
       other.manualCityId == manualCityId &&
       other.israelMode == israelMode &&
       other.liturgySettings == liturgySettings &&
       other.keepScreenOn == keepScreenOn &&
       other.analyticsEnabled == analyticsEnabled &&
-      other.timeFormat == timeFormat;
+      other.timeFormat == timeFormat &&
+      other.showHomeZmanim == showHomeZmanim &&
+      _sameZmanim(other.homeZmanim, homeZmanim);
 
   @override
   int get hashCode => Object.hash(
@@ -121,6 +145,7 @@ class AppPreferences {
         showTranslation,
         translationLayout,
         showInstructions,
+        showInstructionsInEnglish,
         onboardingDone,
         manualCityId,
         israelMode,
@@ -128,5 +153,7 @@ class AppPreferences {
         keepScreenOn,
         analyticsEnabled,
         timeFormat,
+        showHomeZmanim,
+        Object.hashAll(homeZmanim),
       );
 }

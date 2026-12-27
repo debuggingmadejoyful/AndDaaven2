@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../calendar/israel_mode.dart';
+import '../calendar/zmanim_calculator.dart';
 import '../liturgy/liturgy_engine.dart';
 import '../tefilla/nusach.dart';
 import '../tefilla/tefilla_condition.dart';
@@ -17,6 +18,7 @@ abstract final class PreferenceKeys {
   static const String showTranslation = 'show_translation';
   static const String translationLayout = 'translation_layout';
   static const String showInstructions = 'show_instructions';
+  static const String showInstructionsInEnglish = 'show_instructions_in_english';
   static const String onboardingDone = 'onboarding_done';
   static const String manualCity = 'manual_city';
   static const String israelMode = 'israel_mode';
@@ -26,6 +28,8 @@ abstract final class PreferenceKeys {
   static const String keepScreenOn = 'keep_screen_on';
   static const String analyticsEnabled = 'analytics_enabled';
   static const String timeFormat = 'time_format';
+  static const String showHomeZmanim = 'show_home_zmanim';
+  static const String homeZmanim = 'home_zmanim';
 }
 
 class PreferencesRepository {
@@ -55,6 +59,8 @@ class PreferencesRepository {
       showTranslation: preferences.getBool(PreferenceKeys.showTranslation) ?? defaults.showTranslation,
       translationLayout: TranslationLayout.fromKey(preferences.getString(PreferenceKeys.translationLayout)),
       showInstructions: preferences.getBool(PreferenceKeys.showInstructions) ?? defaults.showInstructions,
+      showInstructionsInEnglish:
+          preferences.getBool(PreferenceKeys.showInstructionsInEnglish) ?? defaults.showInstructionsInEnglish,
       onboardingDone: preferences.getBool(PreferenceKeys.onboardingDone) ?? defaults.onboardingDone,
       manualCityId: preferences.getString(PreferenceKeys.manualCity) ?? defaults.manualCityId,
       israelMode: IsraelMode.fromKey(preferences.getString(PreferenceKeys.israelMode)),
@@ -64,6 +70,8 @@ class PreferencesRepository {
       keepScreenOn: preferences.getBool(PreferenceKeys.keepScreenOn) ?? defaults.keepScreenOn,
       analyticsEnabled: preferences.getBool(PreferenceKeys.analyticsEnabled) ?? defaults.analyticsEnabled,
       timeFormat: TimeFormatMode.fromKey(preferences.getString(PreferenceKeys.timeFormat)),
+      showHomeZmanim: preferences.getBool(PreferenceKeys.showHomeZmanim) ?? defaults.showHomeZmanim,
+      homeZmanim: parseHomeZmanim(preferences.getString(PreferenceKeys.homeZmanim)),
     );
   }
 
@@ -92,6 +100,28 @@ class PreferencesRepository {
           if (overrides[condition] != null && overrides[condition] != ConditionOverride.auto)
             '${condition.key}=${overrides[condition]!.key}',
       ].join(';');
+
+  static List<Zman> normalizeHomeZmanim(Iterable<Zman> zmanim) {
+    final selected = zmanim.toSet();
+    final ordered = [
+      for (final zman in Zman.values)
+        if (selected.contains(zman)) zman,
+    ];
+    return ordered.isEmpty ? Zman.defaultHomeZmanim : List.unmodifiable(ordered);
+  }
+
+  static List<Zman> parseHomeZmanim(String? encoded) {
+    if (encoded == null || encoded.isEmpty) return Zman.defaultHomeZmanim;
+    final parsed = <Zman>[];
+    for (final token in encoded.split(',')) {
+      final zman = Zman.fromKey(token.trim());
+      if (zman != null) parsed.add(zman);
+    }
+    return normalizeHomeZmanim(parsed);
+  }
+
+  static String encodeHomeZmanim(Iterable<Zman> zmanim) =>
+      normalizeHomeZmanim(zmanim).map((zman) => zman.key).join(',');
 
   void _emit(AppPreferences next) {
     _current = next;
@@ -132,6 +162,11 @@ class PreferencesRepository {
   Future<void> setShowInstructions(bool show) async {
     await _preferences.setBool(PreferenceKeys.showInstructions, show);
     _emit(_current.copyWith(showInstructions: show));
+  }
+
+  Future<void> setShowInstructionsInEnglish(bool show) async {
+    await _preferences.setBool(PreferenceKeys.showInstructionsInEnglish, show);
+    _emit(_current.copyWith(showInstructionsInEnglish: show));
   }
 
   Future<void> setOnboardingDone() async {
@@ -183,5 +218,16 @@ class PreferencesRepository {
   Future<void> setTimeFormat(TimeFormatMode mode) async {
     await _preferences.setString(PreferenceKeys.timeFormat, mode.key);
     _emit(_current.copyWith(timeFormat: mode));
+  }
+
+  Future<void> setShowHomeZmanim(bool show) async {
+    await _preferences.setBool(PreferenceKeys.showHomeZmanim, show);
+    _emit(_current.copyWith(showHomeZmanim: show));
+  }
+
+  Future<void> setHomeZmanim(Iterable<Zman> zmanim) async {
+    final normalized = normalizeHomeZmanim(zmanim);
+    await _preferences.setString(PreferenceKeys.homeZmanim, encodeHomeZmanim(normalized));
+    _emit(_current.copyWith(homeZmanim: normalized));
   }
 }

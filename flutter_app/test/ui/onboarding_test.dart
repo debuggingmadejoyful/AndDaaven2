@@ -10,7 +10,7 @@ import 'ui_test_harness.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('first launch asks for a nusach and remembers the choice', (tester) async {
+  testWidgets('first launch asks for nusach, instructions, and translation with expected defaults', (tester) async {
     final preferences = await preferencesWith({});
     await pumpApp(tester, preferences);
 
@@ -20,7 +20,19 @@ void main() {
       expect(find.text(nusach.displayName), findsOneWidget);
     }
 
+    Switch switchIn(String key) => tester.widget<Switch>(
+          find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(Switch)),
+        );
+
+    expect(switchIn('onboarding-show-instructions').value, isTrue);
+    expect(switchIn('onboarding-instructions-english').value, isTrue);
+    expect(switchIn('onboarding-show-translation').value, isFalse);
+
     await tester.tap(find.text('Edot HaMizrach'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('onboarding-instructions-english')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('onboarding-show-translation')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continue'));
     await settleApp(tester);
@@ -28,8 +40,14 @@ void main() {
     expect(find.byType(OnboardingDialog), findsNothing);
     expect(preferences.current.onboardingDone, isTrue);
     expect(preferences.current.nusach, Nusach.edotHamizrach);
+    expect(preferences.current.showInstructions, isTrue);
+    expect(preferences.current.showInstructionsInEnglish, isFalse);
+    expect(preferences.current.showTranslation, isTrue);
     final stored = await SharedPreferences.getInstance();
     expect(stored.getString(PreferenceKeys.nusach), 'edot_hamizrach');
+    expect(stored.getBool(PreferenceKeys.showInstructions), isTrue);
+    expect(stored.getBool(PreferenceKeys.showInstructionsInEnglish), isFalse);
+    expect(stored.getBool(PreferenceKeys.showTranslation), isTrue);
     expect(stored.getBool(PreferenceKeys.onboardingDone), isTrue);
   });
 
@@ -45,7 +63,8 @@ void main() {
     expect(description.style?.color, theme.colorScheme.onSurfaceVariant);
   });
 
-  testWidgets('dismissing the dialog keeps Ashkenaz and does not ask again', (tester) async {
+  testWidgets('dismissing the dialog keeps Ashkenaz, instructions on, English instructions on, and translation off',
+      (tester) async {
     final preferences = await preferencesWith({});
     await pumpApp(tester, preferences);
     await tester.tapAt(const Offset(4, 4));
@@ -54,6 +73,9 @@ void main() {
     expect(find.byType(OnboardingDialog), findsNothing);
     expect(preferences.current.onboardingDone, isTrue);
     expect(preferences.current.nusach, Nusach.ashkenaz);
+    expect(preferences.current.showInstructions, isTrue);
+    expect(preferences.current.showInstructionsInEnglish, isTrue);
+    expect(preferences.current.showTranslation, isFalse);
   });
 
   testWidgets('the dialog is not shown once onboarding is done', (tester) async {

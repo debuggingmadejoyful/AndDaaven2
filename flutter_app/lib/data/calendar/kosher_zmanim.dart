@@ -264,6 +264,8 @@ class KosherZmanim {
 
   DateTime? get sofZmanShmaGra => _shaahZmanisBased(seaLevelSunrise, seaLevelSunset, 3);
 
+  DateTime? get sofZmanTfilaMga => _shaahZmanisBased(alos72, tzais72, 4);
+
   DateTime? get sofZmanTfilaGra => _shaahZmanisBased(seaLevelSunrise, seaLevelSunset, 4);
 
   DateTime? get chatzos =>

@@ -163,7 +163,7 @@ void main() {
     final container = await containerWith({'manual_city': CityPreset.jerusalem.id});
     final table = await settle(container, zmanimProvider.future);
     expect(table!.date, roshChodeshIyar);
-    expect(table.entries, hasLength(13));
+    expect(table.entries, hasLength(14));
     expect(table.entries.every((entry) => entry.time != null), isTrue);
   });
 

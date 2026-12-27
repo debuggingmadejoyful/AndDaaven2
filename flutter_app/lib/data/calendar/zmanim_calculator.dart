@@ -5,24 +5,43 @@ import 'davening_location.dart';
 import 'kosher_zmanim.dart';
 
 enum Zman {
-  alos('Alos hashachar', 'עלות השחר'),
-  misheyakir('Misheyakir', 'משיכיר'),
-  sunrise('Sunrise (netz)', 'הנץ החמה'),
-  shemaMga('Latest Shema (MGA)', 'סוף זמן ק״ש מג״א'),
-  shemaGra('Latest Shema (GRA)', 'סוף זמן ק״ש גר״א'),
-  tefillaGra('Latest Tefilla (GRA)', 'סוף זמן תפילה'),
-  chatzos('Chatzos', 'חצות'),
-  minchaGedola('Mincha gedola', 'מנחה גדולה'),
-  minchaKetana('Mincha ketana', 'מנחה קטנה'),
-  plagHamincha('Plag hamincha', 'פלג המנחה'),
-  sunset('Sunset (shkia)', 'שקיעה'),
-  tzeis('Tzeis hakochavim', 'צאת הכוכבים'),
-  tzeis72('Tzeis (72 min)', 'צאת (ע״ב דקות)');
+  alos('ALOS', 'Alos hashachar', 'Alos', 'עלות השחר'),
+  misheyakir('MISHEYAKIR', 'Misheyakir', 'Misheyakir', 'משיכיר'),
+  sunrise('SUNRISE', 'Sunrise (netz)', 'Sunrise', 'הנץ החמה'),
+  shemaMga('SHEMA_MGA', 'Latest Shema (MGA)', 'Shema (MGA)', 'סוף זמן ק״ש מג״א'),
+  shemaGra('SHEMA_GRA', 'Latest Shema (GRA)', 'Shema (GRA)', 'סוף זמן ק״ש גר״א'),
+  tefillaMga('TEFILLA_MGA', 'Latest Tefilla (MGA)', 'Tefilla (MGA)', 'סוף זמן תפילה מג״א'),
+  tefillaGra('TEFILLA_GRA', 'Latest Tefilla (GRA)', 'Tefilla (GRA)', 'סוף זמן תפילה גר״א'),
+  chatzos('CHATZOS', 'Chatzos', 'Chatzos', 'חצות'),
+  minchaGedola('MINCHA_GEDOLA', 'Mincha gedola', 'Mincha ged.', 'מנחה גדולה'),
+  minchaKetana('MINCHA_KETANA', 'Mincha ketana', 'Mincha ket.', 'מנחה קטנה'),
+  plagHamincha('PLAG_HAMINCHA', 'Plag hamincha', 'Plag', 'פלג המנחה'),
+  sunset('SUNSET', 'Sunset (shkia)', 'Sunset', 'שקיעה'),
+  tzeis('TZEIS', 'Tzeis hakochavim', 'Tzeis', 'צאת הכוכבים'),
+  tzeis72('TZEIS_72', 'Tzeis (72 min)', 'Tzeis (72m)', 'צאת (ע״ב דקות)');
 
-  const Zman(this.englishName, this.hebrewName);
+  const Zman(this.key, this.englishName, this.shortName, this.hebrewName);
 
+  final String key;
   final String englishName;
+  final String shortName;
   final String hebrewName;
+
+  static const List<Zman> defaultHomeZmanim = [
+    Zman.sunrise,
+    Zman.shemaGra,
+    Zman.tefillaGra,
+    Zman.chatzos,
+    Zman.sunset,
+    Zman.tzeis,
+  ];
+
+  static Zman? fromKey(String? key) {
+    for (final zman in values) {
+      if (zman.key == key) return zman;
+    }
+    return null;
+  }
 }
 
 class ZmanEntry {
@@ -106,6 +125,7 @@ abstract final class ZmanimCalculator {
       Zman.sunrise: calendar.sunrise,
       Zman.shemaMga: calendar.sofZmanShmaMga,
       Zman.shemaGra: calendar.sofZmanShmaGra,
+      Zman.tefillaMga: calendar.sofZmanTfilaMga,
       Zman.tefillaGra: calendar.sofZmanTfilaGra,
       Zman.chatzos: calendar.chatzos,
       Zman.minchaGedola: calendar.minchaGedola,

@@ -1,5 +1,6 @@
 import 'package:davening/data/calendar/city_preset.dart';
 import 'package:davening/data/calendar/israel_mode.dart';
+import 'package:davening/data/calendar/zmanim_calculator.dart';
 import 'package:davening/data/liturgy/liturgy_engine.dart';
 import 'package:davening/data/preferences/app_preferences.dart';
 import 'package:davening/data/preferences/preference_enums.dart';
@@ -15,15 +16,16 @@ Future<PreferencesRepository> repositoryWith(Map<String, Object> values) async {
 }
 
 void main() {
-  test('defaults mirror the Kotlin app', () async {
+  test('defaults use instructions in English on and prayer translation off', () async {
     final preferences = (await repositoryWith({})).current;
     expect(preferences.themeMode, AppThemeMode.system);
     expect(preferences.textSize, 16);
     expect(preferences.hebrewFont, HebrewFont.shofar);
     expect(preferences.nusach, Nusach.ashkenaz);
-    expect(preferences.showTranslation, isTrue);
+    expect(preferences.showTranslation, isFalse);
     expect(preferences.translationLayout, TranslationLayout.below);
-    expect(preferences.showInstructions, isFalse);
+    expect(preferences.showInstructions, isTrue);
+    expect(preferences.showInstructionsInEnglish, isTrue);
     expect(preferences.onboardingDone, isFalse);
     expect(preferences.manualCityId, '');
     expect(preferences.manualCity, isNull);
@@ -35,6 +37,8 @@ void main() {
     expect(preferences.keepScreenOn, isTrue);
     expect(preferences.analyticsEnabled, isTrue);
     expect(preferences.timeFormat, TimeFormatMode.system);
+    expect(preferences.showHomeZmanim, isTrue);
+    expect(preferences.homeZmanim, Zman.defaultHomeZmanim);
   });
 
   test('values stored under the Kotlin keys are read back', () async {
@@ -54,6 +58,10 @@ void main() {
       'keep_screen_on': false,
       'analytics_enabled': false,
       'time_format': '12H',
+      'show_instructions': false,
+      'show_instructions_in_english': false,
+      'show_home_zmanim': false,
+      'home_zmanim': 'TZEIS_72,SHEMA_MGA,BOGUS,TEFILLA_MGA',
     }))
         .current;
     expect(preferences.themeMode, AppThemeMode.dark);
@@ -62,6 +70,8 @@ void main() {
     expect(preferences.nusach, Nusach.edotHamizrach);
     expect(preferences.showTranslation, isFalse);
     expect(preferences.translationLayout, TranslationLayout.sideHebrewLeft);
+    expect(preferences.showInstructions, isFalse);
+    expect(preferences.showInstructionsInEnglish, isFalse);
     expect(preferences.onboardingDone, isTrue);
     expect(preferences.manualCity, CityPreset.jerusalem);
     expect(preferences.israelMode, IsraelMode.diaspora);
@@ -75,6 +85,8 @@ void main() {
     expect(preferences.keepScreenOn, isFalse);
     expect(preferences.analyticsEnabled, isFalse);
     expect(preferences.timeFormat, TimeFormatMode.hour12);
+    expect(preferences.showHomeZmanim, isFalse);
+    expect(preferences.homeZmanim, [Zman.shemaMga, Zman.tefillaMga, Zman.tzeis72]);
   });
 
   test('setters persist, update current and emit on the change stream', () async {
@@ -85,9 +97,10 @@ void main() {
     await repository.setThemeMode(AppThemeMode.light);
     await repository.setTextSize(30);
     await repository.setNusach(Nusach.sefard);
-    await repository.setShowTranslation(false);
+    await repository.setShowTranslation(true);
     await repository.setTranslationLayout(TranslationLayout.sideHebrewRight);
-    await repository.setShowInstructions(true);
+    await repository.setShowInstructions(false);
+    await repository.setShowInstructionsInEnglish(false);
     await repository.setOnboardingDone();
     await repository.setManualCityId('LONDON');
     await repository.setIsraelMode(IsraelMode.israel);
@@ -97,9 +110,11 @@ void main() {
     await repository.setKeepScreenOn(false);
     await repository.setAnalyticsEnabled(false);
     await repository.setTimeFormat(TimeFormatMode.hour24);
+    await repository.setShowHomeZmanim(false);
+    await repository.setHomeZmanim([Zman.sunset, Zman.shemaMga]);
     await Future<void>.delayed(Duration.zero);
 
-    expect(emitted, hasLength(15));
+    expect(emitted, hasLength(18));
     expect(emitted.last, repository.current);
 
     final reloaded = PreferencesRepository.read(await SharedPreferences.getInstance());
@@ -107,8 +122,10 @@ void main() {
     expect(reloaded.themeMode, AppThemeMode.light);
     expect(reloaded.textSize, 30);
     expect(reloaded.nusach, Nusach.sefard);
+    expect(reloaded.showTranslation, isTrue);
     expect(reloaded.translationLayout, TranslationLayout.sideHebrewRight);
-    expect(reloaded.showInstructions, isTrue);
+    expect(reloaded.showInstructions, isFalse);
+    expect(reloaded.showInstructionsInEnglish, isFalse);
     expect(reloaded.manualCity, CityPreset.london);
     expect(reloaded.israelMode, IsraelMode.israel);
     expect(reloaded.rainOverride, RainOverride.summer);
@@ -116,6 +133,8 @@ void main() {
     expect(reloaded.keepScreenOn, isFalse);
     expect(reloaded.analyticsEnabled, isFalse);
     expect(reloaded.timeFormat, TimeFormatMode.hour24);
+    expect(reloaded.showHomeZmanim, isFalse);
+    expect(reloaded.homeZmanim, [Zman.shemaMga, Zman.sunset]);
     await subscription.cancel();
   });
 

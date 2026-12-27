@@ -170,25 +170,47 @@ void main() {
     expect(textWidget.style?.fontFamily, 'TaameyD');
   });
 
-  testWidgets('home shows suggested prayer, liturgical badges, next zman card, and seasonal occasions', (tester) async {
+  testWidgets('home highlights current prayer without Suggested pill, shows quick zmanim, and supports customization',
+      (tester) async {
+    final prefs = await preferencesWith({
+      'onboarding_done': true,
+      'manual_city': 'JERUSALEM',
+      'time_format': '24H',
+    });
     await _pumpConfiguredApp(
       tester,
-      await preferencesWith({
-        'onboarding_done': true,
-        'manual_city': 'JERUSALEM',
-        'time_format': '24H',
-      }),
+      prefs,
       clock: DateTime.utc(2026, 12, 6, 8, 0),
     );
 
-    expect(find.text('Suggested'), findsOneWidget);
+    expect(find.text('Suggested'), findsNothing);
     expect(find.text('Chanukah'), findsOneWidget);
     expect(find.text('Full Hallel'), findsOneWidget);
     expect(find.text("Today's occasions"), findsOneWidget);
     expect(find.byKey(const ValueKey('home-CHANUKKA')), findsOneWidget);
-    expect(find.textContaining('Next zman ·'), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-zman-SUNRISE')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-zman-SHEMA_GRA')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-zman-TEFILLA_GRA')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-zman-CHATZOS')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-zman-SUNSET')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-zman-TZEIS')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-zman-SHEMA_MGA')), findsNothing);
 
-    await tester.tap(find.byKey(const ValueKey('home-next-zman')));
+    await tester.tap(find.byKey(const ValueKey('home-zmanim-customize')));
+    await settleApp(tester);
+    await tester.tap(find.byKey(const ValueKey('home-zman-option-SHEMA_MGA')));
+    await settleApp(tester);
+    await tester.tap(find.text('Done'));
+    await settleApp(tester);
+    expect(find.byKey(const ValueKey('home-zman-SHEMA_MGA')), findsOneWidget);
+
+    await prefs.setShowHomeZmanim(false);
+    await settleApp(tester);
+    expect(find.byKey(const ValueKey('home-zmanim-card')), findsNothing);
+
+    await prefs.setShowHomeZmanim(true);
+    await settleApp(tester);
+    await tester.tap(find.byKey(const ValueKey('home-zmanim-card')));
     await settleApp(tester);
     expect(find.byType(ZmanimScreen), findsOneWidget);
   });
@@ -198,7 +220,7 @@ void main() {
 
     expect(find.text('Zmanim · Set location'), findsOneWidget);
     expect(find.text('Rosh Chodesh'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('home-next-zman')));
+    await tester.tap(find.byKey(const ValueKey('home-zmanim-card')));
     await settleApp(tester);
     expect(find.byType(ZmanimScreen), findsOneWidget);
   });

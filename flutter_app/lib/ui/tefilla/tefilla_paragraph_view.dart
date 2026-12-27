@@ -46,9 +46,10 @@ class TefillaTextBlock extends StatelessWidget {
     final hebrewStyle = hebrewFont
         .applyTo(_plainStyle(context, textSize * scale, color: instruction ? muted : null))
         .copyWith(fontWeight: bold ? FontWeight.bold : null);
-    final translationStyle = _plainStyle(context, textSize * translationScale * scale, color: muted);
     final translation = en;
     final hasHebrew = he.isNotEmpty;
+    final translationSize = instruction && !hasHebrew ? textSize * instructionScale : textSize * translationScale * scale;
+    final translationStyle = _plainStyle(context, translationSize, color: muted);
     final hasTranslation = showTranslation && translation != null && translation.isNotEmpty;
     final sideBySide = hasTranslation && hasHebrew && layout != TranslationLayout.below;
 
@@ -103,6 +104,7 @@ class TefillaInstructionParagraphs extends StatelessWidget {
     required this.paragraphs,
     required this.textSize,
     required this.showTranslation,
+    required this.showInstructionsInEnglish,
     required this.layout,
     required this.hebrewFont,
   });
@@ -110,6 +112,7 @@ class TefillaInstructionParagraphs extends StatelessWidget {
   final List<TefillaParagraph> paragraphs;
   final double textSize;
   final bool showTranslation;
+  final bool showInstructionsInEnglish;
   final TranslationLayout layout;
   final HebrewFont hebrewFont;
 
@@ -119,17 +122,23 @@ class TefillaInstructionParagraphs extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (final paragraph in paragraphs)
-            TefillaTextBlock(
-              he: paragraph.he,
-              en: paragraph.en,
-              textSize: textSize,
-              showTranslation: showTranslation,
-              layout: layout,
-              hebrewFont: hebrewFont,
-              instruction: true,
-            ),
+            _buildParagraph(paragraph),
         ],
       );
+
+  Widget _buildParagraph(TefillaParagraph paragraph) {
+    final hasEnglish = paragraph.en != null && paragraph.en!.isNotEmpty;
+    final englishOnly = !showTranslation && showInstructionsInEnglish && hasEnglish;
+    return TefillaTextBlock(
+      he: englishOnly ? '' : paragraph.he,
+      en: showTranslation || englishOnly ? paragraph.en : null,
+      textSize: textSize,
+      showTranslation: showTranslation || englishOnly,
+      layout: layout,
+      hebrewFont: hebrewFont,
+      instruction: true,
+    );
+  }
 }
 
 class TefillaParagraphView extends StatelessWidget {
@@ -138,6 +147,7 @@ class TefillaParagraphView extends StatelessWidget {
     required this.paragraph,
     required this.textSize,
     required this.showTranslation,
+    this.showInstructionsInEnglish = false,
     required this.layout,
     required this.hebrewFont,
     required this.showInstructions,
@@ -146,6 +156,7 @@ class TefillaParagraphView extends StatelessWidget {
   final VisibleParagraph paragraph;
   final double textSize;
   final bool showTranslation;
+  final bool showInstructionsInEnglish;
   final TranslationLayout layout;
   final HebrewFont hebrewFont;
   final bool showInstructions;
@@ -193,6 +204,7 @@ class TefillaParagraphView extends StatelessWidget {
             paragraphs: paragraph.instructionsBefore,
             textSize: textSize,
             showTranslation: showTranslation,
+            showInstructionsInEnglish: showInstructionsInEnglish,
             layout: layout,
             hebrewFont: hebrewFont,
           ),
@@ -202,6 +214,7 @@ class TefillaParagraphView extends StatelessWidget {
             paragraphs: paragraph.instructionsAfter,
             textSize: textSize,
             showTranslation: showTranslation,
+            showInstructionsInEnglish: showInstructionsInEnglish,
             layout: layout,
             hebrewFont: hebrewFont,
           ),

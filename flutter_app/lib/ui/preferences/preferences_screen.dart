@@ -12,6 +12,7 @@ import '../../data/tefilla/nusach.dart';
 import '../../data/tefilla/tefilla_condition.dart';
 import '../components/app_drawer.dart';
 import '../components/book_glyph.dart';
+import '../components/home_zmanim_picker.dart';
 import '../theme/app_theme.dart';
 import 'attribution_screen.dart';
 import 'preference_widgets.dart';
@@ -119,9 +120,17 @@ class PreferencesScreen extends ConsumerWidget {
                     value: preferences.showInstructions,
                     onChanged: notifier.setShowInstructions,
                   ),
+                  if (preferences.showInstructions)
+                    PreferenceSwitchRow(
+                      key: const ValueKey('pref-instructions-english'),
+                      label: 'Instructions in English',
+                      value: preferences.showInstructionsInEnglish,
+                      onChanged: notifier.setShowInstructionsInEnglish,
+                    ),
                   const HelpText(
                     'Instructions are directions such as when to bow or what to add on a fast day. '
-                    'When they are hidden, long-press a paragraph to show its instructions.',
+                    'English instructions are shown where available, falling back to Hebrew. '
+                    'When instructions are hidden, long-press a paragraph to show them.',
                     top: 0,
                   ),
                   const HelpText('All texts are bundled with the app and work fully offline.'),
@@ -166,6 +175,36 @@ class PreferencesScreen extends ConsumerWidget {
                     options: [for (final mode in TimeFormatMode.values) PreferenceOption(mode.displayName, mode)],
                     onSelected: notifier.setTimeFormat,
                   ),
+                  PreferenceSwitchRow(
+                    key: const ValueKey('pref-show-home-zmanim'),
+                    label: 'Show zmanim on home screen',
+                    value: preferences.showHomeZmanim,
+                    onChanged: notifier.setShowHomeZmanim,
+                  ),
+                  if (preferences.showHomeZmanim)
+                    InkWell(
+                      key: const ValueKey('pref-home-zmanim'),
+                      onTap: () => HomeZmanimPickerSheet.show(context),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text('Home screen zmanim', style: context.composeBody()),
+                            ),
+                            Text(
+                              '${preferences.homeZmanim.length} selected',
+                              style: context.composeBody(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                            ),
+                            const SizedBox(width: 4),
+                            Icon(
+                              Icons.chevron_right,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   const HelpText(
                     'Zmanim and the sunset rollover of the Hebrew date use this location. '
                     '"Device location" needs the (coarse) location permission; without any location '

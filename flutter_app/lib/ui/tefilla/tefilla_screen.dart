@@ -319,7 +319,13 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
           _restoreAnchor(_Anchor(savedOrder, 0), attempts: 4);
         }
       }
-      final signature = (model, preferences.showTranslation, preferences.translationLayout, preferences.hebrewFont);
+      final signature = (
+        model,
+        preferences.showTranslation,
+        preferences.showInstructionsInEnglish,
+        preferences.translationLayout,
+        preferences.hebrewFont,
+      );
       final previous = _layoutSignature;
       _layoutSignature = signature;
       if (previous != null && previous != signature) {
@@ -453,6 +459,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
             paragraphs: paragraphs,
             textSize: size,
             showTranslation: preferences.showTranslation,
+            showInstructionsInEnglish: preferences.showInstructionsInEnglish,
             layout: preferences.translationLayout,
             hebrewFont: preferences.hebrewFont,
           ),
@@ -481,6 +488,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
         paragraph: paragraph,
         textSize: size,
         showTranslation: preferences.showTranslation,
+        showInstructionsInEnglish: preferences.showInstructionsInEnglish,
         layout: preferences.translationLayout,
         hebrewFont: preferences.hebrewFont,
         showInstructions: revealed,

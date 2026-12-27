@@ -14,6 +14,22 @@ import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/data/tefilla/tefilla_type.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+const List<Zman> legacyFixtureZmanim = [
+  Zman.alos,
+  Zman.misheyakir,
+  Zman.sunrise,
+  Zman.shemaMga,
+  Zman.shemaGra,
+  Zman.tefillaGra,
+  Zman.chatzos,
+  Zman.minchaGedola,
+  Zman.minchaKetana,
+  Zman.plagHamincha,
+  Zman.sunset,
+  Zman.tzeis,
+  Zman.tzeis72,
+];
+
 const List<TefillaCondition> legacyConditions = [
   TefillaCondition.yaalehVeyavo,
   TefillaCondition.alHanissim,
@@ -206,13 +222,14 @@ void main() {
       final city = CityPreset.values.firstWhere((value) => value.id == fields[0]);
       final location = city.toLocation();
       final date = parseDate(fields[1]);
-      final entries = ZmanimCalculator.entriesFor(location, date);
-      for (var i = 0; i < entries.length; i++) {
+      final byZman = {for (final entry in ZmanimCalculator.entriesFor(location, date)) entry.zman: entry};
+      for (var i = 0; i < legacyFixtureZmanim.length; i++) {
+        final entry = byZman[legacyFixtureZmanim[i]]!;
         final expectedRaw = fields[2 + i];
-        final actual = entries[i].time;
+        final actual = entry.time;
         if (expectedRaw.isEmpty || actual == null) {
           if (expectedRaw.isNotEmpty || actual != null) {
-            mismatches.add('${fields[0]} ${fields[1]} ${entries[i].zman.name} expected=$expectedRaw actual=$actual');
+            mismatches.add('${fields[0]} ${fields[1]} ${entry.zman.name} expected=$expectedRaw actual=$actual');
           }
           continue;
         }
@@ -220,9 +237,9 @@ void main() {
         final drift = actual.difference(expected).abs();
         if (drift > maxDrift) maxDrift = drift;
         final expectedLabel = ZmanimCalculator.formatTime(expected, location.timeZone);
-        if (drift > const Duration(seconds: 1) || entries[i].formattedTime != expectedLabel) {
+        if (drift > const Duration(seconds: 1) || entry.formattedTime != expectedLabel) {
           mismatches.add(
-            '${fields[0]} ${fields[1]} ${entries[i].zman.name} expected=$expected ($expectedLabel) actual=$actual (${entries[i].formattedTime})',
+            '${fields[0]} ${fields[1]} ${entry.zman.name} expected=$expected ($expectedLabel) actual=$actual (${entry.formattedTime})',
           );
         }
       }
