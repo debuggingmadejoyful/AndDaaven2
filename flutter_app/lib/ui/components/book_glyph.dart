@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class BookGlyph extends StatelessWidget {
-  const BookGlyph({super.key, this.size = 24});
+  const BookGlyph({super.key, this.size = 26});
 
   final double size;
 
