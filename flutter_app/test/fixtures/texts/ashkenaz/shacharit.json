@@ -1,0 +1,60 @@
+{
+  "type": "SHACHARIT",
+  "nusach": "ashkenaz",
+  "source": "Sefaria · Siddur Ashkenaz · Test Version",
+  "translationSource": "Test Translation (CC0)",
+  "sections": [
+    {
+      "title": "ברכות השחר",
+      "titleEn": "Morning Blessings",
+      "paragraphs": [
+        { "he": "<small>אומרים בעמידה</small>", "en": "Said standing", "instruction": true },
+        { "he": "ברוך אתה", "en": "Blessed are You" },
+        { "he": "אלהי נשמה" }
+      ]
+    },
+    {
+      "title": "שמונה עשרה",
+      "paragraphs": [
+        { "he": "אתה גבור" },
+        { "he": "משיב הרוח ומוריד הגשם", "condition": "MASHIV_HARUACH" },
+        { "he": "מוריד הטל", "condition": "MORID_HATAL" },
+        { "he": "<small>בראש חודש:</small>", "instruction": true, "condition": "YAALEH_VEYAVO" },
+        { "he": "יעלה ויבוא", "condition": "YAALEH_VEYAVO" },
+        { "he": "ותן טל ומטר", "condition": "VTEN_TAL_UMATAR" },
+        { "he": "ותן ברכה", "condition": "VTEN_BRACHA" },
+        { "he": "<b>מודים</b> אנחנו לך <small>כורע</small> שאתה" },
+        { "he": "<small>בסוף התפילה</small>", "instruction": true },
+        { "he": "על הניסים", "condition": "NOT_A_REAL_CONDITION" }
+      ]
+    },
+    {
+      "title": "תחנון",
+      "condition": "TACHANUN",
+      "paragraphs": [
+        { "he": "והוא רחום", "condition": "VEHU_RACHUM" },
+        { "he": "ויאמר דוד" }
+      ]
+    },
+    {
+      "title": "הלל",
+      "condition": "HALLEL",
+      "paragraphs": [
+        { "he": "הללויה" }
+      ]
+    },
+    {
+      "title": "ספירת העומר",
+      "condition": "OMER",
+      "paragraphs": [
+        { "he": "ברוך אתה על ספירת העומר" }
+      ]
+    },
+    {
+      "title": "הוראות",
+      "paragraphs": [
+        { "he": "<small>אין כאן תפילה</small>", "instruction": true }
+      ]
+    }
+  ]
+}

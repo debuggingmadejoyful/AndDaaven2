@@ -1,0 +1,13 @@
+{
+  "type": "KIDDUSH_LEVANA",
+  "nusach": "common",
+  "source": "Built-in text",
+  "sections": [
+    {
+      "title": "קידוש לבנה",
+      "paragraphs": [
+        { "he": "הללויה הללו את ה׳ מן השמים", "en": "Halleluyah" }
+      ]
+    }
+  ]
+}

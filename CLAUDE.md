@@ -9,6 +9,14 @@ is not checked out on this Linux machine (it was at `C:\repos\anddaaven` on the 
 > **Davening Made Joyful** (DMJ — matches the owner's `debuggingmadejoyful` brand).
 > Package/appId is now `tech.debuggingmadejoyful.davening`. See **Branding** below.
 
+> **Flutter rewrite in progress (started 2026-11-11, branch `flutter-rewrite`).** The app is
+> being rebuilt in Flutter under `flutter_app/` for Android + iOS; the Kotlin app described
+> below is now the reference implementation only. Contract, content schema and deliberate
+> behaviour changes are in `flutter_app/docs/REWRITE_PLAN.md`. Texts are bundled JSON under
+> `flutter_app/assets/texts/` (hand-edited from now on; `tool/import_texts/` produced them
+> and `validate.py` checks them). Build: `cd flutter_app && flutter build apk --debug`,
+> tests: `flutter test`. Flutter comes from mise.
+
 ## Tech stack
 
 - **Kotlin 2.0**, **Jetpack Compose** (Material 3, Compose BOM), Navigation-Compose (typed routes)

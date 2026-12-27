@@ -1,0 +1,63 @@
+name: davening
+description: "Ner Tefilla - Siddur"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.5.0
+  shared_preferences: ^2.5.6
+  geolocator: ^14.1.2
+  timezone: ^0.11.2
+  flutter_svg: ^2.3.3
+  super_sliver_list: ^0.4.1
+  wakelock_plus: ^1.8.0
+  url_launcher: ^6.3.3
+  firebase_core: ^5.3.0
+  firebase_analytics: ^13.2.0
+  firebase_crashlytics: ^6.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  fake_async: ^1.3.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/texts/
+    - assets/texts/ashkenaz/
+    - assets/texts/sefard/
+    - assets/texts/edot_hamizrach/
+    - assets/texts/common/
+    - assets/images/
+    - assets/fonts/shofar/LICENSE
+    - assets/fonts/keter_yg/LICENSE
+    - assets/fonts/taamey_d/LICENSE
+    - assets/fonts/taamey_david_clm/LICENSE
+    - assets/fonts/shofar/GNU-GPL
+  fonts:
+    - family: Shofar
+      fonts:
+        - asset: assets/fonts/shofar/ShofarRegular.ttf
+        - asset: assets/fonts/shofar/ShofarDemi-Bold.ttf
+          weight: 700
+    - family: KeterYG
+      fonts:
+        - asset: assets/fonts/keter_yg/KeterYG-Medium.ttf
+        - asset: assets/fonts/keter_yg/KeterYG-Bold.ttf
+          weight: 700
+    - family: TaameyD
+      fonts:
+        - asset: assets/fonts/taamey_d/Taamey_D.ttf
+    - family: TaameyDavidCLM
+      fonts:
+        - asset: assets/fonts/taamey_david_clm/TaameyDavidCLM-Medium.ttf
+        - asset: assets/fonts/taamey_david_clm/TaameyDavidCLM-Bold.ttf
+          weight: 700

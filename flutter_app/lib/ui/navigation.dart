@@ -1,0 +1,88 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/providers.dart';
+import '../data/tefilla/tefilla_type.dart';
+import 'preferences/preferences_screen.dart';
+import 'tefilla/tefilla_screen.dart';
+import 'zmanim/zmanim_screen.dart';
+
+abstract final class Destinations {
+  static const String home = '/';
+  static const String tefilla = '/tefilla';
+  static const String zmanim = '/zmanim';
+  static const String preferences = '/preferences';
+}
+
+typedef TefillaScreenBuilder = Widget Function(TefillaType type);
+
+Widget buildTefillaScreen(TefillaType type) => TefillaScreen(type: type);
+
+final tefillaScreenBuilderProvider = Provider<TefillaScreenBuilder>((ref) => buildTefillaScreen);
+
+class CurrentDestination {
+  const CurrentDestination(this.name, [this.tefilla]);
+
+  factory CurrentDestination.of(BuildContext context) {
+    final settings = ModalRoute.of(context)?.settings;
+    final name = settings?.name ?? Destinations.home;
+    final arguments = settings?.arguments;
+    return CurrentDestination(name, arguments is TefillaType ? arguments : null);
+  }
+
+  final String name;
+  final TefillaType? tefilla;
+
+  bool get isHome => name == Destinations.home;
+
+  bool isTefilla(TefillaType type) => name == Destinations.tefilla && tefilla == type;
+}
+
+void _logScreenView(BuildContext context, String name) {
+  unawaited(ProviderScope.containerOf(context, listen: false).read(telemetryServiceProvider).logScreenView(name));
+}
+
+void _replaceAboveHome(BuildContext context, Route<void> route) {
+  Navigator.of(context).pushAndRemoveUntil(route, (existing) => existing.isFirst);
+}
+
+void openHome(BuildContext context) {
+  _logScreenView(context, 'home');
+  Navigator.of(context).popUntil((route) => route.isFirst);
+}
+
+void openTefilla(BuildContext context, TefillaType type) {
+  _logScreenView(context, 'tefilla_${type.key.toLowerCase()}');
+  final builder = ProviderScope.containerOf(context, listen: false).read(tefillaScreenBuilderProvider);
+  _replaceAboveHome(
+    context,
+    MaterialPageRoute<void>(
+      settings: RouteSettings(name: Destinations.tefilla, arguments: type),
+      builder: (_) => builder(type),
+    ),
+  );
+}
+
+void openZmanim(BuildContext context) {
+  _logScreenView(context, 'zmanim');
+  _replaceAboveHome(
+    context,
+    MaterialPageRoute<void>(
+      settings: const RouteSettings(name: Destinations.zmanim),
+      builder: (_) => const ZmanimScreen(),
+    ),
+  );
+}
+
+void openPreferences(BuildContext context) {
+  _logScreenView(context, 'preferences');
+  _replaceAboveHome(
+    context,
+    MaterialPageRoute<void>(
+      settings: const RouteSettings(name: Destinations.preferences),
+      builder: (_) => const PreferencesScreen(),
+    ),
+  );
+}
