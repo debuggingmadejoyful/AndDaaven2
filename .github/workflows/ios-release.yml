@@ -78,6 +78,7 @@ jobs:
             echo "DEVELOPMENT_TEAM = ${TEAM_ID}"
             echo "PROVISIONING_PROFILE_SPECIFIER = ${PROFILE_NAME}"
             echo "CODE_SIGN_IDENTITY = Apple Distribution"
+            echo "CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution"
           } >> flutter_app/ios/Flutter/Release.xcconfig
 
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
