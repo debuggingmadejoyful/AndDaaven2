@@ -91,7 +91,7 @@ void main() {
     expect(find.byType(ZmanimScreen), findsOneWidget);
     expect(observer.names, [Destinations.home, Destinations.zmanim]);
 
-    await tapDrawerItem(tester, find.text('Preferences'));
+    await tapDrawerItem(tester, find.text('Settings'));
     expect(find.byType(PreferencesScreen), findsOneWidget);
     expect(observer.names, [Destinations.home, Destinations.preferences]);
 
@@ -153,7 +153,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('home-SHACHARIT')));
     await settleApp(tester);
     await tapDrawerItem(tester, find.text('Zmanim'));
-    await tapDrawerItem(tester, find.text('Preferences'));
+    await tapDrawerItem(tester, find.text('Settings'));
     await tapDrawerItem(tester, find.text('Home'));
 
     expect(telemetry.screenViews, ['tefilla_shacharit', 'zmanim', 'preferences', 'home']);

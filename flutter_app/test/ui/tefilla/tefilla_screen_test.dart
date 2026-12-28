@@ -822,17 +822,18 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.more_vert));
     await tester.pumpAndSettle();
-    await tester.tap(find.text("Today's liturgy"));
+    await tester.tap(find.text("Today's davening"));
     await tester.pumpAndSettle();
 
-    expect(find.text("Today's liturgy"), findsOneWidget);
+    expect(find.text("Today's davening"), findsOneWidget);
+    expect(find.text('Davening location'), findsOneWidget);
     expect(find.text('כ״ז נִיסָן תשפ״ו'), findsOneWidget);
     expect(find.text('Ashkenaz'), findsOneWidget);
     expect(find.text('Automatic (from location) (Diaspora)'), findsOneWidget);
     expect(find.text('On'), findsOneWidget);
     expect(find.text('Day 12 of the Omer'), findsOneWidget);
     expect(find.text('No Tachanun'), findsOneWidget);
-    expect(find.text('Preferences'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
   });
 
   testWidgets('paragraphs with hidden instructions show a subtle accent bar', (tester) async {

@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/changelog/changelog.dart';
 import '../../data/providers.dart';
 import '../../data/tefilla/nusach.dart';
+import 'whats_new_dialog.dart';
 
 class NusachChoice {
-  const NusachChoice(this.nusach, this.description);
+  const NusachChoice(this.nusach);
 
   final Nusach nusach;
-  final String description;
 }
 
 const List<NusachChoice> nusachChoices = [
-  NusachChoice(Nusach.ashkenaz, 'The Ashkenazi rite, with English translation.'),
-  NusachChoice(Nusach.sefard, 'Nusach Sefard as used in Chassidic communities, with English translation.'),
-  NusachChoice(Nusach.edotHamizrach, 'The Sephardi and Mizrachi rite. English where available.'),
+  NusachChoice(Nusach.ashkenaz),
+  NusachChoice(Nusach.sefard),
+  NusachChoice(Nusach.edotHamizrach),
 ];
 
 class OnboardingChoice {
@@ -85,13 +86,7 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.only(left: 8),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(choice.nusach.displayName, style: theme.textTheme.bodyLarge),
-                                Text(choice.description, style: theme.textTheme.bodySmall?.copyWith(color: muted)),
-                              ],
-                            ),
+                            child: Text(choice.nusach.displayName, style: theme.textTheme.bodyLarge),
                           ),
                         ),
                       ],
@@ -105,7 +100,6 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
               _OnboardingToggleRow(
                 key: const ValueKey('onboarding-show-instructions'),
                 label: 'Show instructions',
-                subtitle: 'Directions such as when to bow or what to add',
                 value: _showInstructions,
                 onChanged: (value) => setState(() => _showInstructions = value),
               ),
@@ -113,21 +107,19 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                 _OnboardingToggleRow(
                   key: const ValueKey('onboarding-instructions-english'),
                   label: 'Instructions in English',
-                  subtitle: 'Show English instructions where available',
                   value: _showInstructionsInEnglish,
                   onChanged: (value) => setState(() => _showInstructionsInEnglish = value),
                 ),
               _OnboardingToggleRow(
                 key: const ValueKey('onboarding-show-translation'),
                 label: 'Show translation',
-                subtitle: 'English translation of the prayers',
                 value: _showTranslation,
                 onChanged: (value) => setState(() => _showTranslation = value),
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 12),
                 child: Text(
-                  'You can change these anytime in Preferences. All texts are bundled with the app and work offline.',
+                  'You can change these later in Settings.',
                   style: theme.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ),
@@ -156,35 +148,24 @@ class _OnboardingToggleRow extends StatelessWidget {
   const _OnboardingToggleRow({
     super.key,
     required this.label,
-    required this.subtitle,
     required this.value,
     required this.onChanged,
   });
 
   final String label;
-  final String subtitle;
   final bool value;
   final ValueChanged<bool> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final muted = theme.colorScheme.onSurfaceVariant;
     return InkWell(
       onTap: () => onChanged(!value),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: theme.textTheme.bodyMedium),
-                  Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(color: muted)),
-                ],
-              ),
-            ),
+            Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
             const SizedBox(width: 8),
             Switch(value: value, onChanged: onChanged),
           ],
@@ -213,15 +194,24 @@ class _OnboardingGateState extends ConsumerState<OnboardingGate> {
   }
 
   Future<void> _maybeShow() async {
-    if (!mounted || _shown || ref.read(preferencesProvider).onboardingDone) return;
+    if (!mounted || _shown) return;
     _shown = true;
-    final chosen = await OnboardingDialog.show(context) ?? OnboardingChoice.defaults;
+    final prefs = ref.read(preferencesProvider);
     final notifier = ref.read(preferencesProvider.notifier);
-    await notifier.setNusach(chosen.nusach);
-    await notifier.setShowInstructions(chosen.showInstructions);
-    await notifier.setShowInstructionsInEnglish(chosen.showInstructionsInEnglish);
-    await notifier.setShowTranslation(chosen.showTranslation);
-    await notifier.setOnboardingDone();
+    if (!prefs.onboardingDone) {
+      final chosen = await OnboardingDialog.show(context) ?? OnboardingChoice.defaults;
+      await notifier.setNusach(chosen.nusach);
+      await notifier.setShowInstructions(chosen.showInstructions);
+      await notifier.setShowInstructionsInEnglish(chosen.showInstructionsInEnglish);
+      await notifier.setShowTranslation(chosen.showTranslation);
+      await notifier.setLastSeenChangelogVersion(currentChangelogVersion);
+      await notifier.setOnboardingDone();
+      return;
+    }
+    final unseen = unseenChangelogReleases(prefs.lastSeenChangelogVersion);
+    if (unseen.isEmpty) return;
+    await WhatsNewDialog.show(context, unseen);
+    await notifier.setLastSeenChangelogVersion(currentChangelogVersion);
   }
 
   @override

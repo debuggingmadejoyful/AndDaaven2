@@ -369,6 +369,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
             hasTranslation: visible?.hasTranslation ?? false,
             showTranslation: preferences.showTranslation,
             showInstructions: preferences.showInstructions,
+            todaysPrayerLabel: preferences.nusach.todaysPrayerLabel,
             onToggleTranslation: () =>
                 ref.read(preferencesProvider.notifier).setShowTranslation(!preferences.showTranslation),
             onToggleInstructions: () =>
@@ -557,6 +558,7 @@ class _OverflowMenu extends StatelessWidget {
     required this.hasTranslation,
     required this.showTranslation,
     required this.showInstructions,
+    required this.todaysPrayerLabel,
     required this.onToggleTranslation,
     required this.onToggleInstructions,
     required this.onShowLiturgyInfo,
@@ -565,6 +567,7 @@ class _OverflowMenu extends StatelessWidget {
   final bool hasTranslation;
   final bool showTranslation;
   final bool showInstructions;
+  final String todaysPrayerLabel;
   final VoidCallback onToggleTranslation;
   final VoidCallback onToggleInstructions;
   final VoidCallback onShowLiturgyInfo;
@@ -583,7 +586,7 @@ class _OverflowMenu extends StatelessWidget {
           ),
           MenuItemButton(
             onPressed: onShowLiturgyInfo,
-            child: const Text("Today's liturgy"),
+            child: Text(todaysPrayerLabel),
           ),
         ],
         builder: (context, controller, _) => IconButton(
@@ -623,7 +626,7 @@ class _TodaysLiturgySheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text("Today's liturgy", style: theme.textTheme.titleLarge),
+            Text(preferences.nusach.todaysPrayerLabel, style: theme.textTheme.titleLarge),
             if (day != null) ...[
               const SizedBox(height: 12),
               HebrewText(day.hebrewDate, style: theme.textTheme.titleMedium),
@@ -636,7 +639,7 @@ class _TodaysLiturgySheet extends ConsumerWidget {
             const SizedBox(height: 16),
             _LiturgySummaryRow(label: 'Nusach', value: preferences.nusach.displayName),
             const SizedBox(height: 8),
-            _LiturgySummaryRow(label: 'Liturgy mode', value: locationMode),
+            _LiturgySummaryRow(label: preferences.nusach.prayerLocationLabel, value: locationMode),
             const SizedBox(height: 8),
             _LiturgySummaryRow(label: 'Smart insertions', value: preferences.smartInsertions ? 'On' : 'Off'),
             if (day != null) ...[
@@ -655,7 +658,7 @@ class _TodaysLiturgySheet extends ConsumerWidget {
                 )
               else if (preferences.smartInsertions)
                 Text(
-                  'Standard weekday liturgy',
+                  'Regular weekday',
                   style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                 ),
             ],
@@ -668,7 +671,7 @@ class _TodaysLiturgySheet extends ConsumerWidget {
                   onOpenPreferences();
                 },
                 icon: const Icon(Icons.tune),
-                label: const Text('Preferences'),
+                label: const Text('Settings'),
               ),
             ),
           ],

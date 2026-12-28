@@ -4,7 +4,9 @@ import 'package:davening/data/preferences/preference_enums.dart';
 import 'package:davening/data/preferences/preferences_repository.dart';
 import 'package:davening/data/tefilla/nusach.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
+import 'package:davening/ui/components/whats_new_dialog.dart';
 import 'package:davening/ui/preferences/attribution_screen.dart';
+import 'package:davening/ui/preferences/davening_overrides_screen.dart';
 import 'package:davening/ui/theme/hebrew_typeface.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -52,26 +54,39 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Preferences'));
+    await tapDrawerItem(tester, find.text('Settings'));
 
-    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Preferences')), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Settings')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pref-translation-layout')), findsNothing);
+    expect(find.byKey(const ValueKey('pref-rain')), findsNothing);
 
-    await choose(tester, 'pref-theme', 'Dark');
-    expect(Theme.of(tester.element(find.text('Appearance'))).brightness, Brightness.dark);
-    await toggle(tester, 'pref-keep-screen-on');
     await choose(tester, 'pref-nusach', 'Sefard');
     await toggle(tester, 'pref-show-translation');
+    expect(find.byKey(const ValueKey('pref-translation-layout')), findsOneWidget);
     await choose(tester, 'pref-translation-layout', 'Side by side — Hebrew left');
     await toggle(tester, 'pref-instructions-english');
     await toggle(tester, 'pref-show-instructions');
+    await choose(tester, 'pref-theme', 'Dark');
+    expect(Theme.of(tester.element(find.text('Display'))).brightness, Brightness.dark);
+    await toggle(tester, 'pref-keep-screen-on');
     await chooseCity(tester, 'Jerusalem');
     await choose(tester, 'pref-israel-mode', 'Diaspora');
     await choose(tester, 'pref-time-format', '24-hour');
     await toggle(tester, 'pref-show-home-zmanim');
+    await toggle(tester, 'pref-analytics');
+
+    final overridesRow = find.byKey(const ValueKey('pref-overrides'));
+    await tester.scrollUntilVisible(overridesRow, -200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(overridesRow);
+    await settleApp(tester);
+    expect(find.byType(DaveningOverridesScreen), findsOneWidget);
+    expect(find.text('Davening overrides'), findsOneWidget);
     await choose(tester, 'pref-rain', RainOverride.winter.displayName);
     await choose(tester, 'pref-condition-TACHANUN', 'Never said');
     await choose(tester, 'pref-condition-HALLEL', 'Always said');
-    await toggle(tester, 'pref-analytics');
+    await tester.binding.handlePopRoute();
+    await settleApp(tester);
+    expect(find.text('3 custom'), findsOneWidget);
 
     final current = preferences.current;
     expect(current.themeMode, AppThemeMode.dark);
@@ -95,7 +110,7 @@ void main() {
 
     await toggle(tester, 'pref-smart-insertions');
     expect(preferences.current.smartInsertions, isFalse);
-    expect(find.byKey(const ValueKey('pref-rain')), findsNothing);
+    expect(find.byKey(const ValueKey('pref-overrides')), findsNothing);
     await toggle(tester, 'pref-smart-insertions');
 
     final reloaded = PreferencesRepository.read(stored);
@@ -104,12 +119,15 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     final relaunched = await PreferencesRepository.load();
     await pumpApp(tester, relaunched);
-    await tapDrawerItem(tester, find.text('Preferences'));
+    await tapDrawerItem(tester, find.text('Settings'));
     expect(find.text('Sefard'), findsOneWidget);
     expect(find.text('Side by side — Hebrew left'), findsOneWidget);
+    expect(find.text('3 custom'), findsOneWidget);
     expect(find.text('Jerusalem'), findsOneWidget);
     expect(find.descendant(of: find.byKey(const ValueKey('pref-theme')), matching: find.text('Dark')), findsOneWidget);
     expect(find.text('24-hour'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('pref-overrides')));
+    await settleApp(tester);
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('pref-condition-TACHANUN')),
       200,
@@ -119,6 +137,10 @@ void main() {
       find.descendant(of: find.byKey(const ValueKey('pref-condition-TACHANUN')), matching: find.text('Never said')),
       findsOneWidget,
     );
+    await tester.tap(find.byKey(const ValueKey('pref-overrides-reset')));
+    await settleApp(tester);
+    expect(relaunched.current.rainOverride, RainOverride.auto);
+    expect(relaunched.current.conditionOverrides, isEmpty);
   });
 
   testWidgets('the Hebrew font picker previews each font and persists the choice', (tester) async {
@@ -128,8 +150,9 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Preferences'));
+    await tapDrawerItem(tester, find.text('Settings'));
     final row = find.byKey(const ValueKey('pref-hebrew-font'));
+    await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
     expect(find.descendant(of: row, matching: find.textContaining('Shofar')), findsOneWidget);
     await tester.tap(row);
     await tester.pumpAndSettle();
@@ -153,7 +176,7 @@ void main() {
 
   testWidgets('the text sources entry shows the bundled attribution notes', (tester) async {
     await pumpApp(tester, await preferencesWith({'onboarding_done': true}));
-    await tapDrawerItem(tester, find.text('Preferences'));
+    await tapDrawerItem(tester, find.text('Settings'));
     final entry = find.byKey(const ValueKey('pref-attribution'));
     await tester.scrollUntilVisible(entry, 200, scrollable: find.byType(Scrollable).first);
     await tester.tap(entry);
@@ -203,7 +226,7 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Preferences'));
+    await tapDrawerItem(tester, find.text('Settings'));
 
     final row = find.byKey(const ValueKey('pref-location'));
     await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
@@ -225,15 +248,17 @@ void main() {
     expect(find.text('Device location'), findsOneWidget);
   });
 
-  testWidgets('tapping switch row label toggles switch and Edot HaMizrach shows translation note', (tester) async {
+  testWidgets('Edot HaMizrach switches davening labels to tefilla and shows translation note', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.625;
     addTearDown(tester.view.reset);
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Preferences'));
+    await tapDrawerItem(tester, find.text('Settings'));
 
+    expect(find.text('Davening overrides'), findsOneWidget);
+    expect(find.text('Keep screen on while davening'), findsOneWidget);
     await tester.tap(find.text('Keep screen on while davening'));
     await settleApp(tester);
     expect(preferences.current.keepScreenOn, isFalse);
@@ -241,6 +266,8 @@ void main() {
     expect(find.text('English translation is currently included for Ashkenaz and Sefard.'), findsNothing);
     await choose(tester, 'pref-nusach', 'Edot HaMizrach');
     expect(find.text('English translation is currently included for Ashkenaz and Sefard.'), findsOneWidget);
+    expect(find.text('Tefilla overrides'), findsOneWidget);
+    expect(find.text('Keep screen on during tefilla'), findsOneWidget);
   });
 
   testWidgets('text size slider renders live Hebrew sample preview in selected font', (tester) async {
@@ -250,12 +277,26 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true, 'hebrew_font': 'KETER_YG'});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Preferences'));
+    await tapDrawerItem(tester, find.text('Settings'));
 
     final sliderRow = find.byKey(const ValueKey('pref-text-size'));
+    await tester.scrollUntilVisible(sliderRow, 200, scrollable: find.byType(Scrollable).first);
     final preview = tester.widget<Text>(find.descendant(of: sliderRow, matching: find.text(hebrewSample)));
     expect(preview.style!.fontFamily, 'KeterYG');
     expect(preview.style!.fontSize, 16);
+  });
+
+  testWidgets("What's new entry in Settings opens the full changelog screen", (tester) async {
+    await pumpApp(tester, await preferencesWith({'onboarding_done': true}));
+    await tapDrawerItem(tester, find.text('Settings'));
+    final entry = find.byKey(const ValueKey('pref-whats-new'));
+    await tester.scrollUntilVisible(entry, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(entry);
+    await settleApp(tester);
+
+    expect(find.byType(ChangelogScreen), findsOneWidget);
+    expect(find.text('Version 1.0.1'), findsOneWidget);
+    expect(find.text('Version 1.0.0'), findsOneWidget);
   });
 
   test('inlineSpans turns http and https URLs into underlined tappable spans', () {

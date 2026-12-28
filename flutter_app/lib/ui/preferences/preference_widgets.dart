@@ -20,34 +20,56 @@ class SectionHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(top: first ? 0 : 24),
-    child: Text(title, style: context.composeBody(fontSize: 20)),
-  );
+        padding: EdgeInsets.only(top: first ? 4 : 18, bottom: 8, left: 4),
+        child: Text(
+          title,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+        ),
+      );
 }
 
-class PreferenceLabel extends StatelessWidget {
-  const PreferenceLabel(this.label, {super.key});
+class PreferenceCard extends StatelessWidget {
+  const PreferenceCard({super.key, required this.children});
 
-  final String label;
+  final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 8),
-    child: Text(label, style: context.composeBody()),
-  );
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final items = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) {
+        items.add(Divider(height: 1, indent: 16, endIndent: 16, color: scheme.outlineVariant.withValues(alpha: 0.6)));
+      }
+      items.add(children[i]);
+    }
+    return Card(
+      color: scheme.surfaceContainerLow,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: items,
+      ),
+    );
+  }
 }
 
 class HelpText extends StatelessWidget {
-  const HelpText(this.text, {super.key, this.top = 8});
+  const HelpText(this.text, {super.key, this.top = 6});
 
   final String text;
   final double top;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(top: top),
-    child: Text(text, style: context.composeBody(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
-  );
+        padding: EdgeInsets.fromLTRB(4, top, 4, 0),
+        child: Text(
+          text,
+          style: context.composeBody(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
+      );
 }
 
 class _MenuOptions<T> extends StatelessWidget {
@@ -77,34 +99,53 @@ class _MenuOptions<T> extends StatelessWidget {
 class PreferenceDropdownRow<T> extends StatelessWidget {
   const PreferenceDropdownRow({
     super.key,
+    required this.label,
     required this.value,
     required this.options,
     required this.onSelected,
     this.valueChild,
   });
 
+  final String label;
   final String value;
   final Widget? valueChild;
   final List<PreferenceOption<T>> options;
   final ValueChanged<T> onSelected;
 
   @override
-  Widget build(BuildContext context) => _MenuOptions<T>(
-    options: options,
-    onSelected: onSelected,
-    builder: (context, toggle) => InkWell(
-      onTap: toggle,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        child: Row(
-          children: [
-            Expanded(child: valueChild ?? Text(value, style: context.composeBody())),
-            const Icon(Icons.arrow_drop_down, semanticLabel: 'Drop down arrow'),
-          ],
+  Widget build(BuildContext context) {
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    return _MenuOptions<T>(
+      options: options,
+      onSelected: onSelected,
+      builder: (context, toggle) => InkWell(
+        onTap: toggle,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
+            children: [
+              Text(label, style: context.composeBody()),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: valueChild ??
+                      Text(
+                        value,
+                        style: context.composeBody(fontSize: 14, color: muted),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                ),
+              ),
+              const SizedBox(width: 2),
+              Icon(Icons.arrow_drop_down, color: muted, semanticLabel: 'Drop down arrow'),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class HebrewFontLabel extends StatelessWidget {
@@ -159,7 +200,7 @@ class ConditionOverrideRow<T> extends StatelessWidget {
       builder: (context, toggle) => InkWell(
         onTap: toggle,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Row(
             children: [
               Expanded(child: Text(label, style: context.composeBody(fontSize: 14))),
@@ -167,7 +208,7 @@ class ConditionOverrideRow<T> extends StatelessWidget {
                 value,
                 style: context.composeBody(fontSize: 14, color: highlighted ? scheme.primary : scheme.onSurfaceVariant),
               ),
-              const Icon(Icons.arrow_drop_down, semanticLabel: 'Drop down arrow'),
+              Icon(Icons.arrow_drop_down, color: scheme.onSurfaceVariant, semanticLabel: 'Drop down arrow'),
             ],
           ),
         ),
@@ -177,46 +218,90 @@ class ConditionOverrideRow<T> extends StatelessWidget {
 }
 
 class PreferenceSwitchRow extends StatelessWidget {
-  const PreferenceSwitchRow({super.key, required this.label, required this.value, required this.onChanged});
+  const PreferenceSwitchRow({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    this.subtitle,
+  });
 
   final String label;
+  final String? subtitle;
   final bool value;
   final ValueChanged<bool> onChanged;
 
   @override
-  Widget build(BuildContext context) => InkWell(
-        onTap: () => onChanged(!value),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(
-            children: [
-              Expanded(child: Text(label, style: context.composeBody())),
-              Switch(value: value, onChanged: onChanged, padding: const EdgeInsets.symmetric(vertical: 8)),
-            ],
-          ),
+  Widget build(BuildContext context) {
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    return InkWell(
+      onTap: () => onChanged(!value),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label, style: context.composeBody()),
+                  if (subtitle != null)
+                    Text(subtitle!, style: context.composeBody(fontSize: 12, color: muted)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Switch(value: value, onChanged: onChanged),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 class PreferenceLinkRow extends StatelessWidget {
-  const PreferenceLinkRow({super.key, required this.label, required this.onTap});
+  const PreferenceLinkRow({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.trailing,
+    this.highlighted = false,
+  });
 
   final String label;
+  final String? trailing;
+  final bool highlighted;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Row(
-        children: [
-          Expanded(child: Text(label, style: context.composeBody())),
-          const Icon(Icons.chevron_right),
-        ],
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final trailingColor = highlighted ? scheme.primary : scheme.onSurfaceVariant;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+          children: [
+            Expanded(child: Text(label, style: context.composeBody())),
+            if (trailing != null) ...[
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  trailing!,
+                  style: context.composeBody(fontSize: 14, color: trailingColor),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+            const SizedBox(width: 2),
+            Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class TextSizeSlider extends StatefulWidget {
@@ -247,38 +332,38 @@ class _TextSizeSliderState extends State<TextSizeSlider> {
     final shown = (_dragging ?? widget.value).clamp(widget.min, widget.max);
     final font = widget.hebrewFont;
     final scheme = Theme.of(context).colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Slider(
-                value: shown,
-                min: widget.min,
-                max: widget.max,
-                divisions: (widget.max - widget.min).round(),
-                onChanged: (value) => setState(() => _dragging = value),
-                onChangeEnd: (value) {
-                  setState(() => _dragging = null);
-                  widget.onChanged(value.roundToDouble());
-                },
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Text('Text size', style: context.composeBody()),
+              const Spacer(),
+              Text(
+                '${shown.round()} sp',
+                style: context.composeBody(fontSize: 14, color: scheme.onSurfaceVariant),
               ),
-            ),
-            SizedBox(
-              width: 48,
-              child: Text('${shown.round()} sp', textAlign: TextAlign.end, style: context.composeBody(fontSize: 14)),
-            ),
-          ],
-        ),
-        if (font != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 4, bottom: 8),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ],
+          ),
+          Slider(
+            value: shown,
+            min: widget.min,
+            max: widget.max,
+            divisions: (widget.max - widget.min).round(),
+            onChanged: (value) => setState(() => _dragging = value),
+            onChangeEnd: (value) {
+              setState(() => _dragging = null);
+              widget.onChanged(value.roundToDouble());
+            },
+          ),
+          if (font != null)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: scheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(12),
+                color: scheme.surface,
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
                 hebrewSample,
@@ -294,8 +379,8 @@ class _TextSizeSliderState extends State<TextSizeSlider> {
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

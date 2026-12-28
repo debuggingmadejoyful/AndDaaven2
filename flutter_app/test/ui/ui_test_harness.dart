@@ -1,6 +1,7 @@
 import 'package:davening/app.dart';
 import 'package:davening/data/calendar/civil_time.dart';
 import 'package:davening/data/calendar/location_repository.dart';
+import 'package:davening/data/changelog/changelog.dart';
 import 'package:davening/data/preferences/preferences_repository.dart';
 import 'package:davening/data/providers.dart';
 import 'package:davening/data/tefilla/tefilla_repository.dart';
@@ -69,7 +70,11 @@ Widget fakeTefillaScreen(TefillaType type) => Scaffold(
     );
 
 Future<PreferencesRepository> preferencesWith(Map<String, Object> values) async {
-  SharedPreferences.setMockInitialValues(values);
+  final defaults = <String, Object>{
+    if (values['onboarding_done'] == true && !values.containsKey(PreferenceKeys.lastSeenChangelogVersion))
+      PreferenceKeys.lastSeenChangelogVersion: currentChangelogVersion,
+  };
+  SharedPreferences.setMockInitialValues({...defaults, ...values});
   return PreferencesRepository.load();
 }
 

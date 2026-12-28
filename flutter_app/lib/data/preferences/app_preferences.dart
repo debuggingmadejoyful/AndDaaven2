@@ -27,6 +27,7 @@ class AppPreferences {
     this.timeFormat = TimeFormatMode.system,
     this.showHomeZmanim = true,
     this.homeZmanim = Zman.defaultHomeZmanim,
+    this.lastSeenChangelogVersion = 0,
   });
 
   static const double defaultTextSize = 16;
@@ -52,6 +53,7 @@ class AppPreferences {
   final TimeFormatMode timeFormat;
   final bool showHomeZmanim;
   final List<Zman> homeZmanim;
+  final int lastSeenChangelogVersion;
 
   CityPreset? get manualCity => CityPreset.fromId(manualCityId);
 
@@ -84,6 +86,7 @@ class AppPreferences {
     TimeFormatMode? timeFormat,
     bool? showHomeZmanim,
     List<Zman>? homeZmanim,
+    int? lastSeenChangelogVersion,
   }) =>
       AppPreferences(
         themeMode: themeMode ?? this.themeMode,
@@ -105,6 +108,7 @@ class AppPreferences {
         timeFormat: timeFormat ?? this.timeFormat,
         showHomeZmanim: showHomeZmanim ?? this.showHomeZmanim,
         homeZmanim: homeZmanim ?? this.homeZmanim,
+        lastSeenChangelogVersion: lastSeenChangelogVersion ?? this.lastSeenChangelogVersion,
       );
 
   static bool _sameZmanim(List<Zman> a, List<Zman> b) {
@@ -134,7 +138,8 @@ class AppPreferences {
       other.analyticsEnabled == analyticsEnabled &&
       other.timeFormat == timeFormat &&
       other.showHomeZmanim == showHomeZmanim &&
-      _sameZmanim(other.homeZmanim, homeZmanim);
+      _sameZmanim(other.homeZmanim, homeZmanim) &&
+      other.lastSeenChangelogVersion == lastSeenChangelogVersion;
 
   @override
   int get hashCode => Object.hash(
@@ -155,5 +160,6 @@ class AppPreferences {
         timeFormat,
         showHomeZmanim,
         Object.hashAll(homeZmanim),
+        lastSeenChangelogVersion,
       );
 }

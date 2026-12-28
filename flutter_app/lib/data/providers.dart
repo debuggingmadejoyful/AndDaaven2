@@ -141,6 +141,11 @@ class PreferencesNotifier extends Notifier<AppPreferences> {
     await _repository.setHomeZmanim(zmanim);
     state = _repository.current;
   }
+
+  Future<void> setLastSeenChangelogVersion(int version) async {
+    await _repository.setLastSeenChangelogVersion(version);
+    state = _repository.current;
+  }
 }
 
 final preferencesProvider = NotifierProvider<PreferencesNotifier, AppPreferences>(PreferencesNotifier.new);

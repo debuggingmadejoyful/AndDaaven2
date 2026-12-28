@@ -30,6 +30,7 @@ abstract final class PreferenceKeys {
   static const String timeFormat = 'time_format';
   static const String showHomeZmanim = 'show_home_zmanim';
   static const String homeZmanim = 'home_zmanim';
+  static const String lastSeenChangelogVersion = 'last_seen_changelog_version';
 }
 
 class PreferencesRepository {
@@ -72,6 +73,8 @@ class PreferencesRepository {
       timeFormat: TimeFormatMode.fromKey(preferences.getString(PreferenceKeys.timeFormat)),
       showHomeZmanim: preferences.getBool(PreferenceKeys.showHomeZmanim) ?? defaults.showHomeZmanim,
       homeZmanim: parseHomeZmanim(preferences.getString(PreferenceKeys.homeZmanim)),
+      lastSeenChangelogVersion:
+          preferences.getInt(PreferenceKeys.lastSeenChangelogVersion) ?? defaults.lastSeenChangelogVersion,
     );
   }
 
@@ -229,5 +232,10 @@ class PreferencesRepository {
     final normalized = normalizeHomeZmanim(zmanim);
     await _preferences.setString(PreferenceKeys.homeZmanim, encodeHomeZmanim(normalized));
     _emit(_current.copyWith(homeZmanim: normalized));
+  }
+
+  Future<void> setLastSeenChangelogVersion(int version) async {
+    await _preferences.setInt(PreferenceKeys.lastSeenChangelogVersion, version);
+    _emit(_current.copyWith(lastSeenChangelogVersion: version));
   }
 }

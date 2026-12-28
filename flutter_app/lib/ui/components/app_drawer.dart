@@ -65,7 +65,7 @@ class AppDrawer extends ConsumerWidget {
                 onTap: () => go(current.name == Destinations.zmanim, openZmanim),
               ),
               DrawerItem(
-                label: const Text('Preferences'),
+                label: const Text('Settings'),
                 icon: Icons.settings,
                 selected: current.name == Destinations.preferences,
                 onTap: () => go(current.name == Destinations.preferences, openPreferences),
