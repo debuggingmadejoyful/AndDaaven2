@@ -1,6 +1,6 @@
 # Store listing for Ner Tefilla - Siddur
 
-Ready-to-paste copy and graphics for Google Play Console and Apple App Store Connect. Image assets sit beside this file: `play-store-icon-512.png` (512x512 RGB), `app-store-icon-1024.png` (1024x1024 RGB), `feature-graphic-1024x500.png` (1024x500 RGB), and six framed 1080x1920 phone screenshots under `screenshots/`. The store listing icons and feature graphic are hand-coded flat vector graphics (not AI-generated).
+Ready-to-paste copy and graphics for Google Play Console and Apple App Store Connect. Image assets sit beside this file: `play-store-icon-512.png` (512x512 RGB), `app-store-icon-1024.png` (1024x1024 RGB), `feature-graphic-1024x500.png` (1024x500 RGB), six framed 1080x1920 phone screenshots under `screenshots/`, and twelve App Store screenshots under `ios-screenshots/iphone-6.9/` (1290x2796 RGB) and `ios-screenshots/ipad-13/` (2064x2752 RGB). The store listing icons and feature graphic are hand-coded flat vector graphics (not AI-generated).
 
 ## Metadata and links
 
@@ -49,18 +49,19 @@ Ready-to-paste copy and graphics for Google Play Console and Apple App Store Con
 > • Megillat Esther
 >
 > SMART DAY-DEPENDENT INSERTIONS
-> Calendar-aware liturgy highlights and reveals only what is said today, including Ya'aleh V'Yavo, Al HaNissim, Mashiv HaRuach and V'Ten Tal U'Matar, Tachanun, Hallel, fast-day additions, and the daily Sefirat HaOmer count. Recently switched seasonal rain prayers appear in bold, and you can override any insertion or switch Smart insertions off in Preferences.
+> Calendar-aware rules highlight and reveal only what is said today, including Ya'aleh V'Yavo, Al HaNissim, Mashiv HaRuach and V'Ten Tal U'Matar, Tachanun, Hallel, fast-day additions, and the daily Sefirat HaOmer count. Recently switched seasonal rain prayers appear in bold, and you can override any insertion or switch Smart insertions off in Settings.
 >
 > OFFLINE ZMANIM AND HEBREW CALENDAR
 > • Sunset-rolled Hebrew date and weekly parasha
-> • Full daily zmanim table (Alos, Misheyakir, Sunrise, Shema MGA and GRA, Tefilla GRA, Chatzos, Mincha Gedola and Ketana, Plag, Sunset, Tzeis, and Tzeis 72 min)
+> • Full daily zmanim table (Alos, Misheyakir, Sunrise, Shema MGA and GRA, Tefilla MGA and GRA, Chatzos, Mincha Gedola and Ketana, Plag, Sunset, Tzeis, and Tzeis 72 min)
+> • Customizable quick zmanim card on the home screen
 > • 51 built-in cities worldwide or optional coarse device location calculated on-device
-> • Auto, Israel, or Diaspora liturgy mode
+> • Automatic, Israel, or Diaspora rules
 >
 > BUILT FOR READING
 > • Four bundled Hebrew typefaces (Shofar, Keter YG, Taamey D, Taamey David CLM) plus system font
 > • Pinch-to-zoom text sizing and section-jump drawer
-> • Optional halachic instructions (long-press any paragraph to reveal its note when hidden)
+> • Optional halachic instructions in English or Hebrew (long-press any paragraph to reveal its note when hidden)
 > • Light, dark, and system themes, plus keep-screen-on while praying
 >
 > 100% free with no ads and no accounts. Privacy policy: https://nertefilla.debuggingmadejoyful.tech/privacy/
@@ -71,17 +72,17 @@ Ready-to-paste copy and graphics for Google Play Console and Apple App Store Con
 - **Ads:** No, the app contains no ads.
 - **Target audience:** 13 and over. Not designed for children.
 - **Content rating:** Everyone (Google Play) / 4+ (Apple App Store). No violence, sexual content, profanity, user-generated content, or purchases.
-- **Trader status (EU):** Trader.
+- **Trader status (EU):** Trader on Google Play (Debugging Made Joyful organisation account). Non-trader on Apple App Store (Individual enrollment, free non-commercial app).
 - **Advertising ID (Google Play):** No. The Android manifest explicitly removes `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, and `ACCESS_ADSERVICES_ATTRIBUTION`.
 - **Export compliance (App Store Connect):** `ITSAppUsesNonExemptEncryption` is `false`.
 - **Government app / Financial features / Health / News app:** No.
 
 ## Google Play Data safety
 
-- **Does your app collect or share any of the required user data types?** Yes (optional anonymous diagnostics via Firebase, enabled by default and switchable off under Preferences, *Help improve Ner Tefilla*).
+- **Does your app collect or share any of the required user data types?** Yes (optional anonymous diagnostics via Firebase, enabled by default and switchable off under Settings, *Help improve Ner Tefilla*).
 - **Is all of the user data collected by your app encrypted in transit?** Yes.
 - **Which methods of account creation does your app support?** None.
-- **Do you provide a way for users to request that their data is deleted?** Yes, users can turn off *Help improve Ner Tefilla* in Preferences and contact privacy@debuggingmadejoyful.tech.
+- **Do you provide a way for users to request that their data is deleted?** Yes, users can turn off *Help improve Ner Tefilla* in Settings and contact privacy@debuggingmadejoyful.tech.
 
 | Category | Data type | Collected | Shared | Required or optional | Purposes | Source |
 |---|---|---|---|---|---|---|
