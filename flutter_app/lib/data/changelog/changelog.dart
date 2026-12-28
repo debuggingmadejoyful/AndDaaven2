@@ -12,6 +12,15 @@ class ChangelogRelease {
 
 const List<ChangelogRelease> changelogReleases = [
   ChangelogRelease(
+    buildNumber: 7,
+    version: '1.0.2',
+    changes: [
+      'Shorter, cleaner instructions with tap-to-expand full notes when you want the extra detail',
+      'Background commentary tucked behind the long-press peek bar so the page stays uncluttered',
+      'Clearer subheadings inside prayers and consistent Hebrew terms in English instructions',
+    ],
+  ),
+  ChangelogRelease(
     buildNumber: 4,
     version: '1.0.1',
     changes: [

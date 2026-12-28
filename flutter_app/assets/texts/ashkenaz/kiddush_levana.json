@@ -11,6 +11,8 @@
         {
           "he": "אין לקדש החדש אלא בלילה בעת שהלבנה זורחת ונהנין מאורה (אגור). צריך שלא יהיה מסך מבדיל בינו לבין הלבנה. והוא הדין אם נתכסה בעבים. אבל אם נתכסה בעב דק וקלוש מברך. ואם התחיל לברך ונתכסה גומר הברכה.",
           "en": "This prayer is customarily recited in the open air, in clear sight of the moon, seven days after the birth of the new moon.",
+          "shortHe": "אומרים בלילה תחת כיפת השמים כשרואים את הלבנה.",
+          "shortEn": "Recited outdoors at night in clear sight of the moon.",
           "instruction": true
         },
         {
@@ -78,7 +80,7 @@
         },
         {
           "he": "אומרים עלינו לשבח וקדיש יתום",
-          "en": "עלינו is said, see p. 000.",
+          "en": "עלינו is said.",
           "instruction": true
         }
       ]

@@ -16,7 +16,7 @@ TYPES = ("SHACHARIT", "MINCHA", "MAARIV", "BERACHOT", "KIDDUSH_LEVANA", "CHANUKK
 FILE_KEYS = {"type", "nusach", "source", "translationSource", "sections"}
 FILE_REQUIRED = {"type", "nusach", "source", "sections"}
 SECTION_KEYS = {"title", "titleEn", "condition", "paragraphs"}
-PARAGRAPH_KEYS = {"he", "en", "condition", "instruction", "weekday", "omerDay"}
+PARAGRAPH_KEYS = {"he", "en", "shortHe", "shortEn", "condition", "instruction", "hidden", "heading", "weekday", "omerDay"}
 TAG = re.compile(r"<[^>]*>")
 ALLOWED_TAG = re.compile(r"^<(/?)(b|i|small)>$|^<br>$")
 ENTITY = re.compile(r"&(#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);")
@@ -148,6 +148,30 @@ def check_file(path, relative, expected_type, expected_nusach, problems):
                     problems.add(spot, "instruction must be true when present")
                 else:
                     stats["instructions"] += 1
+            if "hidden" in paragraph:
+                if paragraph["hidden"] is not True:
+                    problems.add(spot, "hidden must be true when present")
+                if paragraph.get("instruction") is not True:
+                    problems.add(spot, "hidden is only valid on instruction paragraphs")
+                if "shortHe" in paragraph or "shortEn" in paragraph:
+                    problems.add(spot, "hidden cannot be combined with shortHe or shortEn")
+            if "heading" in paragraph:
+                if paragraph["heading"] is not True:
+                    problems.add(spot, "heading must be true when present")
+                if paragraph.get("instruction") is True:
+                    problems.add(spot, "heading cannot be combined with instruction")
+            if "shortHe" in paragraph:
+                if paragraph.get("instruction") is not True:
+                    problems.add(spot, "shortHe is only valid on instruction paragraphs")
+                if not isinstance(paragraph["shortHe"], str) or not check_markup(paragraph["shortHe"], spot + " shortHe", problems).strip():
+                    problems.add(spot, "shortHe present but empty")
+            if "shortEn" in paragraph:
+                if paragraph.get("instruction") is not True:
+                    problems.add(spot, "shortEn is only valid on instruction paragraphs")
+                if "en" not in paragraph:
+                    problems.add(spot, "shortEn requires en")
+                if not isinstance(paragraph["shortEn"], str) or not check_markup(paragraph["shortEn"], spot + " shortEn", problems).strip():
+                    problems.add(spot, "shortEn present but empty")
             check_condition(paragraph.get("condition"), spot, problems)
             if "condition" in paragraph and paragraph["condition"] is None:
                 problems.add(spot, "condition is null; omit the key instead")

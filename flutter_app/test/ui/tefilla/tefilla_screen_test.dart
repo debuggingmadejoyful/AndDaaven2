@@ -857,4 +857,246 @@ void main() {
     expect(find.descendant(of: revealedParagraph, matching: find.byType(Positioned)), findsNothing);
     expect(find.byType(BookGlyph), findsOneWidget);
   });
+
+  testWidgets('concise instructions expand and collapse inline in English-only mode', (tester) async {
+    const withShort = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        TefillaSection(
+          title: 'עלינו',
+          paragraphs: [
+            TefillaParagraph(
+              he: 'הוראה ארוכה בעברית עם הרבה פרטים',
+              en: 'Very long English instruction explaining the full custom in detail.',
+              shortHe: 'הוראה קצרה',
+              shortEn: 'Stand for Aleinu.',
+              instruction: true,
+            ),
+            TefillaParagraph(
+              he: 'הוראה רגילה',
+              en: 'Plain short instruction',
+              instruction: true,
+            ),
+            TefillaParagraph(he: 'עלינו לשבח', en: 'It is our duty'),
+          ],
+        ),
+      ],
+    );
+    await pumpScreen(tester, tefilla: withShort);
+    expect(find.text('Stand for Aleinu.'), findsOneWidget);
+    expect(find.text('Very long English instruction explaining the full custom in detail.'), findsNothing);
+    expect(find.text('Plain short instruction'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_more), findsOneWidget);
+    expect(find.byIcon(Icons.expand_less), findsNothing);
+
+    await tester.tap(find.text('Stand for Aleinu.'));
+    await tester.pumpAndSettle();
+    expect(find.text('Very long English instruction explaining the full custom in detail.'), findsOneWidget);
+    expect(find.text('Stand for Aleinu.'), findsNothing);
+    expect(find.byIcon(Icons.expand_less), findsOneWidget);
+
+    await tester.tap(find.text('Very long English instruction explaining the full custom in detail.'));
+    await tester.pumpAndSettle();
+    expect(find.text('Stand for Aleinu.'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_more), findsOneWidget);
+  });
+
+  testWidgets('expandable indicator only appears when the active language has a short version', (tester) async {
+    const heOnlyShort = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        TefillaSection(
+          title: 'ברכת המזון',
+          paragraphs: [
+            TefillaParagraph(
+              he: 'הוראה ארוכה מאוד בעברית בלבד',
+              en: 'Third blessing',
+              shortHe: 'ברכה שלישית',
+              instruction: true,
+            ),
+            TefillaParagraph(he: 'רחם נא', en: 'Have mercy'),
+          ],
+        ),
+      ],
+    );
+    await pumpScreen(
+      tester,
+      tefilla: heOnlyShort,
+      preferences: {
+        PreferenceKeys.showTranslation: false,
+        PreferenceKeys.showInstructionsInEnglish: true,
+      },
+    );
+    expect(find.text('Third blessing'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_more), findsNothing);
+
+    await pumpScreen(
+      tester,
+      tefilla: heOnlyShort,
+      preferences: {
+        PreferenceKeys.showTranslation: false,
+        PreferenceKeys.showInstructionsInEnglish: false,
+      },
+    );
+    expect(find.text('ברכה שלישית'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_more), findsOneWidget);
+    await tester.tap(find.text('ברכה שלישית'));
+    await tester.pumpAndSettle();
+    expect(find.text('הוראה ארוכה מאוד בעברית בלבד'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_less), findsOneWidget);
+    await tester.tap(find.text('הוראה ארוכה מאוד בעברית בלבד'));
+    await tester.pumpAndSettle();
+    expect(find.text('ברכה שלישית'), findsOneWidget);
+
+    await pumpScreen(
+      tester,
+      tefilla: heOnlyShort,
+      preferences: {PreferenceKeys.showTranslation: true},
+    );
+    expect(find.text('ברכה שלישית'), findsOneWidget);
+    expect(find.text('Third blessing'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_more), findsOneWidget);
+    await tester.tap(find.text('ברכה שלישית'));
+    await tester.pumpAndSettle();
+    expect(find.text('הוראה ארוכה מאוד בעברית בלבד'), findsOneWidget);
+    expect(find.text('Third blessing'), findsOneWidget);
+  });
+
+  testWidgets('peeked hidden instructions can still expand inline on tap', (tester) async {
+    const withShort = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        TefillaSection(
+          title: 'שמע',
+          paragraphs: [
+            TefillaParagraph(
+              he: 'הוראה ארוכה',
+              en: 'Full detailed instruction',
+              shortHe: 'קצר',
+              shortEn: 'Short cue',
+              instruction: true,
+            ),
+            TefillaParagraph(he: 'שמע ישראל', en: 'Hear O Israel'),
+          ],
+        ),
+      ],
+    );
+    await pumpScreen(
+      tester,
+      tefilla: withShort,
+      preferences: {PreferenceKeys.showInstructions: false},
+    );
+    await tester.longPress(find.text('שמע ישראל'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show instructions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Short cue'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_more), findsOneWidget);
+
+    await tester.tap(find.text('Short cue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Full detailed instruction'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_less), findsOneWidget);
+  });
+
+  testWidgets('hidden instructions stay behind the peek bar when Show instructions is on', (tester) async {
+    const withHidden = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        TefillaSection(
+          title: 'למנצח',
+          paragraphs: [
+            TefillaParagraph(
+              he: 'הוראה רגילה',
+              en: 'Visible instruction',
+              instruction: true,
+            ),
+            TefillaParagraph(
+              he: 'הערה ארוכה מוסתרת',
+              en: 'Background commentary hidden by default',
+              instruction: true,
+              hidden: true,
+            ),
+            TefillaParagraph(he: 'למנצח מזמור לדוד', en: 'For the conductor'),
+          ],
+        ),
+        TefillaSection(
+          title: 'מוסתר בלבד',
+          paragraphs: [
+            TefillaParagraph(he: 'רק הערה מוסתרת', instruction: true, hidden: true),
+          ],
+        ),
+      ],
+    );
+    await pumpScreen(tester, tefilla: withHidden);
+    expect(find.text('Visible instruction'), findsOneWidget);
+    expect(find.text('Background commentary hidden by default'), findsNothing);
+    expect(find.text('מוסתר בלבד'), findsNothing);
+
+    final paragraphView = find.ancestor(
+      of: find.text('למנצח מזמור לדוד'),
+      matching: find.byType(TefillaParagraphView),
+    );
+    expect(find.descendant(of: paragraphView, matching: find.byType(Positioned)), findsOneWidget);
+
+    await tester.longPress(find.text('למנצח מזמור לדוד'));
+    await tester.pumpAndSettle();
+    expect(find.text('Show hidden instructions'), findsOneWidget);
+    await tester.tap(find.text('Show hidden instructions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Background commentary hidden by default'), findsOneWidget);
+    expect(find.descendant(of: paragraphView, matching: find.byType(Positioned)), findsNothing);
+
+    await tester.longPress(find.text('למנצח מזמור לדוד'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hide hidden instructions'), findsOneWidget);
+    await tester.tap(find.text('Hide hidden instructions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Background commentary hidden by default'), findsNothing);
+    expect(find.descendant(of: paragraphView, matching: find.byType(Positioned)), findsOneWidget);
+  });
+
+  testWidgets('heading paragraphs stay visible when Show instructions is off and style as headings', (tester) async {
+    const withHeading = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        TefillaSection(
+          title: 'שש זכירות',
+          paragraphs: [
+            TefillaParagraph(he: 'זכירת יציאת מצרים', en: 'The Exodus', heading: true),
+            TefillaParagraph(he: 'למען תזכור את יום צאתך', en: 'So that you remember'),
+          ],
+        ),
+      ],
+    );
+    await pumpScreen(
+      tester,
+      tefilla: withHeading,
+      preferences: {
+        PreferenceKeys.showInstructions: false,
+        PreferenceKeys.showTranslation: false,
+      },
+    );
+    expect(find.text('זכירת יציאת מצרים'), findsOneWidget);
+    expect(find.text('The Exodus'), findsNothing);
+    final headingStyle = richTextContaining(tester, 'זכירת יציאת מצרים').textSpan!.style!;
+    expect(headingStyle.color, AppTheme.light.colorScheme.primary);
+    expect(headingStyle.fontWeight, FontWeight.w600);
+
+    await pumpScreen(
+      tester,
+      tefilla: withHeading,
+      preferences: {
+        PreferenceKeys.showInstructions: false,
+        PreferenceKeys.showTranslation: true,
+      },
+    );
+    expect(find.text('זכירת יציאת מצרים'), findsOneWidget);
+    expect(find.text('The Exodus'), findsOneWidget);
+  });
 }

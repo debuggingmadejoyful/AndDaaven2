@@ -6,19 +6,29 @@ class TefillaParagraph {
   const TefillaParagraph({
     required this.he,
     this.en,
+    this.shortHe,
+    this.shortEn,
     this.condition,
     this.instruction = false,
+    this.hidden = false,
+    this.heading = false,
     this.weekday,
     this.omerDay,
   });
 
   factory TefillaParagraph.fromJson(Map<String, dynamic> json) {
     final en = json['en'] as String?;
+    final shortHe = json['shortHe'] as String?;
+    final shortEn = json['shortEn'] as String?;
     return TefillaParagraph(
       he: json['he'] as String? ?? '',
       en: en == null || en.isEmpty ? null : en,
+      shortHe: shortHe == null || shortHe.isEmpty ? null : shortHe,
+      shortEn: shortEn == null || shortEn.isEmpty ? null : shortEn,
       condition: TefillaCondition.fromKey(json['condition'] as String?),
       instruction: json['instruction'] as bool? ?? false,
+      hidden: json['hidden'] as bool? ?? false,
+      heading: json['heading'] as bool? ?? false,
       weekday: json['weekday'] as int?,
       omerDay: json['omerDay'] as int?,
     );
@@ -26,8 +36,12 @@ class TefillaParagraph {
 
   final String he;
   final String? en;
+  final String? shortHe;
+  final String? shortEn;
   final TefillaCondition? condition;
   final bool instruction;
+  final bool hidden;
+  final bool heading;
   final int? weekday;
   final int? omerDay;
 }

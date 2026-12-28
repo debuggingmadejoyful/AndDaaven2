@@ -38,12 +38,32 @@ class VisibleParagraph {
     return stripped.isEmpty ? null : stripped;
   }
 
+  bool get isHeading => paragraph.heading;
+
   bool get hasInlineInstructions =>
       containsInlineInstructions(paragraph.he) || containsInlineInstructions(paragraph.en ?? '');
 
   bool get hasAttachedInstructions => instructionsBefore.isNotEmpty || instructionsAfter.isNotEmpty;
 
+  bool get hasHiddenInstructions =>
+      instructionsBefore.any((instruction) => instruction.hidden) ||
+      instructionsAfter.any((instruction) => instruction.hidden);
+
   bool get hasInstructions => hasAttachedInstructions || hasInlineInstructions;
+
+  List<TefillaParagraph> visibleInstructionsBefore({required bool includeHidden}) => includeHidden
+      ? instructionsBefore
+      : [
+          for (final instruction in instructionsBefore)
+            if (!instruction.hidden) instruction,
+        ];
+
+  List<TefillaParagraph> visibleInstructionsAfter({required bool includeHidden}) => includeHidden
+      ? instructionsAfter
+      : [
+          for (final instruction in instructionsAfter)
+            if (!instruction.hidden) instruction,
+        ];
 }
 
 class VisibleSection {

@@ -107,7 +107,7 @@
         },
         {
           "he": "בשעה שמניח אותו על ראשו להתעטף בו, יאמר:",
-          "en": "<i>Cover your head with the </i>tallis<i> and say:</i>",
+          "en": "<i>Cover your head with the </i>טלית<i> and say:</i>",
           "instruction": true
         },
         {
@@ -129,7 +129,7 @@
         },
         {
           "he": "יניח התפילין של יד על קיבורת ידו, וקודם שיהדק יברך:",
-          "en": "Place the “tefillin of the arm” on the muscle of your left arm, and before tightening it, say:",
+          "en": "Place the “תפילין of the arm” on the muscle of your left arm, and before tightening it, say:",
           "instruction": true
         },
         {
@@ -138,7 +138,7 @@
         },
         {
           "he": "ויכרוך שבע כריכות סביב זרועו, ואחר כך יניח של ראש בגובה ראשו כנגד בין עיניו, וקודם שמהדקן יברך:",
-          "en": "Wrap the strap around your arm 7 times and then place the “tefillin of the head” on your head above the region between your eyes, and say:",
+          "en": "Wrap the strap around your arm 7 times and then place the “תפילין of the head” on your head above the region between your eyes, and say:",
           "instruction": true
         },
         {
@@ -147,7 +147,7 @@
         },
         {
           "he": "ואחר שיהדק הרצועה על ראשו יאמר:",
-          "en": "With the “tefillin of the head” in place, say:",
+          "en": "With the “תפילין of the head” in place, say:",
           "instruction": true
         },
         {
@@ -169,7 +169,7 @@
         },
         {
           "he": "אחר שיניח תפילין יאמר פרשיות 'קדש' 'והיה כי יביאך' כדי להשלים ד' פרשיות בכל יום:",
-          "en": "The following chapters, found in Exodus 13:1-16, are recited while wearing the tefillin, since they make direct reference to the mitzvah of tefillin.",
+          "en": "The following chapters, found in Exodus 13:1-16, are recited while wearing the תפילין, since they make direct reference to the מצוה of תפילין.",
           "instruction": true
         },
         {
@@ -244,13 +244,15 @@
       "paragraphs": [
         {
           "he": "פיוט המיוסד על שלושה עשר עקרי האמונה. מיוחס לר' דניאל בן יהודה הרומי",
-          "en": "This hymn, written by Daniel ben Yehuda, who was a Dayan in Rome about 1300, is based on Maimonides’ 13 principles of Judaism. According to Maimonides, failure to believe in a single one of these principles places one outside the pale of Judaism.",
-          "instruction": true
+          "en": "This hymn, written by Daniel ben Yehuda, who was a דיין in Rome about 1300, is based on Maimonides’ 13 principles of Judaism. According to Maimonides, failure to believe in a single one of these principles places one outside the pale of Judaism.",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "מציאות השם",
           "en": "<b>1) <i>the existence of God</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>יִגְדַּל</b> אֱלֹהִים חַי וְיִשְׁתַּבַּח, נִמְצָא וְאֵין עֵת אֶל מְצִיאוּתוֹ:",
@@ -259,7 +261,8 @@
         {
           "he": "אחדות השם",
           "en": "<b>2) <i>God is One</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "אֶחָד וְאֵין יָחִיד כְּיִחוּדוֹ, נֶעְלָם וְגַם אֵין סוֹף לְאַחְדּוּתוֹ:",
@@ -268,7 +271,8 @@
         {
           "he": "שאינו גוף",
           "en": "<b>3) <i>God is incorporeal</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "אֵין לוֹ דְמוּת הַגּוּף וְאֵינוֹ גוּף, לֹא נַעֲרֹךְ אֵלָיו קְדֻשָּׁתוֹ:",
@@ -277,7 +281,8 @@
         {
           "he": "קדמות השם",
           "en": "<b>4) <i>God is Eternal</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "קַדְמוֹן לְכָל־דָּבָר אֲשֶׁר נִבְרָא, רִאשׁוֹן וְאֵין רֵאשִׁית לְרֵאשִׁיתוֹ:",
@@ -286,7 +291,8 @@
         {
           "he": "שרק אותו ראוי לעבוד",
           "en": "<b>5) <i>God alone must be worshipped</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "הִנּוֹ אֲדוֹן עוֹלָם לְכָל־נוֹצָר, יוֹרֶה גְדֻלָּתוֹ וּמַלְכוּתוֹ:",
@@ -295,7 +301,8 @@
         {
           "he": "נבואה",
           "en": "<b>6) <i>Truth of Divine Prophecy</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "שֶֽׁפַע נְבוּאָתוֹ נְתָנוֹ, אֶל אַנְשֵׁי סְגֻלָּתוֹ וְתִפְאַרְתּוֹ:",
@@ -304,7 +311,8 @@
         {
           "he": "נבואת משה אמיתית",
           "en": "<b>7) <i>Moses was the greatest of all prophets</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "לֹא קָם בְּיִשְׂרָאֵל כְּמשֶׁה עוֹד, נָבִיא וּמַבִּיט אֶת־תְּמוּנָתוֹ:",
@@ -313,7 +321,8 @@
         {
           "he": "תורה מן השמים",
           "en": "<b>8) <i>Divine revelation of the Torah</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "תּוֹרַת אֱמֶת נָתַן לְעַמּוֹ אֵל, עַל יַד נְבִיאוֹ נֶאֱמַן בֵּיתוֹ:",
@@ -322,7 +331,8 @@
         {
           "he": "נצחיות התורה",
           "en": "<b>9) <i>The Torah is immutable</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "לֹא יַחֲלִיף הָאֵל וְלֹא יָמִיר דָּתוֹ, לְעוֹלָמִים לְזוּלָתוֹ:",
@@ -331,7 +341,8 @@
         {
           "he": "השגחה",
           "en": "<b>10) <i>God knows the acts and thoughts of man</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "צוֹפֶה וְיוֹדֵֽעַ סְתָרֵֽינוּ, מַבִּיט לְסוֹף דָּבָר בְּקַדְמָתוֹ:",
@@ -340,7 +351,8 @@
         {
           "he": "שכר ועונש",
           "en": "<b>11) <i>Divine reward and punishment</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "גּוֹמֵל לְאִישׁ חֶֽסֶד כְּמִפְעָלוֹ, נוֹתֵן לְרָשָׁע רָע כְּרִשְׁעָתוֹ:",
@@ -349,7 +361,8 @@
         {
           "he": "ביאת המשיח",
           "en": "<b>12) <i>Belief in the coming of the Messiah</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "יִשְׁלַח לְקֵץ הַיָּמִין מְשִׁיחֵֽנוּ, לִפְדּוֹת מְחַכֵּי קֵץ יְשׁוּעָתוֹ:",
@@ -358,7 +371,8 @@
         {
           "he": "תחיית המתים",
           "en": "<b>13) <i>Divine resurrection of the dead</i></b>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "מֵתִים יְחַיֶּה אֵל בְּרֹב חַסְדּוֹ, בָּרוּךְ עֲדֵי עַד שֵׁם תְּהִלָּתוֹ:",
@@ -516,7 +530,8 @@
         {
           "he": "אמרו חכמים (מנחות קי.): מאי דכתיב זאת תורת החטאת וזאת תורת האשם. כל העוסק בתורת חטאת כאילו הקריב חטאת וכל העוסק בתורת אשם כאילו הקריב אשם. ולכן אין די באמירת הפסוקים לבד אלא יתבונן בטעמי הקרבנות ובדיניהם כפי השגתו.",
           "en": "<i>The Talmud (Maseches Menachos 110a) states: Rabbi Isaac asked, “Why does it say (Leviticus 6:18; 7:1) This is the </i>law<i> of the sin-offering, this is the </i>law<i> of the guilt-offering? To teach us that when one </i>studies<i> the </i>law<i> of the sin-offering, it is considered as though he had actually brought it on the Altar, and when one </i>studies<i> the </i>law<i> of the guilt-offering, it is as though he actually brought it on the Altar.” Rather than merely recite the following portions, study them and attempt to learn about the laws and significance of the various sacrifices.</i>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>וַיְדַבֵּר</b> יְהֹוָה אֶל־משֶׁה לֵּאמֹר: וְעָשִֽׂיתָ כִּיּוֹר נְחֽשֶׁת וְכַנּוֹ נְחֽשֶׁת לְרָחְצָה וְנָתַתָּ אֹתוֹ בֵּין־אֹֽהֶל מוֹעֵד וּבֵין הַמִּזְבֵּֽחַ וְנָתַתָּ שָֽׁמָּה מָֽיִם: וְרָחֲצוּ אַהֲרֹן וּבָנָיו מִמֶּֽנּוּ אֶת־יְדֵיהֶם וְאֶת־רַגְלֵיהֶם: בְּבֹאָם אֶל־אֹֽהֶל מוֹעֵד יִרְחֲצוּ־מַֽיִם וְלֹא יָמֻֽתוּ אוֹ בְגִשְׁתָּם אֶל־הַמִּזְבֵּֽחַ לְשָׁרֵת לְהַקְטִיר אִשֶּׁה לַיהוָֹה: וְרָחֲצוּ יְדֵיהֶם וְרַגְלֵיהֶם וְלֹא יָמֻֽתוּ וְהָיְ֒תָה לָהֶם חָק־עוֹלָם לוֹ וּלְזַרְעוֹ לְדֹרֹתָם:",
@@ -531,7 +546,8 @@
         {
           "he": "תרומת הדשן קודמת לכל עבודות לפיכך יאמר פרשת תרומת הדשן קודם פרשת התמיד. ואומרה אף שלא האיר היום.",
           "en": "The following Scripture section describes the removal of the ashes which had accumulated on the Altar from the daily burnt-offering of the previous afternoon. This removal was performed prior to the daily morning burnt-offering. The passage below also describes the ritual of maintaining the wood pyres which were always burning on the Altar.",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>וַיְדַבֵּר</b> יְהֹוָה אֶל־משֶׁה לֵּאמֹר: צַו אֶת־אַהֲרֹן וְאֶת־בָּנָיו לֵאמֹר זֹאת תּוֹרַת הָעֹלָה הִוא הָעֹלָה עַל מוֹקְ֒דָה עַל־הַמִּזְבֵּֽחַ כָּל־הַלַּֽיְלָה עַד־הַבֹּֽקֶר וְאֵשׁ הַמִּזְבֵּֽחַ תּוּקַד בּוֹ: וְלָבַשׁ הַכֹּהֵן מִדּוֹ בַד וּמִכְנְ֒סֵי־בַד יִלְבַּשׁ עַל־בְּשָׂרוֹ וְהֵרִים אֶת־הַדֶּֽשֶׁן אֲשֶׁר תֹּאכַל הָאֵשׁ אֶת הָעֹלָה עַל־הַמִּזְבֵּֽחַ וְשָׂמוֹ אֵֽצֶל הַמִּזְבֵּֽחַ: וּפָשַׁט אֶת־בְּגָדָיו וְלָבַשׁ בְּגָדִים אֲחֵרִים וְהוֹצִיא אֶת־הַדֶּֽשֶׁן אֶל־מִחוּץ לַמַּחֲנֶה אֶל־מָקוֹם טָהוֹר: וְהָאֵשׁ עַל־הַמִּזְבֵּֽחַ תּֽוּקַד־בּוֹ לֹא תִכְבֶּה וּבִעֵר עָלֶֽיהָ הַכֹּהֵן עֵצִים בַּבֹּֽקֶר בַּבֹּֽקֶר וְעָרַךְ עָלֶֽיהָ הָעֹלָה וְהִקְטִיר עָלֶֽיהָ חֶלְבֵי הַשְּׁ֒לָמִים: אֵשׁ תָּמִיד תּוּקַד עַל־הַמִּזְבֵּֽחַ לֹא תִכְבֶּה:",
@@ -539,8 +555,9 @@
         },
         {
           "he": "אומרים פרשת התמיד. ואם אי אפשר לאומרה בצבור יכול לאומרה בביתו ולחזור לקרותה עם הצבור. ויכוין בפעם השנייה כקורא בתורה (טור). יש מי שמצריך לעמוד בשעת אמירת הקרבנות, דהקרבת קרבן אינו אלא בעמידה (מגן אברהם).",
-          "en": "<i>The </i>Tamid<i>-offerings, two daily offerings of one lamb at a time, were offered once in the morning and once in the afternoon. The former was the first public-offering brought on the Altar each day. And the latter terminated the day’s offerings. These animals were purchased from the annual half-shekel gifts of the people and were offered on behalf of the entire Jewish People. Before reading this passage we offer a brief prayer.</i>",
-          "instruction": true
+          "en": "<i>The </i>תמיד<i>-offerings, two daily offerings of one lamb at a time, were offered once in the morning and once in the afternoon. The former was the first public-offering brought on the Altar each day. And the latter terminated the day’s offerings. These animals were purchased from the annual half-shekel gifts of the people and were offered on behalf of the entire Jewish People. Before reading this passage we offer a brief prayer.</i>",
+          "instruction": true,
+          "hidden": true
         }
       ]
     },
@@ -550,7 +567,7 @@
       "paragraphs": [
         {
           "he": "יש שאין אומרים 'יהי רצון' בשבת ויום טוב",
-          "en": "Some do not say the following prayer on Sabbath and Yom Tov.",
+          "en": "Some do not say the following prayer on שבת and יום טוב.",
           "instruction": true
         },
         {
@@ -631,7 +648,7 @@
         },
         {
           "he": "בראש חודש מוסיפים:",
-          "en": "On Rosh Chodesh add:",
+          "en": "On ראש חודש add:",
           "condition": "ROSH_CHODESH",
           "instruction": true
         },
@@ -649,7 +666,8 @@
         {
           "he": "קבעו לשנות אחר פרשת התמיד פרק איזהו מקומן וברייתא דרבי ישמעאל כדי שיזכה כל אדם ללמוד בכל יום מקרא משנה וגמרא. דברייתא דרבי ישמעאל הוי במקום גמרא, שהמדרש כגמרא (שו\"ע או\"ח נ, א).",
           "en": "<i>The following sequence of Mishnayos and the selection from </i>Sifra<i> “Rabbi Yishmael Says,” were inserted after the Scriptural selections dealing with daily-offerings in order to give every Jew the opportunity to study/recite daily, the minimum of selections from Scripture, Mishnah, and Talmud. Even though </i>Sifra<i> is not actually a Talmudic tractate, it is a Tanaitic expansion of Mishnah. (See Shulchan Aruch, Orach Chaim 50:1).</i>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<small>משנה</small> א <b>אֵיזֶהוּ מְקוֹמָן</b> שֶׁל זְבָחִים קָדְשֵׁי קָדָשִׁים שְׁחִיטָתָן בַּצָּפוֹן פָּר וְשָׂעִיר שֶׁל יוֹם הַכִּפּוּרִים שְׁחִיטָתָן בַּצָּפוֹן וְקִבּוּל דָּמָן בִּכְלִי שָׁרֵת בַּצָּפוֹן וְדָמָן טָעוּן הַזָּיָה עַל בֵּין הַבַּדִּים וְעַל הַפָּרֹֽכֶת וְעַל מִזְבַּח הַזָּהָב מַתָּנָה אַחַת מֵהֶן מְעַכָּֽבֶת: שְׁיָרֵי הַדָּם הָיָה שׁוֹפֵךְ עַל יְסוֹד מַעֲרָבִי שֶׁל מִזְבֵּֽחַ הַחִיצוֹן אִם לֹא נָתַן לֹא עִכֵּב:",
@@ -753,8 +771,9 @@
       "paragraphs": [
         {
           "he": "מה שאנו אומרין הקדיש בלשון תרגום, יש אומרים מפני המלאכים שלא יתקנאו בנו שאנו משבחים שבח נאה כזה ואם יבינו המלאכים זה יקטרגו עלינו, על כן אומרים אותו בלשון שלא יבינו, שאינן מכירין ארמית. ויש מפרשים הטעם לפי שהיו רגילין לומר אותו אחר הדרשה והיו שם עמי הארץ שאינן מכירין אלא ארמית שהוא לשונם לכן נהגו לאומרו בלשון שהכל מבינין בו (ע\"פ טור או\"ח נו)",
-          "en": "Kaddish is not the name generally given to this prayer in the Talmud. It is referred to there as “May His great Name...”, because the congregational response beginning with these words is the heart of this prayer. Only in one minor tractate, (Maseches Soferim 16, 19, and 21) is it referred to as Kaddish. Composed primarily in Aramaic, the language spoken and understood by most Jews in the Second Temple period (See Tosafos to Maseches Berachos 3a), nevertheless, several Hebrew phrases, which were familiar even to the unschooled, were also incorporated in the prayer. This particular form of Kaddish d’Rabanan, is so named because of the insertion of the paragraph which begins with the words “Upon Israel and upon our Sages, etc.” This Kaddish is recited following the study of Talmud or Midrash and invokes God’s blessings on the Sages of Jewry, the transmitters of the Oral Torah.",
-          "instruction": true
+          "en": "קדיש is not the name generally given to this prayer in the Talmud. It is referred to there as “May His great Name...”, because the congregational response beginning with these words is the heart of this prayer. Only in one minor tractate, (Maseches Soferim 16, 19, and 21) is it referred to as קדיש. Composed primarily in Aramaic, the language spoken and understood by most Jews in the Second Temple period (See Tosafos to Maseches Berachos 3a), nevertheless, several Hebrew phrases, which were familiar even to the unschooled, were also incorporated in the prayer. This particular form of קדיש דרבנן, is so named because of the insertion of the paragraph which begins with the words “Upon Israel and upon our Sages, etc.” This קדיש is recited following the study of Talmud or Midrash and invokes God’s blessings on the Sages of Jewry, the transmitters of the Oral Torah.",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>יִתְגַּדַּל</b> וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא (<b>אָמֵן</b>)",
@@ -797,7 +816,8 @@
         {
           "he": "מזמור זה אמרו שלמה בשעה שהכניס הארון לבית קודש הקודשים, ולא נענה עד שהזכיר זכות דוד. ולפי שכל פסוקי דזמרה הם פסוקי דוד המלך, לפיכך הקדימו מקודם מזמור זה שבו נגלה צדקתו (ערוה\"ש נ, ד)",
           "en": "Psalm 30, once used to inaugurate the Holy Temple, is used today to inaugurate our daily prayers, for the synagogue is a “Holy Temple in miniature” and our prayers take the place of the sacrifices. It is both a prayer for success and a declaration of thanksgiving.",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>מִזְמוֹר</b> שִׁיר־חֲנֻכַּת הַבַּֽיִת לְדָוִד: אֲרוֹמִמְךָ יְהֹוָה כִּי דִלִּיתָֽנִי וְלֹא־שִׂמַּֽחְתָּ אֹיְ֒בַי לִי: יְהֹוָה אֱלֹהָי שִׁוַּעְתִּי אֵלֶֽיךָ וַתִּרְפָּאֵֽנִי: יְהֹוָה הֶעֱלִֽיתָ מִן־שְׁאוֹל נַפְשִׁי חִיִּיתַֽנִי מִיָּרְ֒דִי־בוֹר: זַמְּ֒רוּ לַיהוָֹה חֲסִידָיו וְהוֹדוּ לְזֵֽכֶר קָדְשׁוֹ: כִּי רֶֽגַע בְּאַפּוֹ חַיִּים בִּרְצוֹנוֹ בָּעֶֽרֶב יָלִין בֶּֽכִי וְלַבֹּֽקֶר רִנָּה: וַאֲנִי אָמַֽרְתִּי בְשַׁלְוִי בַּל־אֶמּוֹט לְעוֹלָם: יְהֹוָה בִּרְצוֹנְ֒ךָ הֶעֱמַֽדְתָּה לְהַרְרִי עֹז הִסְתַּֽרְתָּ פָנֶֽיךָ הָיִֽיתִי נִבְהָל: אֵלֶֽיךָ יְהֹוָה אֶקְרָא וְאֶל־אֲדֹנָי אֶתְחַנָּן: מַה־בֶּֽצַע בְּדָמִי בְּרִדְתִּי אֶל שָֽׁחַת הֲיוֹדְ֒ךָ עָפָר הֲיַגִּיד אֲמִתֶּֽךָ: שְׁמַע יְהֹוָה וְחָנֵּֽנִי יְהֹוָה הֱיֵה־עֹזֵר לִי: הָפַֽכְתָּ מִסְפְּדִי לְמָחוֹל לִי פִּתַּחְתָּ שַׂקִּי וַתְּ֒אַזְּ֒רֵֽנִי שִׂמְחָה: לְמַֽעַן יְזַמֶּרְךָ כָבוֹד וְלֹא יִדֹּם יְהֹוָה אֱלֹהַי לְעוֹלָם אוֹדֶֽךָּ:",
@@ -845,8 +865,9 @@
       "paragraphs": [
         {
           "he": "ברוך שאמר צריך לאומרו בניגון ובנעימה כי הוא שיר נאה ונחמד. וכתב בספר היכלות שיש בו פ\"ז תיבות וסי' ראשו כתם פז (טור או\"ח נא)",
-          "en": "<i>This blessing introduces the Pesukei Dezimrah . It was mentioned by Rabbi Isaac Alfasi (Rif) over 800 years ago in his commentary to </i>Maseches Berachos <i> 32. The </i>Taz<i> (Orach Chaim 51:1) states that this prayer was instituted by the “Men of the Great Assembly.” The blessing contains eighty-seven words suggesting the numerical value of פָּז poz, refined gold.</i>",
-          "instruction": true
+          "en": "<i>This blessing introduces the פסוקי דזמרה . It was mentioned by Rabbi Isaac Alfasi (Rif) over 800 years ago in his commentary to </i>Maseches Berachos <i> 32. The </i>Taz<i> (Orach Chaim 51:1) states that this prayer was instituted by the “Men of the Great Assembly.” The blessing contains eighty-seven words suggesting the numerical value of פָּז, refined gold.</i>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>בָּרוּךְ שֶׁאָמַר</b> וְהָיָה הָעוֹלָם. בָּרוּךְ הוּא. בָּרוּךְ עוֹשֶׂה בְרֵאשִׁית. בָּרוּךְ אוֹמֵר וְעוֹשֶׂה. בָּרוּךְ גּוֹזֵר וּמְקַיֵּם. בָּרוּךְ מְרַחֵם עַל־הָאָֽרֶץ. בָּרוּךְ מְרַחֵם עַל־הַבְּ֒רִיּוֹת. בָּרוּךְ מְשַׁלֵּם שָׂכָר טוֹב לִירֵאָיו. בָּרוּךְ חַי לָעַד וְקַיָּם לָנֶֽצַח. בָּרוּךְ פּוֹדֶה וּמַצִּיל. בָּרוּךְ שְׁמוֹ. בָּרוּךְ אַתָּה יְהֹוָה אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם הָאֵל הָאָב הָרַחֲמָן הַמְ֒הֻלָּל בְּפִי עַמּוֹ מְשֻׁבָּח וּמְפֹאָר בִּלְשׁוֹן חֲסִידָיו וַעֲבָדָיו וּבְשִׁירֵי דָוִד עַבְדֶּֽךָ. נְהַלֶּלְךָ יְהֹוָה אֱלֹהֵֽינוּ בִּשְׁבָחוֹת וּבִזְמִירוֹת נְגַדֶּלְךָ וּנְשַׁבֵּחֲךָ וּנְפָאֶרְךָ וְנַזְכִּיר שִׁמְךָ וְנַמְלִיכְ֒ךָ מַלְכֵּֽנוּ אֱלֹהֵֽינוּ. יָחִיד חֵי הָעוֹלָמִים. מֶֽלֶךְ מְשֻׁבָּח וּמְפֹאָר עֲדֵי־עַד שְׁמוֹ הַגָּדוֹל. בָּרוּךְ אַתָּה יְהֹוָה מֶֽלֶךְ מְהֻלָּל בַּתִּשְׁבָּחוֹת:",
@@ -882,7 +903,9 @@
       "paragraphs": [
         {
           "he": "מזמור לתודה יש לאומרו בנגינה שכל השירות עתידות ליבטל חוץ ממזמור לתודה (ראה ויק\"ר ט,ז). ואין אומרים מזמור לתודה בשבת ויו\"ט, או בימי פסח שאין תודה קריבה בהם משום חמץ, ולא בערב פסח.",
-          "en": "<i>Psalm 100 was recited in the Temple only on those days when thank-offerings were offered on the Altar. It is therefore omitted on Shabbos, on Yom Tov, on the day before Yom Kippur, on the day before Pesach, and also on the intermediate days of Pesach, when only obligatory-offerings were offered. Our Sages declare (</i>Midrash Rabbah Tzav,<i> 9) “In the future, even though all things on earth will be in such an ideal state that there will be no more cause for prayers and offerings, prayers of gratitude, and offerings of thanksgiving will nevertheless not cease.” Ordinarily, when a person is saved from a fatal illness, is released from captivity, or returns from a risky journey, he pronounces the special blessing </i>Hagomeil<i>. Our Sages, instituted psalm 100 in our daily prayers as an expression of thanks for the many unrecognized miracles God performs in our behalf every day.</i>",
+          "en": "<i>Psalm 100 was recited in the Temple only on those days when thank-offerings were offered on the Altar. It is therefore omitted on שבת, on יום טוב, on the day before יום כיפור, on the day before פסח, and also on the intermediate days of פסח, when only obligatory-offerings were offered. Our Sages declare (</i>Midrash Rabbah Tzav,<i> 9) “In the future, even though all things on earth will be in such an ideal state that there will be no more cause for prayers and offerings, prayers of gratitude, and offerings of thanksgiving will nevertheless not cease.” Ordinarily, when a person is saved from a fatal illness, is released from captivity, or returns from a risky journey, he pronounces the special blessing </i>ברכת הגומל<i>. Our Sages, instituted psalm 100 in our daily prayers as an expression of thanks for the many unrecognized miracles God performs in our behalf every day.</i>",
+          "shortHe": "אין אומרים מזמור לתודה בשבת, יום טוב, ערב יום כיפור, ערב פסח ובימי פסח.",
+          "shortEn": "Omitted on שבת, יום טוב, ערב יום כיפור, ערב פסח, and חול המועד פסח.",
           "instruction": true
         },
         {
@@ -913,8 +936,9 @@
       "paragraphs": [
         {
           "he": "צריך לכוין בתהלה לדוד דא\"ר אלעזר כל האומר תהלה לדוד בכל יום ג\"פ מובטח לו שהוא בן העולם הבא. ויותר יכוין בפסוק פותח את ידך, שעיקר מה שקבעוהו לומר בכל יום הוא בשביל אותו פסוק, שמזכיר בו שבחו של הקב\"ה שמשגיח על בריותיו ומפרנסן. ונהגו לומר קודם לכן אשרי יושבי ביתך משום דילפינן מיניה שצריך אדם לישב שעה אחת קודם שיתפלל. ואחריו נהגו לומר ואנחנו נברך יה (טור, אורח חיים נ\"א)",
-          "en": "<i>Rav S.R. Hirsch writes that the six concluding chapters of the Book of Psalms are the most important gift of David’s Divinely-inspired hymns that Israel treasures so greatly. These six psalms, 145-150, are an essential component of our daily prayers. Our Sages attach much significance to Psalm 145 in particular, and stated: “Whoever recites ‘A praise by David’ three times a day is assuredly worthy of a share in the world to come” (</i>Maseches Berachos<i> 4b). When recited in prayer this psalm is always introduced with two verses from other Psalms (84:5 and 144:15). These verses contain the word fortunate three times, an allusion to this psalm being recited three times a day. These verses are so closely identified with Psalm 145 that it is commonly referred to as </i>Ashrei<i> (Fortunate).</i>",
-          "instruction": true
+          "en": "<i>Rav S.R. Hirsch writes that the six concluding chapters of the Book of Psalms are the most important gift of David’s Divinely-inspired hymns that Israel treasures so greatly. These six psalms, 145-150, are an essential component of our daily prayers. Our Sages attach much significance to Psalm 145 in particular, and stated: “Whoever recites ‘A praise by David’ three times a day is assuredly worthy of a share in the world to come” (</i>Maseches Berachos<i> 4b). When recited in prayer this psalm is always introduced with two verses from other Psalms (84:5 and 144:15). These verses contain the word fortunate three times, an allusion to this psalm being recited three times a day. These verses are so closely identified with Psalm 145 that it is commonly referred to as </i>אשרי<i> (Fortunate).</i>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>אַשְׁרֵי</b> יוֹשְׁ֒בֵי בֵיתֶֽךָ עוֹד יְהַלְלֽוּךָ סֶּֽלָה: אַשְׁרֵי הָעָם שֶׁכָּֽכָה לּוֹ אַשְׁרֵי הָעָם שֶׁיְהֹוָה אֱלֹהָיו: תְּהִלָּה לְדָוִד אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּֽלֶךְ וַאֲבָרְ֒כָה שִׁמְךָ לְעוֹלָם וָעֶד: בְּכָל־יוֹם אֲבָרְ֒כֶֽךָּ וַאֲהַלְלָה שִׁמְךָ לְעוֹלָם וָעֶד: גָּדוֹל יְהֹוָה וּמְהֻלָּל מְאֹד וְלִגְדֻלָּתוֹ אֵין חֵֽקֶר: דּוֹר לְדוֹר יְשַׁבַּח מַעֲשֶׂיךָ וּגְבוּרֹתֶֽיךָ יַגִּֽידוּ: הֲדַר כְּבוֹד הוֹדֶֽךָ וְדִבְרֵי נִפְלְ֒אֹתֶֽיךָ אָשִֽׂיחָה: וֶעֱזוּז נוֹרְ֒אֹתֶֽיךָ יֹאמֵרוּ וּגְדֻלָּתְ֒ךָ אֲסַפְּ֒רֶֽנָּה: זֵֽכֶר רַב־טוּבְ֒ךָ יַבִּֽיעוּ וְצִדְקָתְ֒ךָ יְרַנֵּֽנוּ: חַנּוּן וְרַחוּם יְהֹוָה אֶֽרֶךְ אַפַּֽיִם וּגְדָל־חָֽסֶד: טוֹב־יְהֹוָה לַכֹּל וְרַחֲמָיו עַל־כָּל־מַעֲשָׂיו: יוֹדֽוּךָ יְהֹוָה כָּל־מַעֲשֶֽׂיךָ וַחֲסִידֶֽיךָ יְבָרְ֒כֽוּכָה: כְּבוֹד מַלְכוּתְ֒ךָ יֹאמֵרוּ וּגְבוּרָתְ֒ךָ יְדַבֵּֽרוּ: לְהוֹדִֽיעַ לִבְנֵי הָאָדָם גְּבוּרֹתָיו וּכְבוֹד הֲדַר מַלְכוּתוֹ: מַלְכוּתְ֒ךָ מַלְכוּת כָּל־עֹלָמִים וּמֶמְשַׁלְתְּ֒ךָ בְּכָל־דּוֹר וָדֹר: סוֹמֵךְ יְהֹוָה לְכָל־הַנֹּפְ֒לִים וְזוֹקֵף לְכָל־הַכְּ֒פוּפִים: עֵינֵי־כֹל אֵלֶֽיךָ יְשַׂבֵּֽרוּ וְאַתָּה נוֹתֵן־לָהֶם אֶת־אָכְלָם בְּעִתּוֹ: פּוֹתֵֽחַ אֶת־יָדֶֽךָ וּמַשְׂבִּֽיעַ לְכָל־חַי רָצוֹן: צַדִּיק יְהֹוָה בְּכָל־דְּרָכָיו וְחָסִיד בְּכָל־מַעֲשָׂיו: קָרוֹב יְהֹוָה לְכָל־קֹרְ֒אָיו לְכֹל אֲשֶׁר יִקְרָאֻֽהוּ בֶאֱמֶת: רְצוֹן־יְרֵאָיו יַעֲשֶׂה וְאֶת־שַׁוְעָתָם יִשְׁמַע וְיוֹשִׁיעֵם: שׁוֹמֵר יְהֹוָה אֶת־כָּל־אֹהֲבָיו וְאֵת כָּל־הָרְ֒שָׁעִים יַשְׁמִיד: תְּהִלַּת יְהֹוָה יְדַבֶּר פִּי וִיבָרֵךְ כָּל־בָּשָׂר שֵׁם קָדְשׁוֹ לְעוֹלָם וָעֶד: וַאֲנַֽחְנוּ נְבָרֵךְ יָהּ מֵעַתָּה וְעַד־עוֹלָם הַלְ֒לוּיָהּ:",
@@ -978,8 +1002,9 @@
       "paragraphs": [
         {
           "he": "קבעו פסוקים אלו אחר כל הנשמה משום שאלו הכתובים מצינו אותם כתובים בסוף ספרי תהלים. לכן תקנו לאמרם בהשלמת פסוקי דזמרה (א\"ר סי' נ\"א)",
-          "en": "<i>The following selected verses from </i>Psalms<i> mark the close of the individual books of </i>Psalms. Eitz Yoseif<i> notes that these verses may constitute a sort of blessing marking the close of the </i>Pesukei Dezimrah.",
-          "instruction": true
+          "en": "<i>The following selected verses from </i>Psalms<i> mark the close of the individual books of </i>Psalms. Eitz Yoseif<i> notes that these verses may constitute a sort of blessing marking the close of the </i>פסוקי דזמרה.",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>בָּרוּךְ יְהֹוָה</b> לְעוֹלָם אָמֵן וְאָמֵן: בָּרוּךְ יְהֹוָה מִצִּיּוֹן שֹׁכֵן יְרוּשָׁלָֽםִ הַלְ֒לוּיָהּ: בָּרוּךְ יְהֹוָה אֱלֹהִים אֱלֹהֵי יִשְׂרָאֵל עֹשֵׂה נִפְלָאוֹת לְבַדּוֹ: וּבָרוּךְ שֵׁם כְּבוֹדוֹ לְעוֹלָם וְיִמָּלֵא כְבוֹדוֹ אֶת־כָּל־הָאָֽרֶץ אָמֵן וְאָמֵן:",
@@ -993,12 +1018,15 @@
       "paragraphs": [
         {
           "he": "הטעם שנהגו לומר ויברך דוד ושירת הים לפי שכל אותם חמשה עשר לשונות של שבח הסדורין בברכת ישתבח דורש במכלתין מתוך שירת הים ומתוך פסוקים של ויברך דוד (אבודרהם).",
-          "en": "<i>The following selections are additions to the </i>Pesukei Dezimrah.<i> The custom of reciting them is mentioned as early as the Gaonic era, specifically by Rav Amram Gaon. The first four verses (1 Chronicles 29:10-13) relate David’s blessing to God, when he presented the gold, silver, and jewels he amassed for the construction of the Holy Temple. It was a day of great rejoicing as, following David’s example, the leaders and princes also presented generous gifts for the construction of the Temple. These verses were incorporated into our daily prayers because they speak so eloquently of God’s majesty, and of the Divine providence which is the source of the power, riches, might, and honor of all human beings.</i>",
-          "instruction": true
+          "en": "<i>The following selections are additions to the </i>פסוקי דזמרה.<i> The custom of reciting them is mentioned as early as the Gaonic era, specifically by Rav Amram Gaon. The first four verses (1 Chronicles 29:10-13) relate David’s blessing to God, when he presented the gold, silver, and jewels he amassed for the construction of the Holy Temple. It was a day of great rejoicing as, following David’s example, the leaders and princes also presented generous gifts for the construction of the Temple. These verses were incorporated into our daily prayers because they speak so eloquently of God’s majesty, and of the Divine providence which is the source of the power, riches, might, and honor of all human beings.</i>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "בויברך דויד יעמוד עד שיאמר אתה הוא ה' האלהים ועד בכלל",
           "en": "There is a custom that the following until אַתָּה הוּא יְהֹוָה הָאֱלֹהִים should be said standing.",
+          "shortHe": "אומרים מעומד:",
+          "shortEn": "Said while standing:",
           "instruction": true
         },
         {
@@ -1027,8 +1055,9 @@
       "paragraphs": [
         {
           "he": "תקנו לומר וישע ה' ביום ההוא ושירת הים והוא זכר ליציאת מצרים. וכופלין פסוק ה' ימלוך לעולם ועד מפני שהוא סוף השירה (אבודרהם). כל האומר שירת הים בשמחה ובעצמו שיער כאלו הוא ניצול מהים ופרעה וחילו הם נטבעו ואמר שירה מכפרים לו עונותיו (צפורן שמיר)",
-          "en": "<i>In Temple times Shiras Hayam, the Song of the Sea, was sung by the Levites when the daily afternoon sacrifice was offered.Minchah on Shabbos. After the destruction, the Jews of the Holy Land continued the tradition, reciting the Shira at the end of the </i>Pesukei Dezimrah.<i> The custom spread to Italy and from there to other Jewish communities. This daily recital is mentioned by Rav Saadya Gaon but not as an obligatory part of the service. Rambam calls it a “custom.” Subsequently adopted by all communities, reciting the Shira became an integral part of our daily prayers. Some hold that the Shira should be chanted aloud while standing. It should be sung with joy as at the time of the Exodus. </i>“Sheloh”<i> writes that reciting the Shira atones for sin, so that if one wishes to repent a serious sin, he should recite the Shira every day with great fervor. The </i>Zohar<i> says, “If one recites this song with elation and joy, he will be worthy to sing it in the next world. He will also be worthy to sing it when he greets the Messiah.”</i>",
-          "instruction": true
+          "en": "<i>In Temple times שירת הים, the Song of the Sea, was sung by the Levites when the daily afternoon sacrifice was offered (מנחה on שבת). After the destruction, the Jews of the Holy Land continued the tradition, reciting שירת הים at the end of the </i>פסוקי דזמרה.<i> The custom spread to Italy and from there to other Jewish communities. This daily recital is mentioned by Rav Saadya Gaon but not as an obligatory part of the service. Rambam calls it a “custom.” Subsequently adopted by all communities, reciting שירת הים became an integral part of our daily prayers. Some hold that שירת הים should be chanted aloud while standing. It should be sung with joy as at the time of the Exodus. </i>“Sheloh”<i> writes that reciting שירת הים atones for sin, so that if one wishes to repent a serious sin, he should recite שירת הים every day with great fervor. The </i>Zohar<i> says, “If one recites this song with elation and joy, he will be worthy to sing it in the next world. He will also be worthy to sing it when he greets the Messiah.”</i>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>וַיּֽוֹשַׁע יְהֹוָה</b> בַּיּוֹם הַהוּא אֶת־יִשְׂרָאֵל מִיַּד מִצְרָֽיִם וַיַּרְא יִשְׂרָאֵל אֶת־מִצְרַֽיִם מֵת עַל־שְׂפַת הַיָּם: וַיַּרְא יִשְׂרָאֵל אֶת־הַיָּד הַגְּ֒דֹלָה אֲשֶׁר עָשָׂה יְהֹוָה בְּמִצְרַֽיִם וַיִּירְ֒אוּ הָעָם אֶת יְהֹוָה וַיַּאֲמִֽינוּ בַּיהוָֹה וּבְמשֶׁה עַבְדּוֹ:",
@@ -1073,7 +1102,8 @@
       "paragraphs": [
         {
           "he": "ואומר החזן חצי קדיש:",
-          "en": "<i>The Half-Kaddish is recited by the Chazzan. Here, as elsewhere in the Liturgy, the Half-Kaddish marks the end of a distinct section of the prayers, in this case, the </i>Pesukei Dezimrah.<i> It is called the Half-Kaddish, the final three verses of the complete Kaddish having been omitted.</i>",
+          "en": "<i>The חצי קדיש is recited by the חזן. Here, as elsewhere in the Liturgy, the חצי קדיש marks the end of a distinct section of the prayers, in this case, the </i>פסוקי דזמרה.<i> It is called the חצי קדיש, the final three verses of the קדיש שלם having been omitted.</i>",
+          "shortEn": "The חזן recites חצי קדיש:",
           "instruction": true
         },
         {
@@ -1104,12 +1134,13 @@
       "paragraphs": [
         {
           "he": "המנהג הפשוט בכל תפוצות ישראל לומר ברכו לפני פריסת שמע. ואין לאומרו בפחות מעשרה שכל דבר שבקדושה אינו בפחות מעשרה (אבודרהם).",
-          "en": "<i>It has become a universally-accepted custom to recite </i>Barechu<i> before proceeding to the blessings of </i>Shema. Barechu,<i> like </i>Kaddish<i> and </i>Kedushah,<i> cannot be recited unless a quorum—a </i>minyan<i> of ten adult males—is present. </i>Barechu<i> is also said by one who is called upon to read from the Torah. The practice of saying </i>Barechu<i> is mentioned numerous times in the Talmud. It is even cited in the Mishna (Maseches Berachos 49b) in the names of Rabbi Akiva and Rabbi Yishmael.</i>",
-          "instruction": true
+          "en": "<i>It has become a universally-accepted custom to recite </i>ברכו<i> before proceeding to the blessings of </i>שמע. ברכו,<i> like </i>קדיש<i> and </i>קדושה,<i> cannot be recited unless a quorum—a </i>מנין<i> of ten adult males—is present. </i>ברכו<i> is also said by one who is called upon to read from the Torah. The practice of saying </i>ברכו<i> is mentioned numerous times in the Talmud. It is even cited in the Mishna (Maseches Berachos 49b) in the names of Rabbi Akiva and Rabbi Yishmael.</i>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "ואומר שליח צבור:",
-          "en": "The Chazzan says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -1118,7 +1149,7 @@
         },
         {
           "he": "ועונין הקהל:",
-          "en": "The Congregation responds and the Chazzan repeats:",
+          "en": "The Congregation responds and the חזן repeats:",
           "instruction": true
         },
         {
@@ -1127,7 +1158,8 @@
         },
         {
           "he": "אין להפסיק כלל בין ברכו ליוצר אור אפילו לדבר מצוה (לבוש).",
-          "en": "<i>The two blessings יוֹצֵר אוֹר “He Who forms light” and אַהֲבָה רַבָּה “Great love,” are referred to as the blessings preceding Shema (</i>Maseches Berachos<i> 11a). According to Rambam they were formulated by Ezra and his Court (</i>Laws of Shema<i> 1:7). You may not interrupt your prayers from this point on until after the </i>Shemoneh Esrei<i>. But you may answer “Amein” to the blessings of הָאֵל הַקָּדוֹשׁ “The holy Powerful One” and שׁוֹמֵעַ תְּפִילָּה “He Who heeds prayer;” say the thrice-repeated קָדוֹשׁ “Holy…” and בָּרוּךְ כְּבוֹד “Blessed is the glory…” of </i>Kedushah<i>; and answer </i>Barechu.<i> You may also answer אָמֵן יְהֵא שְׁמֵהּ רַבָּא “Amein, May His great Name,” when you hear Kaddish.” You may also answer Amein after the blessings of יוֹצֵר הַמְּאוֹרוֹת, “Who forms the luminaries,” and הַבּוֹחֵר בְּעַמּוֹ יִשְׂרָאֵל בְּאַהֲבָה, “Who chooses His people Israel with love.” For a more detailed exposition of these laws, see </i>Metsudah Kitzur Shulchan Aruch,<i> Vol. I, pp. 172-176.</i>",
+          "en": "<i>The two blessings יוֹצֵר אוֹר “He Who forms light” and אַהֲבָה רַבָּה “Great love,” are referred to as the blessings preceding שמע (</i>Maseches Berachos<i> 11a). According to Rambam they were formulated by Ezra and his Court (</i>Laws of Shema<i> 1:7). You may not interrupt your prayers from this point on until after the </i>שמונה עשרה<i>. But you may answer “אמן” to the blessings of הָאֵל הַקָּדוֹשׁ “The holy Powerful One” and שׁוֹמֵעַ תְּפִילָּה “He Who heeds prayer;” say the thrice-repeated קָדוֹשׁ “Holy…” and בָּרוּךְ כְּבוֹד “Blessed is the glory…” of </i>קדושה<i>; and answer </i>ברכו.<i> You may also answer אָמֵן יְהֵא שְׁמֵהּ רַבָּא “אמן, May His great Name,” when you hear קדיש.” You may also answer אמן after the blessings of יוֹצֵר הַמְּאוֹרוֹת, “Who forms the luminaries,” and הַבּוֹחֵר בְּעַמּוֹ יִשְׂרָאֵל בְּאַהֲבָה, “Who chooses His people Israel with love.” For a more detailed exposition of these laws, see </i>Metsudah Kitzur Shulchan Aruch,<i> Vol. I, pp. 172-176.</i>",
+          "shortEn": "You may not interrupt your prayers from this point until after שמונה עשרה.",
           "instruction": true
         }
       ]
@@ -1186,7 +1218,8 @@
       "paragraphs": [
         {
           "he": "יחיד אומר",
-          "en": "The following three words should be said when praying without a minyan:",
+          "en": "The following three words should be said when praying without a מנין:",
+          "shortEn": "When praying without a מנין:",
           "instruction": true
         },
         {
@@ -1220,7 +1253,8 @@
         },
         {
           "he": "יש לצרף <b>אֱלֹהֵיכֶם</b> ל<b>אֱמֶת</b>",
-          "en": "You must be careful to connect the last words of Shema, ה’ אֱלֺקֵיכֶם (Adonoy, your God), with the word אמת (is true) without pause or interruption so that these three words form one sentence, meaning “Adonoy your God is true” (Maseches Berachos 13a).",
+          "en": "You must be careful to connect the last words of שמע, ה’ אֱלֺקֵיכֶם (ה׳, your God), with the word אמת (is true) without pause or interruption so that these three words form one sentence, meaning “ה׳ your God is true” (Maseches Berachos 13a).",
+          "shortEn": "The last word of שמע (אֱלֹהֵיכֶם) should be immediately followed by אֶמֶת.",
           "instruction": true
         },
         {
@@ -1229,7 +1263,7 @@
         },
         {
           "he": "שליח ציבור:",
-          "en": "The chazan repeats:",
+          "en": "The חזן repeats:",
           "instruction": true
         },
         {
@@ -1244,8 +1278,9 @@
       "paragraphs": [
         {
           "he": "כל שלא אמר אמת ויציב שחרית ואמת ואמונה ערבית לא יצא ידי חובתו שנאמר (תהלים צב ג) להגיד בבקר חסדך ואמונתך בלילות (ברכות יא:) ופירש\"י שברכת אמת ויציב כלה על חסד שעשה עם אבותינו שהוציאם ממצרים ובקע להם הים והעבירם.",
-          "en": "<i>The following prayer, which culminates with גָאַל יִשְׂרָאַל, Who redeemed Israel, constitutes the “Blessing after Shema” mentioned in the Talmud (Maseches Berachos 11a). It is also mentioned in </i>Maseches Tamid<i> (32b) as part of the morning service in the Temple.</i>",
-          "instruction": true
+          "en": "<i>The following prayer, which culminates with גָאַל יִשְׂרָאַל, Who redeemed Israel, constitutes the “Blessing after שמע” mentioned in the Talmud (Maseches Berachos 11a). It is also mentioned in </i>Maseches Tamid<i> (32b) as part of the morning service in the Temple.</i>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>וְיַצִּיב</b> וְנָכוֹן וְקַיָּם וְיָשָׁר וְנֶאֱמָן וְאָהוּב וְחָבִיב וְנֶחְמָד וְנָעִים וְנוֹרָא וְאַדִּיר וּמְתֻקָּן וּמְקֻבָּל וְטוֹב וְיָפֶה הַדָּבָר הַזֶּה עָלֵֽינוּ לְעוֹלָם וָעֶד: אֱמֶת אֱלֹהֵי עוֹלָם מַלְכֵּֽנוּ צוּר יַעֲקֹב מָגֵן יִשְׁעֵֽנוּ, לְדֹר וָדֹר הוּא קַיָּם וּשְׁמוֹ קַיָּם וְכִסְאוֹ נָכוֹן וּמַלְכוּתוֹ וֶאֱמוּנָתוֹ לָעַד קַיָּֽמֶת: וּדְבָרָיו חָיִים וְקַיָּמִים נֶאֱמָנִים וְנֶחֱמָדִים לָעַד וּלְעוֹלְ֒מֵי עוֹלָמִים, עַל אֲבוֹתֵֽינוּ וְעָלֵֽינוּ עַל בָּנֵֽינוּ וְעַל דּוֹרוֹתֵֽינוּ וְעַל כָּל דּוֹרוֹת זֶֽרַע יִשְׂרָאֵל עֲבָדֶֽיךָ:",
@@ -1287,7 +1322,9 @@
       "paragraphs": [
         {
           "he": "המתפלל צריך שיכוין בליבו פירוש המילות שהוא מוציא בשפתיו. ואם אינו יכול לכוין פירוש המילות לכל הפחות צריך שיחשוב בשעת התפילה בדברים המכניעים את הלב ומכוונים את לבו לאביו שבשמים. יכוין רגליו זה אצל זה כאילו אינן אלא אחת. ויזהר להתפלל בלחש. ולא ירמוז בעיניו ולא יקרוץ בשפתיו ולא יראה באצבעותיו ואינו פוסק אפילו לקדיש וקדושה וברכו (קיצשו\"ע יח)",
-          "en": "<i>Fundamentals of </i>Kuzari,<i> (Metsudah Publications, 1979) pages 269, 271, 273.</i><br><i>When reciting </i>Shemoneh Esrei,<i> you must adhere to these rules:</i><br><i>1. Before beginning the prayer, take three steps backwards and then return to your former position. Upon completing the prayer, take three steps backwards and return.</i><br><i>2. Keep your feet together.</i><br><i>3. Concentrate on the meaning of the words you are uttering. Remove all distracting thoughts and worries from your mind.</i><br><i>4. You may not interrupt </i>Shemoneh Esrei<i> by talking, not even by answering Amein. If you should hear </i>Kedushah, Kaddish,<i> or </i>Barechu<i> while saying the </i>Shemoneh Esrei,<i> you should remain silent and listen to the Chazzan’s words.</i><br><i>5. At the beginning and end of the first blessing, at the beginning and end of the blessing that begins: “We are thankful to You,” (page 133) and ends with “The Beneficent is Your Name,” (page 140) we half-kneel and bow in the following manner: At the word “Blessed,” bend your knees; at the word “You,” bend forward until the vertebrae of your spinal cord are loosened; at “Adonoy,” return to your upright position in keeping with the verse, “Adonoy straightens the bent” (Psalms 146:8).</i><br><i>6. Each individual recites </i>Shemoneh Esrei<i> in silence. Only the prayer leader, the </i>Chazzan,<i> ever recites it aloud, and then only after the entire congregation, himself included, has recited it silently.</i>",
+          "en": "<i>Fundamentals of </i>Kuzari,<i> (Metsudah Publications, 1979) pages 269, 271, 273.</i><br><i>When reciting </i>שמונה עשרה,<i> you must adhere to these rules:</i><br><i>1. Before beginning the prayer, take three steps backwards and then return to your former position. Upon completing the prayer, take three steps backwards and return.</i><br><i>2. Keep your feet together.</i><br><i>3. Concentrate on the meaning of the words you are uttering. Remove all distracting thoughts and worries from your mind.</i><br><i>4. You may not interrupt </i>שמונה עשרה<i> by talking, not even by answering אמן. If you should hear </i>קדושה, קדיש,<i> or </i>ברכו<i> while saying the </i>שמונה עשרה,<i> you should remain silent and listen to the words of the חזן.</i><br><i>5. At the beginning and end of the first blessing, at the beginning and end of the blessing that begins: “We are thankful to You,” and ends with “The Beneficent is Your Name,” we half-kneel and bow in the following manner: At the word “Blessed,” bend your knees; at the word “You,” bend forward until the vertebrae of your spinal cord are loosened; at “ה׳,” return to your upright position in keeping with the verse, “ה׳ straightens the bent” (Psalms 146:8).</i><br><i>6. Each individual recites </i>שמונה עשרה<i> in silence. Only the prayer leader, the </i>חזן,<i> ever recites it aloud, and then only after the entire congregation, himself included, has recited it silently.</i>",
+          "shortHe": "מתפללים בלחש בעמידה ברגליים צמודות. פוסעים שלוש פסיעות אחורה ושלוש קדימה, כורעים ברך ב'ברוך', משתחווים ב'אתה', ונזקפים ב'ה''.",
+          "shortEn": "The following is said silently and standing with feet together. Take three steps backward and three steps forward, then bend your knees at ברוך, bow at אתה, and straighten at יהוה.",
           "instruction": true
         },
         {
@@ -1305,7 +1342,9 @@
         },
         {
           "he": "אם לא אמר זכרנו ונזכר לאחר שכבר אמר בא\"י אינו חוזר אבל אם נזכר קודם שאמר השם אף שאמר ברוך אתה אומר זכרנו כו' מלך עוזר כסדר. הטועה ומזכיר זכרנו בשאר ימות השנה אם נזכר קודם שאמר וכתבנו פוסק ומתחיל מלך עוזר וגו' אבל אם אמר וכתבנו חוזר לראש התפלה. (דה\"ח)",
-          "en": "If you forgot to say this, and became aware of your omission before saying the blessing, you should recite it. If you have already said “Blessed are You Adonoy,” you must continue the prayers without saying “Remember.”",
+          "en": "If you forgot to say this, and became aware of your omission before saying the blessing, you should recite it. If you have already said “Blessed are You ה׳,” you must continue the prayers without saying “Remember.”",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -1325,7 +1364,7 @@
         },
         {
           "he": "בקיץ:",
-          "en": "From the Musaf of the first day of Pesach until the Musaf of Shemini Atzeres one should say:",
+          "en": "From the מוסף of the first day of פסח until the מוסף of שמיני עצרת one should say:",
           "condition": "MORID_HATAL",
           "instruction": true
         },
@@ -1336,7 +1375,7 @@
         },
         {
           "he": "בחורף:",
-          "en": "<i>From the Musaf of </i>Shemini Atzeres<i> until the </i>Musaf<i> of the first day of Pesach you should say:</i>",
+          "en": "<i>From the מוסף of </i>שמיני עצרת<i> until the </i>מוסף<i> of the first day of פסח you should say:</i>",
           "condition": "MASHIV_HARUACH",
           "instruction": true
         },
@@ -1347,7 +1386,9 @@
         },
         {
           "he": "טעה ולא אמר בחורף משיב הרוח ומוריד הגשם אם נזכר קודם שאמר הברכה מחיה המתים אומרו במקום שנזכר. אבל אם לא נזכר עד לאחר שסיים הברכה מחיה המתים צריך לחזור לראש התפלה. ואם נסתפק לו אם אמר משיב הרוח או לא אמר. אם הוא לאחר שלושים יום חזקתו שגם עתה התפלל כראוי. אבל בתוך שלושים יום צריך לחזור ולהתפלל (קיצור שו\"ע יט)",
-          "en": "<i>If you neglected to say this, and became aware of your omission before saying the blessing מְחַיֵּה הַמֵּתִים, “the Resurrector of the dead,” you must say it at that time. If you reminded yourself after saying וְנֶאֱמָן אַתָּה “You are faithful,” you must repeat it and then complete the blessing of מְחַיֵּה הַמֵּתִים. If you became aware of your omission after starting the blessing אַתָּה קָדוֹשׁ “You are holy,” even if you only said the word “You,” say the Shemoneh Esrei from the beginning. If during the first thirty days after </i>Shemini Atzeres<i> you are in doubt whether you said it, you must assume that you didnot say it. After thirty days, however, since you have become accustomed to saying it, you may assume that you recited the proper phrase and you need not repeat the Shemoneh Esrei.</i>",
+          "en": "<i>If you neglected to say this, and became aware of your omission before saying the blessing מְחַיֵּה הַמֵּתִים, “the Resurrector of the dead,” you must say it at that time. If you reminded yourself after saying וְנֶאֱמָן אַתָּה “You are faithful,” you must repeat it and then complete the blessing of מְחַיֵּה הַמֵּתִים. If you became aware of your omission after starting the blessing אַתָּה קָדוֹשׁ “You are holy,” even if you only said the word “You,” say the שמונה עשרה from the beginning. If during the first thirty days after </i>שמיני עצרת<i> you are in doubt whether you said it, you must assume that you did not say it. After thirty days, however, since you have become accustomed to saying it, you may assume that you recited the proper phrase and you need not repeat the שמונה עשרה.</i>",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "MASHIV_HARUACH",
           "instruction": true
         },
@@ -1363,6 +1404,8 @@
         {
           "he": "אם שכח לומר מי כמוך דינו כמו בזכרנו.",
           "en": "If you forgot to say this, the same law applies as above concerning “Remember us for life.”",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -1372,7 +1415,8 @@
         },
         {
           "he": "בחזרת הש\"ץ אומרים כאן קדושה:",
-          "en": "(When the Chazzan repeats the Shemoneh Esrei, the Kedushah is said here)",
+          "en": "(During חזרת הש״ץ, the קדושה is said here)",
+          "shortEn": "During חזרת הש״ץ:",
           "instruction": true
         }
       ]
@@ -1396,7 +1440,9 @@
         },
         {
           "he": "אם טעה וסיים האל הקדוש אם נזכר בתוך כדי דיבור ואמר המלך הקדוש יצא ואם לאו צריך לחזור לראש התפלה וה\"ה אם מסופק אם אמר צריך לחזור לראש. ובימות השנה אם אמר המלך הקדוש אינו חוזר.",
-          "en": "If you mistakenly said, “the Almighty” instead of “the King,” or if you are in doubt—if you realized your error after a lapse of time sufficient to utter a three word greeting (Shalom Aleichem Rebbe), or if you had already started the next blessing, you must say the Shmoneh Esrei from the beginning. If you became aware of your error before that, you should immediately say “the King the Holy One” and continue your prayers.",
+          "en": "If you mistakenly said, “the Almighty” instead of “the King,” or if you are in doubt—if you realized your error after a lapse of time sufficient to utter a three word greeting (שלום עליך רבי), or if you had already started the next blessing, you must say the שמונה עשרה from the beginning. If you became aware of your error before that, you should immediately say “the King the Holy One” and continue your prayers.",
+          "shortHe": "אם טעה, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         }
@@ -1408,7 +1454,8 @@
       "paragraphs": [
         {
           "he": "קהל וחזן:",
-          "en": "The Congregation says and the Chazzan repeats:",
+          "en": "The Congregation says and the חזן repeats:",
+          "shortEn": "Congregation and חזן:",
           "instruction": true
         },
         {
@@ -1417,7 +1464,8 @@
         },
         {
           "he": "קהל וחזן:",
-          "en": "Congregation says and Chazzan repeats:",
+          "en": "Congregation says and חזן repeats:",
+          "shortEn": "Congregation and חזן:",
           "instruction": true
         },
         {
@@ -1426,7 +1474,7 @@
         },
         {
           "he": "שליח ציבור:",
-          "en": "The Chazzan says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -1435,7 +1483,8 @@
         },
         {
           "he": "קהל וחזן:",
-          "en": "Congregation says and Chazzan repeats:",
+          "en": "Congregation says and חזן repeats:",
+          "shortEn": "Congregation and חזן:",
           "instruction": true
         },
         {
@@ -1444,7 +1493,7 @@
         },
         {
           "he": "שליח ציבור:",
-          "en": "The Chazzan says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -1453,7 +1502,8 @@
         },
         {
           "he": "קהל וחזן:",
-          "en": "Congregation says and Chazzan repeats:",
+          "en": "Congregation says and חזן repeats:",
+          "shortEn": "Congregation and חזן:",
           "instruction": true
         },
         {
@@ -1462,7 +1512,7 @@
         },
         {
           "he": "שליח ציבור:",
-          "en": "The Chazzan says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -1515,7 +1565,7 @@
         },
         {
           "he": "(בתענית ציבור אומר כאן הש\"ץ <b>עֲנֵֽנוּ</b>)",
-          "en": "(On Fast Days, the Chazzan says “Answer us” and concludes, “Blessed are ... Who responds at times of trouble.”)",
+          "en": "(On Fast Days, the חזן says “Answer us” and concludes, “Blessed are ... Who responds at times of trouble.”)",
           "condition": "FAST_DAY",
           "instruction": true
         }
@@ -1554,9 +1604,10 @@
         },
         {
           "he": "בימות החמה:",
-          "en": "<i>From the first day of Pesach until the evening service [</i>Maariv<i>] on December 4, or, on a civil leap year, December 5, we say the following line.</i>",
+          "en": "<i>From the first day of פסח until the evening service [</i>ערבית<i>] on December 4, or, on a civil leap year, December 5, we say the following line.</i>",
           "condition": "VTEN_BRACHA",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "בְּרָכָה",
@@ -1565,9 +1616,10 @@
         },
         {
           "he": "בימות הגשמים:",
-          "en": "<i>From the evening service [</i>Maariv<i>] on December 4, or, on a civil leap year, December 5, until the First day of Pesach, we say the following line.</i>",
+          "en": "<i>From the evening service [</i>ערבית<i>] on December 4, or, on a civil leap year, December 5, until the first day of פסח, we say the following line.</i>",
           "condition": "VTEN_TAL_UMATAR",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "טַל וּמָטָר לִבְרָכָה",
@@ -1580,7 +1632,9 @@
         },
         {
           "he": "אם שכח לומר טַל וּמָטָר ונזכר קודם שהתחיל תְּקַע אומרו במקום שנזכר. התחיל לומר תְּקַע יאמרנה בשׁוֹמֵֽעַ תְּפִלָּה. ואם לא נזכר בש\"ת יאמרנה בין ש\"ת לרְצֵה. שכח גם שם אם נזכר קודם שעקר רגליו חוזר לברכת השנים ויתחיל בָּרֵךְ עָלֵֽינוּ ויתפלל כסדר. ואם עקר רגליו חוזר לראש התפלה.",
-          "en": "* If you forgot to say this and became aware of your omission before concluding the blessing, you may say it at that time and conclude the blessing. If you became aware of your omission after saying the blessing, continue the prayers, and before concluding the 16th blessing שׁוֹמֵעַ תְּפִילָּה, “Who heeds prayer,” say: וְתֵן טַל וּמָטָר לִבְרָכָה כִּי אַתָּה וגו’ “bestow dew and rain for blessing, for you heed etc.”. If you reminded yourself after concluding the blessing שׁוֹמֵעַ תְּפִילָּה, but before you started רְצֵה, “be pleased,” you may say: “bestow dew and rain,”וְתֵן טַל וּמָטָר and then continue with רְצֵה . If you remembered after that you must go back and say the 9th blessing, בָּרֵךְ עָלֵינוּ, and continue from there. But if you became aware of your omission after concluding the entire Shemoneh Esrei [and taking three steps backwards] you must repeat the entire Shemoneh Esrei.",
+          "en": "* If you forgot to say this and became aware of your omission before concluding the blessing, you may say it at that time and conclude the blessing. If you became aware of your omission after saying the blessing, continue the prayers, and before concluding the 16th blessing שׁוֹמֵעַ תְּפִילָּה, “Who heeds prayer,” say: וְתֵן טַל וּמָטָר לִבְרָכָה כִּי אַתָּה וגו’ “bestow dew and rain for blessing, for you heed etc.”. If you reminded yourself after concluding the blessing שׁוֹמֵעַ תְּפִילָּה, but before you started רְצֵה, “be pleased,” you may say: “bestow dew and rain,”וְתֵן טַל וּמָטָר and then continue with רְצֵה . If you remembered after that you must go back and say the 9th blessing, בָּרֵךְ עָלֵינוּ, and continue from there. But if you became aware of your omission after concluding the entire שמונה עשרה [and taking three steps backwards] you must repeat the entire שמונה עשרה.",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "VTEN_TAL_UMATAR",
           "instruction": true
         }
@@ -1615,7 +1669,9 @@
         },
         {
           "he": "בכל השנה אם אמר המלך המשפט יצא וא\"צ לחזור. ובעשי\"ת אם טעה ואמר מלך אוהב צדקה ומשפט אם נזכר תוך כדי דבור אומר המלך המשפט. ואם לאחר כ\"ד לא יאמר ואין מחזירין אותו.",
-          "en": "If you mistakenly said, “King, Lover of righteousness and justice,” instead of “the King of Justice” and became aware of your mistake within the time it takes to utter the three word greeting (Sholom Aleichem Rebbe), you should immediately say “the King of Justice.” If you remembered after that interval, you may continue the Shemoneh Esrei since the word “King” was mentioned in the regular blessing.",
+          "en": "If you mistakenly said, “King, Lover of righteousness and justice,” instead of “the King of Justice” and became aware of your mistake within the time it takes to utter the three word greeting (שלום עליך רבי), you should immediately say “the King of Justice.” If you remembered after that interval, you may continue the שמונה עשרה since the word “King” was mentioned in the regular blessing.",
+          "shortHe": "אם טעה, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         }
@@ -1681,7 +1737,8 @@
         },
         {
           "he": "בראש חדש ובחול המועד אומרים זה:",
-          "en": "On regular weekdays continue, “And may our eyes”. On Rosh Chodesh and on Chol HaMoed, the following prayer is added:",
+          "en": "On regular weekdays continue, “And may our eyes”. On ראש חודש and on חול המועד, the following prayer is added:",
+          "shortEn": "On ראש חודש and חול המועד:",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -1708,7 +1765,9 @@
         },
         {
           "he": "שכח ולא אמר יעלה ויבא אם נזכר קודם שאמר יהיו לרצון חוזר ומתחיל רצה. ואפלו אם נזכר קודם שהתחיל מודים כיון שסים ברכת המחזיר שכינתו לציון צריך להתחיל רצה. אך אם נזכר קודם ברכת המחזיר שכינתו לציון אומרו שם ומסים ותחזינה עינינו וכו'. ואם לא נזכר עד לאחר יהיו לרצון וגו' חוזר לראש התפלה.",
-          "en": "<i>If you forgot to say this at Shacharis, (the Morning Service) or at Mincha (the Afternoon Service), but realized your omission before saying מוֹדִים, “We are thankful,” you should say it at that time and continue with מוֹדִים. If you became aware of your omission after saying “מוֹדִים” “We are thankful,” but before concluding the Shemoneh Esrei [and taking three steps backwards], start again from רְצֵה, “Be pleased.” If you had completed the Shemoneh Esrei and then remembered, you must repeat the entire Shemoneh Esrei from the beginning. If you are in doubt, follow the same procedure as above. If you had already said the Musaf prayer and recalled your omission, it is the opinion of some authorities, that the Shemoneh Esrei of </i>Shacharis<i> be repeated as a נְדָבָה, a free-will-offering of prayer, rather than an obligatory prayer.</i>",
+          "en": "<i>If you forgot to say this at שחרית, (the Morning Service) or at מנחה (the Afternoon Service), but realized your omission before saying מוֹדִים, “We are thankful,” you should say it at that time and continue with מוֹדִים. If you became aware of your omission after saying “מוֹדִים” “We are thankful,” but before concluding the שמונה עשרה [and taking three steps backwards], start again from רְצֵה, “Be pleased.” If you had completed the שמונה עשרה and then remembered, you must repeat the entire שמונה עשרה from the beginning. If you are in doubt, follow the same procedure as above. If you had already said the מוסף prayer and recalled your omission, it is the opinion of some authorities, that the שמונה עשרה of </i>שחרית<i> be repeated as a נְדָבָה, a free-will-offering of prayer, rather than an obligatory prayer.</i>",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -1724,7 +1783,9 @@
       "paragraphs": [
         {
           "he": "כשאומר מודים כורע ראשו וגופו כאגמון עד שיתפקקו כל חוליות שבשדרה. וכשהוא כורע יכרע במהירות בפעם אחת וכשהוא זוקף זוקף בנחת ראשו תחלה ואחר כך גופו שלא תהא עליו כמשאוי (שו\"ע או\"ח סי' קיג)",
-          "en": "<i>At the words, </i>We are thankful,<i> bend forward; at </i>Adonoy<i> return to an upright position.</i>",
+          "en": "<i>At the words, </i>We are thankful,<i> bend forward; at </i>ה׳<i> return to an upright position.</i>",
+          "shortHe": "כשאומר מודים כורע, ובשם ה' זוקף.",
+          "shortEn": "Bow at מוֹדִים; stand upright at ה׳.",
           "instruction": true
         },
         {
@@ -1733,7 +1794,9 @@
         },
         {
           "he": "כשיגיע שליח צבור למודים וכורע כל העם שוחין ואומרין הודאה קטנה המתחלת כמו כן במודים. שאין דרך העבד להודות לרבו ולומר לו אדוני אתה על ידי שליח אלא כל אדם צריך לקבל בפיו עול מלכות שמים ואם יקבל על ידי שליח אינה קבלה גמורה שיוכל להכחיש ולומר לא שלחתיו. (אבודרהם)",
-          "en": "<i>(When the Chazzan repeats the </i>Shemoneh Esrei<i> and says, “Who returns His Divine Presence to Zion”, the congregation responds by saying “Amein” and then the following prayer.Modim D’Rabanan.)</i>",
+          "en": "<i>(During חזרת הש״ץ, when the חזן says, “Who returns His Divine Presence to Zion”, the congregation responds by saying “אמן” and then the following prayer (מודים דרבנן).)</i>",
+          "shortHe": "כשיגיע שליח צבור למודים וכורע כל העם שוחין ואומרין הודאה קטנה המתחלת כמו כן במודים.",
+          "shortEn": "Congregation says during חזרת הש״ץ:",
           "instruction": true
         },
         {
@@ -1742,7 +1805,9 @@
         },
         {
           "he": "בחנוכה ופורים אומרים על הנסים. שכח לומר על הנסים ונזכר קודם שאמר השם מברכת הטוב שמך אפילו אמר ברוך אתה חוזר ואומר על הנסים. אבל אם כבר סיים הברכה או שאמר ברוך א\"י אינו חוזר (דה\"ח תרפ\"ב ותרצ\"ג).",
-          "en": "(On Chanukah and Purim the following prayer is added. If you omitted it, you need not repeat the Shemoneh Esrei. If, however, you became aware of your omission before concluding the blessing, you should say it at that time, and conclude by saying, “וְעַל כֻּלָּם, and for all the foregoing.”)",
+          "en": "(On חנוכה and פורים the following prayer is added. If you omitted it, you need not repeat the שמונה עשרה. If, however, you became aware of your omission before concluding the blessing, you should say it at that time, and conclude by saying, “וְעַל כֻּלָּם, and for all the foregoing.”)",
+          "shortHe": "בחנוכה ופורים. אם שכח, ראה הוראות מלאות.",
+          "shortEn": "On חנוכה and פורים. If omitted, see full instructions.",
           "condition": "AL_HANISSIM",
           "instruction": true
         },
@@ -1773,6 +1838,8 @@
         {
           "he": "אם שכח לומר וכתוב אם נזכר קודם שאמר השם מברכת הטוב חוזר ואם לא נזכר עד לאחר שאמר השם אינו חוזר כמו שנתבאר לעיל אצל זכרנו ומי כמוך. (דה\"ח סי' תקפ\"ב)",
           "en": "If you forget to say this, you need not go back and repeat it. If you became aware of the omission before concluding the blessing, you can say it at that time.",
+          "shortHe": "אם שכח לומר אינו חוזר.",
+          "shortEn": "If omitted, you need not go back and repeat it.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -1788,12 +1855,14 @@
       "paragraphs": [
         {
           "he": "הטעם שתקנו לברך את ישראל בסוף כל תפלה לפי שהתפלות כנגד תמידין תקנום וכמו שבכל פעם בהשלים העבודה היו הכהנים מברכין את ישראל כמו שנאמר וישא אהרן את ידיו אל העם ויברכם וגומ' וכתיב כה תברכו את בני ישראל וגו'. (אבודרהם)",
-          "en": "<i>In Leviticus 9:22, we find that after he completed the Divine offering, Aaron lifted up his hands and blessed the people. In a like manner, his descendants, the </i>Kohanim,<i> uttered the priestly blessing after performing the Temple Service. In our days, on the occasions when the </i>kohanim<i> recite the priestly blessings, they do so immediately after the “We are thankful” prayer which terminates the </i>Avodah<i> (Service) section of the </i>Shemoneh Esrei.<i> When </i>Kohanim<i> do not recite the blessings, the blessings are mentioned by the </i>Chazzan<i> in his repetition of the </i>Shemoneh Esrei<i>.—Avudraham</i>",
+          "en": "<i>In Leviticus 9:22, we find that after he completed the Divine offering, Aaron lifted up his hands and blessed the people. In a like manner, his descendants, the </i>כהנים,<i> uttered the priestly blessing after performing the Temple Service. In our days, on the occasions when the </i>כהנים<i> recite the priestly blessings, they do so immediately after the “We are thankful” prayer which terminates the </i>עבודה<i> (Service) section of the </i>שמונה עשרה.<i> When </i>כהנים<i> do not recite the blessings, the blessings are mentioned by the </i>חזן<i> in חזרת הש״ץ.—Avudraham</i>",
+          "shortEn": "When כהנים do not recite the blessings, the חזן recites them in חזרת הש״ץ.",
           "instruction": true
         },
         {
           "he": "שליח ציבור:",
-          "en": "To be said by the Chazzan",
+          "en": "To be said by the חזן",
+          "shortEn": "חזן:",
           "instruction": true
         },
         {
@@ -1830,6 +1899,7 @@
         {
           "he": "אם לא אמר בְּסֵֽפֶר חַיִּים כיון שסיים הברכה או רק בא\"י אינו חוזר. ונ\"ל דבזה ראוי לומר בספר תיכף כשסיים המברך את עמו ישראל בשלום קודם יהיו לרצון כיון שכבר גמר התפלה. (דהא לר\"ת לעולם אומרים בסוף ברכה אפילו בדבר שאין מחזירין אלא דהחולקים סוברים כיון דא\"צ לחזור א\"כ הוי הפסק באמצע תפלה מה שאין כן כאן.) (חיי אדם כלל כ\"ד סעי' כ\"ה)",
           "en": "If you forget to say this you need not go back and repeat it.",
+          "shortHe": "אם שכח לומר בְּסֵפֶר חַיִּים, אינו חוזר.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -1861,8 +1931,9 @@
         },
         {
           "he": "בר\"ח וחולו של מועד וחנוכה אומרים כאן הלל לאחר חזרת הש\"ץ. בת\"צ אומרים סליחות. בימים שאין אומרים בהם תחנון יאמר הש\"ץ חצי קדיש.",
-          "en": "<i>On Rosh Chodesh, Chol HaMoed, and Chanukah, Hallel is recited. On Fast Days (Monday—Thursday—Monday, Tenth of Teves, Fast of Esther, Seventeenth of Tamuz) </i>Selichos<i> are recited. On days when </i>Tachanun<i> is omitted (see below) the chazzan continues with Half Kaddish. (14 and 15 Adar Rishon in a leap year); the entire month of Nissan; Pesach Sheini (14 Iyar); Lag BaOmer; 1-8 Sivan; 9 and 15 Av; and 29 Elul. When </i>Tachanun<i> is omitted on these days, it is also omitted at the preceding Mincha (afternoon service). </i>Tachanun<i> is also omitted in the presence of a bridegroom, in the house of a mourner during the week of mourning, and on the occasion of a circumcision if the father, the </i>sandak<i> or the </i>mohel<i> is present.</i>",
-          "instruction": true
+          "en": "<i>On ראש חודש, חול המועד, and חנוכה, הלל is recited. On Fast Days (Monday—Thursday—Monday, י׳ בטבת, תענית אסתר, י״ז בתמוז) </i>סליחות<i> are recited. On days when </i>תחנון<i> is omitted (see below) the חזן continues with חצי קדיש. (14 and 15 אדר ראשון in a leap year); the entire month of ניסן; פסח שני (14 אייר); ל״ג בעומר; 1-8 סיון; 9 and 15 אב; and 29 אלול. When </i>תחנון<i> is omitted on these days, it is also omitted at the preceding מנחה (afternoon service). </i>תחנון<i> is also omitted in the presence of a bridegroom, in the house of a mourner during the week of mourning, and on the occasion of a circumcision if the father, the </i>סנדק<i> or the </i>מוהל<i> is present.</i>",
+          "instruction": true,
+          "hidden": true
         }
       ]
     },
@@ -1873,8 +1944,9 @@
       "paragraphs": [
         {
           "he": "בתענית ציבור ובעשי\"ת אומרים כאן אבינו מלכנו. גודל מעלת אבינו מלכנו הובא בספרים. ויסדה רבי עקיבא. ונתקן כנגד ברכות אמצעיות דתפלת י\"ח דחול. ולפי שיש בו מעין י\"ח אין אומרים בשבת.",
-          "en": "<i>During the Ten Days of Penitence, </i>Avinu Malkeinu<i> is recited here during </i>Shacharis<i>—the morning service, and </i>Mincha<i>—the afternoon service. It is also said by some congregations on public Fast Days. The number of petitions in this prayer varies with custom, but in our rite, </i>Avinu Malkeinu<i> consists of 44 petitions. Since many of them are similar to the petitions of </i>Shemoneh Esrei, Avinu Malkeinu<i> is never recited on Shabbos, when the petitions of </i>Shemoneh Esrei<i> are also omitted. This unique and moving prayer is recorded as having been recited by Rabbi Akiva. The Talmud (Maseches Taanis 25b) relates that Rabbi Eliezer once stepped down before the Ark and recited the 24 benedictions for fast days and his prayers were not answered. Rabbi Akiva stepped down after him and exclaimed, “Our Father, our King, we have no king except You. Our Father, our King, for Your sake have mercy on us,” and rain fell.</i>",
-          "instruction": true
+          "en": "<i>During the Ten Days of Penitence, </i>אבינו מלכנו<i> is recited here during </i>שחרית<i>—the morning service, and </i>מנחה<i>—the afternoon service. It is also said by some congregations on public Fast Days. The number of petitions in this prayer varies with custom, but in our rite, </i>אבינו מלכנו<i> consists of 44 petitions. Since many of them are similar to the petitions of </i>שמונה עשרה, אבינו מלכנו<i> is never recited on שבת, when the petitions of </i>שמונה עשרה<i> are also omitted. This unique and moving prayer is recorded as having been recited by Rabbi Akiva. The Talmud (Maseches Taanis 25b) relates that Rabbi Eliezer once stepped down before the Ark and recited the 24 benedictions for fast days and his prayers were not answered. Rabbi Akiva stepped down after him and exclaimed, “Our Father, our King, we have no king except You. Our Father, our King, for Your sake have mercy on us,” and rain fell.</i>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>אָבִֽינוּ מַלְכֵּֽנוּ</b> חָטָֽאנוּ לְפָנֶֽיךָ:",
@@ -2115,7 +2187,9 @@
       "paragraphs": [
         {
           "he": "נוהגים להרבות בתחנונים בשני וחמישי משום דאמרינן במדרש דמרע\"ה עלה בחמישי לקבל לוחות אחרונות וירד בשני. ואומרים והוא רחום. ויש במדרש דג' זקנים תקנוהו. שתפשם מלך אחד ונתנם בג' ספינות בלא מנהיג. ושלחם לים ונתפזרו למרחקים. ולמקום שבאו הציר להם מאד ועמדו בתפלה וכל אחד יסד מקצת. ובכל חלק י\"ח שמות כנגד תפלת י\"ח. וימת אותו מלך שהציר להם בתחלואים רעים. ושלחו תפלתם בכל תפוצות ישראל לאמרה בשני וחמישי (ע\"פ מחזור מכל השנה)",
-          "en": "<i>This group of somber plaints, known as the “long </i>Vehu Rachum<i>” is recited in the morning service on Mondays and Thursdays, except on days when </i>Tachanun<i> is omitted. The origin of these seven prayers is shrouded in legend. It has been suggested that they were composed during the terrible persecutions at the hands of the Goths in seventh-century Spain. It has been said, “Whoever can read this ‘long </i>Vehu Rachum<i>’ prayer without emotion has lost all feeling for what is great and noble.” Despite all the repetition in these cries for forgiveness, mercy, help, and protection, the effect is not tiring; because here it is not merely an individual soul, but the soul of an entire people that utters these laments and supplications, that gives voice to this woe of nearly two thousand years. Moses ascended Mount Sinai to receive the Second Tablets on the fifth day of the week, and he returned to the people on the second day of the week, bringing them the new tablets as a security for the Divine covenant and as confirmation of God’s atonement for their transgression. Ever since, the second and fifth day of each week, Monday and Thursday, have been days of summons to the Jewish people to assemble anew before God and to reaffirm their sincere “return” to the Law of God. Our regular service is therefore augmented on these days by these additional supplications.</i>",
+          "en": "<i>This group of somber plaints, known as the “long </i>והוא רחום<i>” is recited in the morning service on Mondays and Thursdays, except on days when </i>תחנון<i> is omitted. The origin of these seven prayers is shrouded in legend. It has been suggested that they were composed during the terrible persecutions at the hands of the Goths in seventh-century Spain. It has been said, “Whoever can read this ‘long </i>והוא רחום<i>’ prayer without emotion has lost all feeling for what is great and noble.” Despite all the repetition in these cries for forgiveness, mercy, help, and protection, the effect is not tiring; because here it is not merely an individual soul, but the soul of an entire people that utters these laments and supplications, that gives voice to this woe of nearly two thousand years. Moses ascended Mount Sinai to receive the Second Tablets on the fifth day of the week, and he returned to the people on the second day of the week, bringing them the new tablets as a security for the Divine covenant and as confirmation of God’s atonement for their transgression. Ever since, the second and fifth day of each week, Monday and Thursday, have been days of summons to the Jewish people to assemble anew before God and to reaffirm their sincere “return” to the Law of God. Our regular service is therefore augmented on these days by these additional supplications.</i>",
+          "shortHe": "בשני וחמישי:",
+          "shortEn": "On Mondays and Thursdays:",
           "instruction": true
         },
         {
@@ -2278,8 +2352,8 @@
       "paragraphs": [
         {
           "he": "בראש חודש ובחוה\"מ פסח מדלגין:",
-          "instruction": true,
-          "condition": "FULL_HALLEL"
+          "condition": "FULL_HALLEL",
+          "instruction": true
         },
         {
           "he": "<b>לֹא</b> לָֽנוּ יְהֹוָה לֹא לָֽנוּ כִּי לְשִׁמְךָ תֵּן כָּבוֹד עַל־חַסְדְּךָ עַל־אֲמִתֶּֽךָ: לָֽמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה־נָא אֱלֹהֵיהֶם: וֵאלֹהֵֽינוּ בַשָּׁמָֽיִם כֹּל אֲשֶׁר־חָפֵץ עָשָׂה: עֲצַבֵּיהֶם כֶּֽסֶף וְזָהָב מַעֲשֵׂה יְדֵי אָדָם: פֶּה־לָהֶם וְלֹא יְדַבֵּֽרוּ עֵינַֽיִם לָהֶם וְלֹא יִרְאוּ: אָזְנַֽיִם לָהֶם וְלֹא יִשְׁמָֽעוּ אַף לָהֶם וְלֹא יְרִיחוּן: יְדֵיהֶם וְלֹא יְמִישׁוּן רַגְלֵיהֶם וְלֹא יְהַלֵּֽכוּ לֹא־יֶהְגּוּ בִּגְרוֹנָם: כְּמוֹהֶם יִהְיוּ עֹשֵׂיהֶם כֹּל אֲשֶׁר־בֹּטֵֽחַ בָּהֶם: יִשְׂרָאֵל בְּטַח בַּיהֹוָה עֶזְרָם וּמָגִנָּם הוּא: בֵּית אַהֲרֹן בִּטְחוּ בַיהֹוָה עֶזְרָם וּמָגִנָּם הוּא: יִרְאֵי יְהֹוָה בִּטְחוּ בַיהֹוָה עֶזְרָם וּמָגִנָּם הוּא:",
@@ -2297,8 +2371,8 @@
       "paragraphs": [
         {
           "he": "בראש חודש ובחוה\"מ פסח מדלגין:",
-          "instruction": true,
-          "condition": "FULL_HALLEL"
+          "condition": "FULL_HALLEL",
+          "instruction": true
         },
         {
           "he": "<b>אָהַֽבְתִּי</b> כִּי־יִשְׁמַע יְהֹוָה אֶת־קוֹלִי תַּחֲנוּנָי: כִּי־הִטָּה אָזְנוֹ לִי וּבְיָמַי אֶקְרָא: אֲפָפֽוּנִי חֶבְלֵי־מָֽוֶת וּמְצָרֵי שְׁאוֹל מְצָאֽוּנִי צָרָה וְיָגוֹן אֶמְצָא: וּבְשֵׁם־יְהֹוָה אֶקְרָא אָנָּה יְהֹוָה מַלְּטָה נַפְשִׁי: חַנּוּן יְהֹוָה וְצַדִּיק וֵאלֹהֵֽינוּ מְרַחֵם: שֹׁמֵר פְּתָאיִם יְהֹוָה דַּלּוֹתִי וְלִי יְהוֹשִֽׁיעַ: שׁוּבִי נַפְשִׁי לִמְנוּחָֽיְכִי כִּי־יְהֹוָה גָּמַל עָלָֽיְכִי: כִּי חִלַּֽצְתָּ נַפְשִׁי מִמָּֽוֶת אֶת־עֵינִי מִן־דִּמְעָה אֶת־רַגְלִי מִדֶּֽחִי: אֶתְהַלֵּךְ לִפְנֵי יְהֹוָה בְּאַרְצוֹת הַחַיִּים: הֶאֱמַֽנְתִּי כִּי אֲדַבֵּר אֲנִי עָנִֽיתִי מְאֹד: אֲנִי אָמַֽרְתִּי בְחָפְזִי כָּל־הָאָדָם כֹּזֵב:",
@@ -2384,7 +2458,7 @@
       "paragraphs": [
         {
           "he": "ש\"ץ אומר חצי קדיש:",
-          "en": "<i>The </i>Chazzan<i> recites the Half Kaddish</i>",
+          "en": "<i>The </i>חזן<i> recites the חצי קדיש</i>",
           "instruction": true
         },
         {
@@ -2409,7 +2483,8 @@
         },
         {
           "he": "אשרי ובא לציון. כשמכריזים דבר יש להכריז קודם שיתחיל החזן אשרי (מגן אברהם סי' קלב)",
-          "en": "On days when the Torah is not read continue with Ashrei.",
+          "en": "On days when the Torah is not read continue with אשרי.",
+          "shortHe": "אשרי ובא לציון.",
           "instruction": true
         }
       ]
@@ -2420,7 +2495,9 @@
       "paragraphs": [
         {
           "he": "אין אומרים אא\"א לא בר\"ח ולא בע\"פ ולא בערב יו\"כ ולא בחנוכה ולא בשני ימים של פורים קטן וגדול. ויש נוהגים שאין אומרים אותו בכל יום שאין אומרים בו תחנון. אין אומרים אא\"א בבית האבל. וצריך לאומרו מעומד.",
-          "en": "<i>The following paragraph is said on Mondays and Thursdays except on Rosh Chodesh, the eve of Pesach, Tishah b’Av, Chanukah, the 14th and 15th Adar and Adar Sheni (Purim and Purim Katan), the eve of Yom Kippur, and it is also omitted in the house of a mourner. This prayer is recited while standing, as it includes a form of viduy (</i>confession<i>) which must be said while standing. On Mondays and Thursdays, as we are about to open the Ark to take out the Seifer Torah for public reading, we realize that we have transgressed much that is written in the Torah and are unworthy even to take it into our hands. Aware of our inadequacy and unworthiness, we utter the words, “Almighty who is slow to anger etc....”, appealing to Him for forgiveness.</i>",
+          "en": "<i>The following paragraph is said on Mondays and Thursdays except on ראש חודש, the eve of פסח, תשעה באב, חנוכה, the 14th and 15th אדר and אדר שני (פורים and פורים קטן), the eve of יום כיפור, and it is also omitted in the house of a mourner. This prayer is recited while standing, as it includes a form of וידוי (</i>confession<i>) which must be said while standing. On Mondays and Thursdays, as we are about to open the Ark to take out the ספר תורה for public reading, we realize that we have transgressed much that is written in the Torah and are unworthy even to take it into our hands. Aware of our inadequacy and unworthiness, we utter the words, “Almighty who is slow to anger etc....”, appealing to Him for forgiveness.</i>",
+          "shortHe": "אומרים מעומד בשני וחמישי כשיש תחנון.",
+          "shortEn": "Said while standing. Omitted on days when תחנון is not said, and in the house of a mourner.",
           "instruction": true
         },
         {
@@ -2435,8 +2512,9 @@
       "paragraphs": [
         {
           "he": "משה רבינו ונביאים שעמו תקנו שיהו קורין בתורה בשני וחמישי. כדי שלא ישהו ישראל שלשה ימים בלא תורה. ושני וחמישי הם ימי רצון. שבשני עלה משרע\"ה לקבל לוחות אחרונים וירד בחמישי. ומתקנת עזרא שיהו קורין תלתא גברי. וכשמוציאין ס\"ת צריך לנהוג בו כבוד הרבה ויביט בו משעה שמוציאין אותו מהארון עד שמניחין אותו במקומו. ולא ידבר דברים ושיחה בטילה. כי זה הוא ביזוי התורה. (דה\"ח)",
-          "en": "Moses and the Elders with him ordained that the Torah be read in public on Shabbos, Monday and Thursday mornings. The Talmud (Maseches Baba Kama 82), notes that Ezra later instituted that three men should be called up to read a total of at least ten verses from the Torah. He also enacted that the Torah be read at the Shabbos Mincha (afternoon) service. When the Torah is removed from the Ark, great care is taken to honor it. It is escorted by as many people as possible from the moment it is taken out of the Ark until it is placed on the reading table. We embrace and kiss the Torah during the procession and refrain from idle chatter. While the Torah is being read, you must be silent and listen to each word.",
-          "instruction": true
+          "en": "Moses and the Elders with him ordained that the Torah be read in public on שבת, Monday and Thursday mornings. The Talmud (Maseches Baba Kama 82), notes that Ezra later instituted that three men should be called up to read a total of at least ten verses from the Torah. He also enacted that the Torah be read at the שבת מנחה (afternoon) service. When the Torah is removed from the Ark, great care is taken to honor it. It is escorted by as many people as possible from the moment it is taken out of the Ark until it is placed on the reading table. We embrace and kiss the Torah during the procession and refrain from idle chatter. While the Torah is being read, you must be silent and listen to each word.",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "כשפותחין הארון הקדוש אומרים זה:",
@@ -2456,7 +2534,8 @@
         {
           "he": "איתא בזהר (ויקהל דף ר\"ו.) אר\"ש כד מפקין ס\"ת בצבורא למקרי ביה מפתחי תרעי דשמיא דרחמין ומעוררין את האהבה לעילא ואיבעי ליה לבר נש למימר הכי:",
           "en": "<i>The following prayer is taken from the </i>Zohar<i> (</i>Parshas Vayakhail<i>), the basic text of Kabbalah which was written by the Mishnaic sage Rabbi Shimon bar Yochai. The </i>Zohar<i> states, “When the Torah is taken out to be read before the congregation, the heavenly gates of mercy are opened, and the Divine love is aroused; therefore one should say the following prayer.</i>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>בְּרִיךְ שְׁמֵהּ</b> דְּמָרֵֽא עָלְמָֽא. בְּרִיךְ כִּתְרָךְ וְאַתְרָךְ. יְהֵא רְעוּתָךְ עִם עַמָּךְ יִשְׂרָאֵל לְעָלַם וּפֻרְקַן יְמִינָךְ אַחֲזֵי לְעַמָּךְ בְּבֵית מַקְדְּשָׁךְ וּלְאַמְטֽוּיֵי לָֽנָא מִטּוּב נְהוֹרָךְ וּלְקַבֵּל צְלוֹתָֽנָא בְּרַחֲמִין. יְהֵא רַעֲוָא קֳדָמָךְ דְּתוֹרִיךְ לָן חַיִּין בְּטִיבֽוּ וְלֶהֱוֵי אֲנָֽא פְקִידָֽא בְּגוֹ צַדִּיקַיָּֽא לְמִרְחַם עָלַי וּלְמִנְטַר יָתִי וְיַת־כָּל־דִּי־לִי וְדִי־לְעַמָּךְ יִשְׂרָאֵל. אַנְתְּ הוּא זָן לְכֹֽלָּא וּמְפַרְנֵֽס לְכֹֽלָּא. אַנְתְּ הוּא שַׁלִּיט עַל־כֹּֽלָּא אַנְתְּ הוּא דְּשַׁלִּיט עַל־מַלְכַיָּֽא וּמַלְכוּתָֽא דִּילָךְ הִיא. אֲנָֽא עַבְדָּֽא דְקֻדְשָֽׁא בְּרִיךְ הוּא דְּסָגִֽידְנָא קַמֵּהּ וּמִקַּמֵּי דִּיקַר אוֹרַיְתֵהּ בְּכָל־עִדָּן וְעִדָּן. לָא עַל־אֱנָשׁ רָחִֽיצְנָא וְלָא עַל־בַּר־אֱלָהִין סָמִֽיכְנָא. אֶלָּֽא בֵּאלָהָא דִשְׁמַיָּֽא דְּהוּא אֱלָהָא קְשׁוֹט וְאוֹרַיְתֵהּ קְשׁוֹט וּנְבִיאֽוֹהִי קְשׁוֹט וּמַסְגֵּֽא לְמֶעְבַּֽד טָבְוָן וּקְשׁוֹט. בֵּהּ אֲנָֽא רָחִיץ וְלִשְׁמֵהּ קַדִּישָֽׁא יַקִּירָֽא אֲנָֽא אֵמַֽר תֻּשְׁבְּחָן. יְהֵא רַעֲוָא קֳדָמָךְ דְּתִפְתַּח לִבָּאי בְּאוֹרַיְתָֽא וְתַשְׁלִים מִשְׁאֲלִין דְּלִבָּאי וְלִבָּא דְכָל־עַמָּךְ יִשְׂרָאֵל לְטָב וּלְחַיִּין וְלִשְׁלָם:",
@@ -2470,7 +2549,7 @@
       "paragraphs": [
         {
           "he": "שליח ציבור:",
-          "en": "The Chazzan says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -2500,6 +2579,7 @@
         {
           "he": "חזן:",
           "en": "When the Torah is unrolled, the Reader says:",
+          "shortEn": "חזן:",
           "instruction": true
         },
         {
@@ -2523,7 +2603,7 @@
       "paragraphs": [
         {
           "he": "כשקורין אותו לתורה יאמר זה:",
-          "en": "The Kohein walks up to the Torah and says:",
+          "en": "The כהן walks up to the Torah and says:",
           "instruction": true
         },
         {
@@ -2532,7 +2612,7 @@
         },
         {
           "he": "קהל ועולה:",
-          "en": "The Congregation responds and the Kohein repeats:",
+          "en": "The Congregation responds and the כהן repeats:",
           "instruction": true
         },
         {
@@ -2541,7 +2621,7 @@
         },
         {
           "he": "ויאמר העולה:",
-          "en": "The Kohein says:",
+          "en": "The כהן says:",
           "instruction": true
         },
         {
@@ -2550,7 +2630,7 @@
         },
         {
           "he": "לאחר הקריאה מברך:",
-          "en": "After the Torah is read, the Kohein says:",
+          "en": "After the Torah is read, the כהן says:",
           "instruction": true
         },
         {
@@ -2566,6 +2646,8 @@
         {
           "he": "ארבעה צריכים להודות יורדי הים כשעלו ממנה והולכי מדברות כשיגיעו ליישוב ומי שהיה חולה ונתרפא ומי שהיה חבוש בבית האסורים ויצא. ואומרה על הס\"ת לאחר ברכה אחרונה. אם איחר יש לו תשלומין לברך כל זמן שירצה ונכון שלא לאחר שלשה ימים (שו\"ע או\"ח ריט).",
           "en": "Rav says, (Maseches Berachos 54) that four are obligated to offer thanks: persons who have safely completed a sea or land journey, or who have recovered from a serious illness, or have been released from captivity. One who is obligated to recite the blessing of thanksgiving should do so at the Torah-scroll after the blessing that follows the Torah reading. It is proper not to delay the recital of the blessing for more than three days.",
+          "shortHe": "ברכת הודאה לארבעה שצריכים להודות. ראה הוראות מלאות לפרטים.",
+          "shortEn": "Said as thanksgiving. See full instructions for details.",
           "instruction": true
         },
         {
@@ -2578,7 +2660,7 @@
         },
         {
           "he": "מי שהגיע בנו לבן י\"ג שנה ויום אחד יברך האב בשעה שבנו עולה לתורה פעם ראשונה ברכה זו בלא שם ומלכות:",
-          "en": "The following blessing is said by the father of a Bar Mitzvah, after the lad has been called to the Torah and has recited the blessing following the reading:",
+          "en": "The following blessing is said by the father of a בר מצוה, after the lad has been called to the Torah and has recited the blessing following the reading:",
           "instruction": true
         },
         {
@@ -2619,7 +2701,9 @@
       "paragraphs": [
         {
           "he": "בעת הגבהת ס\"ת לאחר הקריאה היה האר\"י ז\"ל מסתכל באותיות היטב עד שהיה מכירם לקרות והיה אומר שנמשך אור גדול על האדם ע\"י הסתכלות התורה מקרוב עד שיוכל לקרות האותיות היטב. לכן המגביה הס\"ת גולל הס\"ת על ג' דפין ומגביה ומראה כתיבתה לעם. ובעת ראייתם יש לכרוע ולומר וזאת התורה. ואין לומר וזאת התורה רק נגד הכתב של הס\"ת:",
-          "en": "When the reading of the Torah is concluded, the Half Kaddish is recited by the Reader. The Torah is then raised so that the congregation can see the script, and the congregation exclaims:",
+          "en": "When the reading of the Torah is concluded, the חצי קדיש is recited by the Reader. The Torah is then raised so that the congregation can see the script, and the congregation exclaims:",
+          "shortHe": "כשמגביהים את ספר התורה אומרים:",
+          "shortEn": "When the Torah is raised, say:",
           "instruction": true
         },
         {
@@ -2632,7 +2716,7 @@
         },
         {
           "he": "בשני וחמישי כשאומרים תחנון בשעה שהגולל גולל הס\"ת קודם שמכניסין הס\"ת להיכל יאמר הש\"ץ <b>יְהִי רָצוֹן</b> כו'. וראוי ונכון להזהיר לעם שיאמרו אמן אחר כל יהי רצון כי בקשות גדולות הם:",
-          "en": "On those Mondays and Thursdays when Tachanun is said, before returning the Torah to the Ark, the Chazzan recites:",
+          "en": "On those Mondays and Thursdays when תחנון is said, before returning the Torah to the Ark, the חזן recites:",
           "condition": "VEHU_RACHUM",
           "instruction": true
         },
@@ -2669,7 +2753,7 @@
       "paragraphs": [
         {
           "he": "בשני ובחמישי ושאר ימים שמוציאין ספר תורה אומרים יהללו כשמחזירים הס\"ת למקומו. ואומר החזן:",
-          "en": "On Mondays, Thursdays and other days when the Torah is read, as the Sefer Torah is returned to the Ark the Chazzan takes the Torah and says:",
+          "en": "On Mondays, Thursdays and other days when the Torah is read, as the ספר תורה is returned to the Ark the חזן takes the Torah and says:",
           "instruction": true
         },
         {
@@ -2719,7 +2803,8 @@
         {
           "he": "מה שתקנו לאומרו בסוף התפלה מפני שאומר במדרש תלים אמר ר' שמעון בר אבא אתה מוצא י\"ח מזמורים מראש הספר ועד פסוק זה ואשרי האיש ולמה רגשו גוים חד הוא כנגד י\"ח ברכות שאדם מתפלל בכל יום. אדם אומר לחבירו תתעני צלותך כך דוד המלך לאחר ששר י\"ח שירות ותושבחות אמר יענך ה' ביום צרה והכי איתא בירושלמי. ובשבתות ובימים טובים אין אומרים אותו מפני שהוא מזמור של תחנה וגם הוא מתחיל יענך ה' ביום צרה ושבתות וימים טובים אינם ימי צרה אלא ימי שמחה. (אבודרהם)",
           "en": "According to Rabbi S.R. Hirsch, this psalm is addressed to David by the people of Israel. It is a testimonial of trust that the people have in the Divinely-appointed king, who is accustomed to victory and triumph. At the same time, it proclaims the eternal truth that the victories which our king wins for our people are to be attributed not to his bravery, nor to his sword, nor to his soldiers, but solely to his relationship with God, His Sanctuary, and His Law.",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>לַמְנַצֵּֽחַ</b> מִזְמוֹר לְדָוִד: יַעַנְךָ יְהֹוָה בְּיוֹם צָרָה יְשַׂגֶּבְ֒ךָ שֵׁם אֱלֺהֵי יַעֲקֹב: יִשְׁלַח עֶזְרְךָ מִקֹּֽדֶשׁ וּמִצִּיּוֹן יִסְעָדֶֽךָּ: יִזְכֹּר כָּל מִנְחֹתֶֽיךָ וְעוֹלָתְ֒ךָ יְדַשְּׁ֒נֶה סֶּֽלָה: יִתֶּן לְךָ כִלְ֒בָבֶֽךָ וְכָל עֲצָתְ֒ךָ יְמַלֵּא: נְרַנְּ֒נָה בִּישׁוּעָתֶֽךָ וּבְשֵׁם אֱלֺהֵֽינוּ נִדְגֹּל יְמַלֵּא יְהֹוָה כָּל מִשְׁאֲלוֹתֶֽיךָ: עַתָּה יָדַֽעְתִּי כִּי הוֹשִֽׁיעַ יְהֹוָה מְשִׁיחוֹ יַעֲנֵֽהוּ מִשְּׁ֒מֵי קָדְשׁוֹ בִּגְ֒בוּרוֹת יֵֽשַׁע יְמִינוֹ: אֵֽלֶּה בָרֶֽכֶב וְאֵֽלֶּה בַסּוּסִים וַאֲנַֽחְנוּ בְּשֵׁם יְהֹוָה אֱלֺהֵֽינוּ נַזְכִּיר: הֵֽמָּה כָּרְ֒עוּ וְנָפָֽלוּ וַאֲנַֽחְנוּ קַֽמְנוּ וַנִּתְעוֹדָד: יְהֹוָה הוֹשִׁיעָה הַמֶּֽלֶךְ יַעֲנֵֽנוּ בְיוֹם קָרְאֵֽנוּ:",
@@ -2734,8 +2819,9 @@
       "paragraphs": [
         {
           "he": "מה שתקנו סדר קדושה בסוף התפלה בעבור עמי הארץ המאחרים לבא לתפלה שלא יפסידו שמיעת הקדושה. דאמרינן בשלהי סוטה אמאי קאי עלמא אסדרא דקדושה ואיהא שמיה רבה דאגדתא. ולכך תקנו לתרגם סדר קדושה זה כדי שיבינו עמי הארץ שאין מכירים לדבר בלשון הקדש אלא בלשון תרגום שהיו רגילין לדבר בו באותו זמן. (אבודרהם)",
-          "en": "<i>This portion, known as </i>Kedushas d’Sidra,<i> was introduced at the conclusion of the morning service to accomodate those who came to the synagogue too late to hear the </i>Kedushah<i> in </i>Shemoneh Esrei.<i> The Talmud (Maseches Sotah 49a) declares that the world is preserved solely by virtue of this </i>Kedushah,<i> and by the virtue of our answering, “May His great Name,” which is part of the </i>Kaddish<i> recited following the study of the Aggadah. Because of its importance, a vernacular translation in Aramaic was added, so that even those ignorant of Hebrew would understand the sacred words.</i>",
-          "instruction": true
+          "en": "<i>This portion, known as </i>קדושה דסידרא,<i> was introduced at the conclusion of the morning service to accommodate those who came to the synagogue too late to hear the </i>קדושה<i> in </i>שמונה עשרה.<i> The Talmud (Maseches Sotah 49a) declares that the world is preserved solely by virtue of this </i>קדושה,<i> and by the virtue of our answering, “May His great Name,” which is part of the </i>קדיש<i> recited following the study of the Aggadah. Because of its importance, a vernacular translation in Aramaic was added, so that even those ignorant of Hebrew would understand the sacred words.</i>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>וּבָא לְצִיּוֹן</b> גּוֹאֵל וּלְשָׁבֵי פֶֽשַׁע בְּיַעֲקֹב נְאֻם יְהֹוָה: וַאֲנִי זֹאת בְּרִיתִי אֹתָם אָמַר יְהֹוָה רוּחִי אֲשֶׁר עָלֶֽיךָ וּדְבָרַי אֲשֶׁר שַֽׂמְתִּי בְּפִֽיךָ לֺא יָמֽוּשׁוּ מִפִּֽיךָ וּמִפִּי זַרְעֲךָ וּמִפִּי זֶֽרַע זַרְעֲךָ אָמַר יְהֹוָה מֵעַתָּה וְעַד עוֹלָם:",
@@ -3179,7 +3265,8 @@
         {
           "he": "נהגו לומר בכל ימי השבוע השיר שהיו הלוים אומרים במקדש. ומקורו במס' סופרים (מס' סופרים י\"ח, א) לפיכך נהגו העם לומר מזמורים בעונתן. דתנינן תמן (תמיד פ\"ז מ\"ד) השיר שהיו הלוים אומרים בביהמ\"ק וכו'. שכל המזכיר פסוק בעונתו מעלה עליו כאילו בונה מזבח חדש ומקריב עליו קרבן. ע\"כ. (עץ יוסף)",
           "en": "<i>The custom of reciting a different psalm each day of the week originated in the Temple. The </i>Mishnah<i> (Maseches Tamid 7:4) describes the psalms which were chanted by the Levites each day during the service.</i>",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "בראשון בשבת:",
@@ -3286,8 +3373,9 @@
       "paragraphs": [
         {
           "he": "נוהגין בספרד לומר מזמור ברכי נפשי בראש חדש לפי שיש בו עשה ירח למועדים (טור אורח חיים תכג)",
-          "en": "The following psalm (104) is recited in many synagogues on Rosh Chodesh days, following the daily psalm.",
-          "instruction": true
+          "en": "The following psalm (104) is recited in many synagogues on ראש חודש days, following the daily psalm.",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>בָּרְ֒כִי נַפְשִׁי</b> אֶת־יְהֹוָה יְהֹוָה אֱלֺהַי גָּדַֽלְתָּ מְאֹד, הוֹד וְהָדָר לָבָֽשְׁתָּ: עֹֽטֶה אוֹר כַּשַּׂלְמָה, נוֹטֶה שָׁמַֽיִם כַּיְרִיעָה: הַמְקָרֶה בַמַּֽיִם עֲלִיּוֹתָיו הַשָּׂם־עָבִים רְכוּבוֹ, הַמְהַלֵּךְ עַל־כַּנְפֵי־רֽוּחַ: עֹשֶׂה מַלְאָכָיו רוּחוֹת, מְשָׁרְ֒תָיו אֵשׁ לֺהֵט: יָסַד אֶֽרֶץ עַל־מְכוֹנֶֽיהָ, בַּל־תִּמּוֹט עוֹלָם וָעֶד:",
@@ -3326,7 +3414,9 @@
       "paragraphs": [
         {
           "he": "מנהג טוב לומר אחר כל תפלה מזמור לדוד ה׳‬ אורי וישעי. ובפרט מר״ח אלול עד הושענא רבא (מורה באצבע סי' לז).",
-          "en": "The following psalm (27) is recited at the conclusion of services, morning and evenings, from the first day of Elul, through Shemini Atzeres. Others say only until Hoasha’na Rabbah. The psalm voices our prayer that God will be our light on Rosh Hashana enabling us to repel the darkness of sin through true repentance, and that He will be our salvation on Yom Kippur, through His compassionate atonement of our sins.",
+          "en": "The following psalm (27) is recited at the conclusion of services, morning and evenings, from the first day of אלול, through שמיני עצרת. Others say only until הושענא רבא. The psalm voices our prayer that God will be our light on ראש השנה enabling us to repel the darkness of sin through true repentance, and that He will be our salvation on יום כיפור, through His compassionate atonement of our sins.",
+          "shortHe": "אומרים מראש חודש אלול עד הושענא רבא.",
+          "shortEn": "Said from the first day of אלול through הושענא רבא.",
           "instruction": true
         },
         {
@@ -3447,7 +3537,7 @@
       "paragraphs": [
         {
           "he": "ואומר שליח צבור:",
-          "en": "The Chazzan says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -3456,7 +3546,7 @@
         },
         {
           "he": "ועונין הקהל:",
-          "en": "The Congregation responds and the Chazzan repeats:",
+          "en": "The Congregation responds and the חזן repeats:",
           "instruction": true
         },
         {
@@ -3472,7 +3562,7 @@
         {
           "he": "<b>זכירת יציאת מצרים</b>",
           "en": "<b>The Exodus</b>",
-          "instruction": true
+          "heading": true
         },
         {
           "he": "<b>לְמַֽעַן</b> תִּזְכֹּר אֶת יוֹם צֵאתְ֒ךָ מֵאֶֽרֶץ מִצְרַֽיִם כֹּל יְמֵי חַיֶּֽיךָ:",
@@ -3481,7 +3571,7 @@
         {
           "he": "<b>זכירת מעמד הר סיני</b>",
           "en": "<b>The Revelation at Mount Sinai</b>",
-          "instruction": true
+          "heading": true
         },
         {
           "he": "<b>רַק</b> הִשָּֽׁמֶר לְךָ וּשְׁמֹר נַפְשְׁ֒ךָ מְאֹד פֶּן תִּשְׁכַּח אֶת הַדְּ֒בָרִים אֲשֶׁר רָאוּ עֵינֶֽיךָ וּפֶן יָסֽוּרוּ מִלְּ֒בָבְ֒ךָ כֹּל יְמֵי חַיֶּֽיךָ, וְהוֹדַעְתָּם לְבָנֶֽיךָ וְלִבְנֵי בָנֶֽיךָ: יוֹם אֲשֶׁר עָמַֽדְתָּ לִפְנֵי יְהֹוָה אֱלֺהֶֽיךָ בְּחֹרֵב:",
@@ -3490,7 +3580,7 @@
         {
           "he": "<b>זכירת מחיית עמלק</b>",
           "en": "<b>The Attack of Amalek</b>",
-          "instruction": true
+          "heading": true
         },
         {
           "he": "<b>זָכוֹר</b> אֵת אֲשֶׁר עָשָׂה לְךָ עֲמָלֵק, בַּדֶּֽרֶךְ בְּצֵאתְ֒כֶם מִמִּצְרָֽיִם: אֲשֶׁר קָרְ֒ךָ בַּדֶּֽרֶךְ וַיְזַנֵּב בְּךָ כָּל הַנֶּחֱשָׁלִים אַחֲרֶֽיךָ, וְאַתָּה עָיֵף וְיָגֵֽעַ, וְלֺא יָרֵא אֱלֺהִים: וְהָיָה בְּהָנִֽיחַ יְהֹוָה אֱלֺהֶֽיךָ לְךָ, מִכָּל אֹיְ֒בֶֽיךָ מִסָּבִיב, בָּאָֽרֶץ אֲשֶׁר יְהֹוָה אֱלֺהֶֽיךָ נֹתֵן לְךָ נַחֲלָה לְרִשְׁתָּהּ, תִּמְחֶה אֶת זֵֽכֶר עֲמָלֵק מִתַּחַת הַשָּׁמָֽיִם, לֺא תִּשְׁכָּח:",
@@ -3499,7 +3589,7 @@
         {
           "he": "<b>זכירת מעשה העגל</b>",
           "en": "<b>The Sin of the Golden Calf</b>",
-          "instruction": true
+          "heading": true
         },
         {
           "he": "<b>זְכֹר</b> אַל תִּשְׁכַּח אֵת אֲשֶׁר הִקְצַֽפְתָּ אֶת יְהֹוָה אֱלֺהֶֽיךָ בַּמִּדְבָּר:",
@@ -3508,7 +3598,7 @@
         {
           "he": "<b>זכירת מעשה מרים</b>",
           "en": "<b>What Happened to Miriam</b>",
-          "instruction": true
+          "heading": true
         },
         {
           "he": "<b>זָכוֹר</b> אֵת אֲשֶׁר עָשָׂה יְהֹוָה אֱלֺהֶֽיךָ לְמִרְיָם, בַּדֶּֽרֶךְ בְּצֵאתְ֒כֶם מִמִּצְרָֽיִם:",
@@ -3517,7 +3607,7 @@
         {
           "he": "<b>זכירת השבת</b>",
           "en": "<b>The Sabbath</b>",
-          "instruction": true
+          "heading": true
         },
         {
           "he": "<b>זָכוֹר</b> אֶת יוֹם הַשַּׁבָּת לְקַדְּ֒שׁוֹ:",

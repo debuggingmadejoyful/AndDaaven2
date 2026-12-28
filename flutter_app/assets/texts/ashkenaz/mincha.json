@@ -14,7 +14,7 @@
         },
         {
           "he": "ואומר החזן חצי קדיש:",
-          "en": "The Half-Kaddish is recited by the Chazzan",
+          "en": "The חצי קדיש is recited by the חזן",
           "instruction": true
         },
         {
@@ -45,7 +45,9 @@
       "paragraphs": [
         {
           "he": "המתפלל צריך שיכוין בליבו פירוש המילות שהוא מוציא בשפתיו. ואם אינו יכול לכוין פירוש המילות לכל הפחות צריך שיחשוב בשעת התפילה בדברים המכניעים את הלב ומכוונים את לבו לאביו שבשמים. יכוין רגליו זה אצל זה כאילו אינן אלא אחת. ויזהר להתפלל בלחש. ולא ירמוז בעיניו ולא יקרוץ בשפתיו ולא יראה באצבעותיו ואינו פוסק אפילו לקדיש וקדושה (קיצשו\"ע יח)",
-          "en": "<i>Fundamentals of </i>Kuzari,<i> (Metsudah Publications, 1979) pages 269, 271, 273.</i><br><i>When reciting </i>Shemoneh Esrei,<i> you must adhere to these rules:</i><br><i>1. Before beginning the prayer, take three steps backwards and then return to your former position. Upon completing the prayer, take three steps backwards and return.</i><br><i>2. Keep your feet together.</i><br><i>3. Concentrate on the meaning of the words you are uttering. Remove all distracting thoughts and worries from your mind.</i><br><i>4. You may not interrupt </i>Shemoneh Esrei<i> by talking, not even by answering Amein. If you should hear </i>Kedushah, Kaddish,<i> or </i>Barechu<i> while saying the </i>Shemoneh Esrei,<i> you should remain silent and listen to the Chazzan’s words.</i><br><i>5. At the beginning and end of the first blessing, at the beginning and end of the blessing that begins: “We are thankful to You,” (page 133) and ends with “The Beneficent is Your Name,” (page 140) we half-kneel and bow in the following manner: At the word “Blessed,” bend your knees; at the word “You,” bend forward until the vertebrae of your spinal cord are loosened; at “Adonoy,” return to your upright position in keeping with the verse, “Adonoy straightens the bent” (Psalms 146:8).</i><br><i>6. Each individual recites </i>Shemoneh Esrei<i> in silence. Only the prayer leader, the </i>Chazzan,<i> ever recites it aloud, and then only after the entire congregation, himself included, has recited it silently.</i>",
+          "en": "<i>Fundamentals of </i>Kuzari,<i> (Metsudah Publications, 1979) pages 269, 271, 273.</i><br><i>When reciting </i>שמונה עשרה,<i> you must adhere to these rules:</i><br><i>1. Before beginning the prayer, take three steps backwards and then return to your former position. Upon completing the prayer, take three steps backwards and return.</i><br><i>2. Keep your feet together.</i><br><i>3. Concentrate on the meaning of the words you are uttering. Remove all distracting thoughts and worries from your mind.</i><br><i>4. You may not interrupt </i>שמונה עשרה<i> by talking, not even by answering אמן. If you should hear </i>קדושה, קדיש,<i> or </i>ברכו<i> while saying the </i>שמונה עשרה,<i> you should remain silent and listen to the words of the חזן.</i><br><i>5. At the beginning and end of the first blessing, at the beginning and end of the blessing that begins: “We are thankful to You,” and ends with “The Beneficent is Your Name,” we half-kneel and bow in the following manner: At the word “Blessed,” bend your knees; at the word “You,” bend forward until the vertebrae of your spinal cord are loosened; at “ה׳,” return to your upright position in keeping with the verse, “ה׳ straightens the bent” (Psalms 146:8).</i><br><i>6. Each individual recites </i>שמונה עשרה<i> in silence. Only the prayer leader, the </i>חזן,<i> ever recites it aloud, and then only after the entire congregation, himself included, has recited it silently.</i>",
+          "shortHe": "מתפללים בלחש בעמידה ברגליים צמודות. פוסעים שלוש פסיעות אחורה ושלוש קדימה, כורעים ברך ב'ברוך', משתחווים ב'אתה', ונזקפים ב'ה''.",
+          "shortEn": "The following is said silently and standing with feet together. Take three steps backward and three steps forward, then bend your knees at ברוך, bow at אתה, and straighten at יהוה.",
           "instruction": true
         },
         {
@@ -67,7 +69,9 @@
         },
         {
           "he": "אם לא אמר זכרנו ונזכר לאחר שכבר אמר בא\"י אינו חוזר אבל אם נזכר קודם שאמר השם אף שאמר ברוך אתה אומר זכרנו כו' מלך עוזר כסדר. הטועה ומזכיר זכרנו בשאר ימות השנה אם נזכר קודם שאמר וכתבנו פוסק ומתחיל מלך עוזר וגו' אבל אם אמר וכתבנו חוזר לראש התפלה. (דה\"ח)",
-          "en": "If you forgot to say this, and became aware of your omission before saying the blessing, you should recite it. If you have already said “Blessed are You Adonoy,” you must continue the prayers without saying “Remember.”",
+          "en": "If you forgot to say this, and became aware of your omission before saying the blessing, you should recite it. If you have already said “Blessed are You ה׳,” you must continue the prayers without saying “Remember.”",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -87,7 +91,7 @@
         },
         {
           "he": "בקיץ:",
-          "en": "From the Musaf of the first day of Pesach until the Musaf of Shemini Atzeres one should say:",
+          "en": "From the מוסף of the first day of פסח until the מוסף of שמיני עצרת one should say:",
           "condition": "MORID_HATAL",
           "instruction": true
         },
@@ -98,7 +102,7 @@
         },
         {
           "he": "בחורף:",
-          "en": "<i>From the Musaf of </i>Shemini Atzeres<i> until the </i>Musaf<i> of the first day of Pesach you should say:</i>",
+          "en": "<i>From the מוסף of </i>שמיני עצרת<i> until the </i>מוסף<i> of the first day of פסח you should say:</i>",
           "condition": "MASHIV_HARUACH",
           "instruction": true
         },
@@ -109,7 +113,9 @@
         },
         {
           "he": "טעה ולא אמר בחורף משיב הרוח ומוריד הגשם אם נזכר קודם שאמר הברכה מחיה המתים אומרו במקום שנזכר. אבל אם לא נזכר עד לאחר שסיים הברכה מחיה המתים צריך לחזור לראש התפלה. ואם נסתפק לו אם אמר משיב הרוח או לא אמר. אם הוא לאחר שלושים יום חזקתו שגם עתה התפלל כראוי. אבל בתוך שלושים יום צריך לחזור ולהתפלל (קיצור שו\"ע יט)",
-          "en": "<i>If you neglected to say this, and became aware of your omission before saying the blessing מְחַיֵּה הַמֵּתִים, “the Resurrector of the dead,” you must say it at that time. If you reminded yourself after saying וְנֶאֱמָן אַתָּה “You are faithful,” you must repeat it and then complete the blessing of מְחַיֵּה הַמֵּתִים. If you became aware of your omission after starting the blessing אַתָּה קָדוֹשׁ “You are holy,” even if you only said the word “You,” say the Shemoneh Esrei from the beginning. If during the first thirty days after </i>Shemini Atzeres<i> you are in doubt whether you said it, you must assume that you didnot say it. After thirty days, however, since you have become accustomed to saying it, you may assume that you recited the proper phrase and you need not repeat the Shemoneh Esrei.</i>",
+          "en": "<i>If you neglected to say this, and became aware of your omission before saying the blessing מְחַיֵּה הַמֵּתִים, “the Resurrector of the dead,” you must say it at that time. If you reminded yourself after saying וְנֶאֱמָן אַתָּה “You are faithful,” you must repeat it and then complete the blessing of מְחַיֵּה הַמֵּתִים. If you became aware of your omission after starting the blessing אַתָּה קָדוֹשׁ “You are holy,” even if you only said the word “You,” say the שמונה עשרה from the beginning. If during the first thirty days after </i>שמיני עצרת<i> you are in doubt whether you said it, you must assume that you did not say it. After thirty days, however, since you have become accustomed to saying it, you may assume that you recited the proper phrase and you need not repeat the שמונה עשרה.</i>",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "MASHIV_HARUACH",
           "instruction": true
         },
@@ -125,6 +131,8 @@
         {
           "he": "אם שכח לומר מי כמוך דינו כמו בזכרנו.",
           "en": "If you forgot to say this, the same law applies as above concerning “Remember us for life.”",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -134,7 +142,8 @@
         },
         {
           "he": "בחזרת הש\"ץ אומרים כאן קדושה:",
-          "en": "(When the Chazzan repeats the Shemoneh Esrei, the Kedushah is said here)",
+          "en": "(During חזרת הש״ץ, the קדושה is said here)",
+          "shortEn": "During חזרת הש״ץ:",
           "instruction": true
         }
       ]
@@ -158,7 +167,9 @@
         },
         {
           "he": "אם טעה וסיים האל הקדוש אם נזכר בתוך כדי דיבור ואמר המלך הקדוש יצא ואם לאו צריך לחזור לראש התפלה וה\"ה אם מסופק אם אמר צריך לחזור לראש. ובימות השנה אם אמר המלך הקדוש אינו חוזר.",
-          "en": "If you mistakenly said, “the Almighty” instead of “the King,” or if you are in doubt—if you realized your error after a lapse of time sufficient to utter a three word greeting (Shalom Aleichem Rebbe), or if you had already started the next blessing, you must say the Shmoneh Esrei from the beginning. If you became aware of your error before that, you should immediately say “the King the Holy One” and continue your prayers.",
+          "en": "If you mistakenly said, “the Almighty” instead of “the King,” or if you are in doubt—if you realized your error after a lapse of time sufficient to utter a three word greeting (שלום עליך רבי), or if you had already started the next blessing, you must say the שמונה עשרה from the beginning. If you became aware of your error before that, you should immediately say “the King the Holy One” and continue your prayers.",
+          "shortHe": "אם טעה, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         }
@@ -170,7 +181,8 @@
       "paragraphs": [
         {
           "he": "קהל וחזן:",
-          "en": "The Congregation says and the Chazzan repeats:",
+          "en": "The Congregation says and the חזן repeats:",
+          "shortEn": "Congregation and חזן:",
           "instruction": true
         },
         {
@@ -179,7 +191,8 @@
         },
         {
           "he": "קהל וחזן:",
-          "en": "Congregation says and Chazzan repeats:",
+          "en": "Congregation says and חזן repeats:",
+          "shortEn": "Congregation and חזן:",
           "instruction": true
         },
         {
@@ -188,7 +201,7 @@
         },
         {
           "he": "שליח ציבור:",
-          "en": "The Chazzan says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -197,7 +210,8 @@
         },
         {
           "he": "קהל וחזן:",
-          "en": "Congregation says and Chazzan repeats:",
+          "en": "Congregation says and חזן repeats:",
+          "shortEn": "Congregation and חזן:",
           "instruction": true
         },
         {
@@ -206,7 +220,7 @@
         },
         {
           "he": "שליח ציבור:",
-          "en": "The Chazzan says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -215,7 +229,8 @@
         },
         {
           "he": "קהל וחזן:",
-          "en": "Congregation says and Chazzan repeats:",
+          "en": "Congregation says and חזן repeats:",
+          "shortEn": "Congregation and חזן:",
           "instruction": true
         },
         {
@@ -224,7 +239,7 @@
         },
         {
           "he": "שליח ציבור:",
-          "en": "The Chazzan says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -277,7 +292,7 @@
         },
         {
           "he": "(בתענית ציבור אומר כאן הש\"ץ <b>עֲנֵֽנוּ</b>)",
-          "en": "(On Fast Days, the Chazzan says “Answer us” and concludes, “Blessed are ... Who responds at times of trouble.”)",
+          "en": "(On Fast Days, the חזן says “Answer us” and concludes, “Blessed are ... Who responds at times of trouble.”)",
           "condition": "FAST_DAY",
           "instruction": true
         }
@@ -316,9 +331,10 @@
         },
         {
           "he": "בימות החמה:",
-          "en": "<i>From the first say of Pesach until the evening service [</i>Maariv<i>] on December 4, or, on a civil leap year, December 5, we say the following line.</i>",
+          "en": "<i>From the first day of פסח until the evening service [</i>ערבית<i>] on December 4, or, on a civil leap year, December 5, we say the following line.</i>",
           "condition": "VTEN_BRACHA",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "בְּרָכָה",
@@ -327,9 +343,10 @@
         },
         {
           "he": "בימות הגשמים:",
-          "en": "<i>From the evening service [</i>Maariv<i>] on December 4, or, on a civil leap year, December 5, until the First day of Pesach, we say the following line.</i>",
+          "en": "<i>From the evening service [</i>ערבית<i>] on December 4, or, on a civil leap year, December 5, until the first day of פסח, we say the following line.</i>",
           "condition": "VTEN_TAL_UMATAR",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "טַל וּמָטָר לִבְרָכָה",
@@ -342,7 +359,9 @@
         },
         {
           "he": "אם שכח לומר טַל וּמָטָר ונזכר קודם שהתחיל תְּקַע אומרו במקום שנזכר. התחיל לומר תְּקַע יאמרנה בשׁוֹמֵֽעַ תְּפִלָּה. ואם לא נזכר בש\"ת יאמרנה בין ש\"ת לרְצֵה. שכח גם שם אם נזכר קודם שעקר רגליו חוזר לברכת השנים ויתחיל בָּרֵךְ עָלֵֽינוּ ויתפלל כסדר. ואם עקר רגליו חוזר לראש התפלה.",
-          "en": "* If you forgot to say this and became aware of your omission before concluding the blessing, you may say it at that time and conclude the blessing. If you became aware of your omission after saying the blessing, continue the prayers, and before concluding the 16th blessing שׁוֹמֵעַ תְּפִילָּה, “Who heeds prayer,” say: וְתֵן טַל וּמָטָר לִבְרָכָה כִּי אַתָּה וגו’ “bestow dew and rain for blessing, for you heed etc.”. If you reminded yourself after concluding the blessing שׁוֹמֵעַ תְּפִילָּה, but before you started רְצֵה, “be pleased,” you may say: “bestow dew and rain,” וְתֵן טַל וּמָטָר and then continue with רְצֵה . If you remembered after that you must go back and say the 9th blessing, בָּרֵךְ עָלֵינוּ, and continue from there. But if you became aware of your omission after concluding the entire Shemoneh Esrei [and taking three steps backwards] you must repeat the entire Shemoneh Esrei.",
+          "en": "* If you forgot to say this and became aware of your omission before concluding the blessing, you may say it at that time and conclude the blessing. If you became aware of your omission after saying the blessing, continue the prayers, and before concluding the 16th blessing שׁוֹמֵעַ תְּפִילָּה, “Who heeds prayer,” say: וְתֵן טַל וּמָטָר לִבְרָכָה כִּי אַתָּה וגו’ “bestow dew and rain for blessing, for you heed etc.”. If you reminded yourself after concluding the blessing שׁוֹמֵעַ תְּפִילָּה, but before you started רְצֵה, “be pleased,” you may say: “bestow dew and rain,” וְתֵן טַל וּמָטָר and then continue with רְצֵה . If you remembered after that you must go back and say the 9th blessing, בָּרֵךְ עָלֵינוּ, and continue from there. But if you became aware of your omission after concluding the entire שמונה עשרה [and taking three steps backwards] you must repeat the entire שמונה עשרה.",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "VTEN_TAL_UMATAR",
           "instruction": true
         }
@@ -377,7 +396,9 @@
         },
         {
           "he": "בכל השנה אם אמר המלך המשפט יצא וא\"צ לחזור. ובעשי\"ת אם טעה ואמר מלך אוהב צדקה ומשפט אם נזכר תוך כדי דבור אומר המלך המשפט. ואם לאחר כ\"ד לא יאמר ואין מחזירין אותו.",
-          "en": "If you mistakenly said, “King, Lover of righteousness and justice,” instead of “the King of Justice” and became aware of your mistake within the time it takes to utter the three word greeting (Sholom Aleichem Rebbe), you should immediately say “the King of Justice.” If you remembered after that interval, you may continue the Shemoneh Esrei since the word “King” was mentioned in the regular blessing.",
+          "en": "If you mistakenly said, “King, Lover of righteousness and justice,” instead of “the King of Justice” and became aware of your mistake within the time it takes to utter the three word greeting (שלום עליך רבי), you should immediately say “the King of Justice.” If you remembered after that interval, you may continue the שמונה עשרה since the word “King” was mentioned in the regular blessing.",
+          "shortHe": "אם טעה, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         }
@@ -413,7 +434,7 @@
         },
         {
           "he": "במנחת תשעה באב:",
-          "en": "During Mincha services on the Ninth of Av, the following petition is added here:",
+          "en": "During מנחה services on the תשעה באב, the following petition is added here:",
           "condition": "TISHA_BEAV",
           "instruction": true
         },
@@ -448,7 +469,7 @@
         },
         {
           "he": "בתענית ציבור אומרים כאן עננו בתפילת הלחש:",
-          "en": "On Fast days during Mincha, the following petition is added here:",
+          "en": "On Fast days during מנחה, the following petition is added here:",
           "condition": "FAST_DAY",
           "instruction": true
         },
@@ -473,7 +494,8 @@
         },
         {
           "he": "בראש חדש ובחול המועד אומרים זה:",
-          "en": "On regular weekdays continue, “And may our eyes”. On Rosh Chodesh and on Chol HaMoed, the following prayer is added:",
+          "en": "On regular weekdays continue, “And may our eyes”. On ראש חודש and on חול המועד, the following prayer is added:",
+          "shortEn": "On ראש חודש and חול המועד:",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -500,7 +522,9 @@
         },
         {
           "he": "שכח ולא אמר יעלה ויבא אם נזכר קודם שאמר יהיו לרצון חוזר ומתחיל רצה. ואפלו אם נזכר קודם שהתחיל מודים כיון שסים ברכת המחזיר שכינתו לציון צריך להתחיל רצה. אך אם נזכר קודם ברכת המחזיר שכינתו לציון אומרו שם ומסים ותחזינה עינינו וכו'. ואם לא נזכר עד לאחר יהיו לרצון וגו' חוזר לראש התפלה.",
-          "en": "<i>If you forgot to say this at Shacharis, (the Morning Service) or at Mincha (the Afternoon Service), but realized your omission before saying מוֹדִים, “We are thankful,” you should say it at that time and continue with מוֹדִים. If you became aware of your omission after saying “מוֹדִים” “We are thankful,” but before concluding the Shemoneh Esrei [and taking three steps backwards], start again from רְצֵה, “Be pleased.” If you had completed the Shemoneh Esrei and then remembered, you must repeat the entire Shemoneh Esrei from the beginning. If you are in doubt, follow the same procedure as above. If you had already said the Musaf prayer and recalled your omission, it is the opinion of some authorities, that the Shemoneh Esrei of </i>Shacharis<i> be repeated as a נְדָבָה, a free-will-offering of prayer, rather than an obligatory prayer.</i>",
+          "en": "<i>If you forgot to say this at שחרית, (the Morning Service) or at מנחה (the Afternoon Service), but realized your omission before saying מוֹדִים, “We are thankful,” you should say it at that time and continue with מוֹדִים. If you became aware of your omission after saying “מוֹדִים” “We are thankful,” but before concluding the שמונה עשרה [and taking three steps backwards], start again from רְצֵה, “Be pleased.” If you had completed the שמונה עשרה and then remembered, you must repeat the entire שמונה עשרה from the beginning. If you are in doubt, follow the same procedure as above. If you had already said the מוסף prayer and recalled your omission, it is the opinion of some authorities, that the שמונה עשרה of </i>שחרית<i> be repeated as a נְדָבָה, a free-will-offering of prayer, rather than an obligatory prayer.</i>",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -516,7 +540,9 @@
       "paragraphs": [
         {
           "he": "כשאומר מודים כורע ראשו וגופו כאגמון עד שיתפקקו כל חוליות שבשדרה. וכשהוא כורע יכרע במהירות בפעם אחת וכשהוא זוקף זוקף בנחת ראשו תחלה ואחר כך גופו שלא תהא עליו כמשאוי (שו\"ע או\"ח סי' קיג)",
-          "en": "<i>At the words, </i>We are thankful,<i> bend forward; at </i>Adonoy<i> return to an upright position.</i>",
+          "en": "<i>At the words, </i>We are thankful,<i> bend forward; at </i>ה׳<i> return to an upright position.</i>",
+          "shortHe": "כשאומר מודים כורע, ובשם ה' זוקף.",
+          "shortEn": "Bow at מוֹדִים; stand upright at ה׳.",
           "instruction": true
         },
         {
@@ -525,7 +551,9 @@
         },
         {
           "he": "כשיגיע שליח צבור למודים וכורע כל העם שוחין ואומרין הודאה קטנה המתחלת כמו כן במודים. שאין דרך העבד להודות לרבו ולומר לו אדוני אתה על ידי שליח אלא כל אדם צריך לקבל בפיו עול מלכות שמים ואם יקבל על ידי שליח אינה קבלה גמורה שיוכל להכחיש ולומר לא שלחתיו. (אבודרהם)",
-          "en": "<i>(When the Chazzan repeats the </i>Shemoneh Esrei<i> and says, “Who returns His Divine Presence to Zion”, the congregation responds by saying “Amein” and then the following prayer.Modim D’Rabanan.)</i>",
+          "en": "<i>(During חזרת הש״ץ, when the חזן says, “Who returns His Divine Presence to Zion”, the congregation responds by saying “אמן” and then the following prayer (מודים דרבנן).)</i>",
+          "shortHe": "כשיגיע שליח צבור למודים וכורע כל העם שוחין ואומרין הודאה קטנה המתחלת כמו כן במודים.",
+          "shortEn": "Congregation says during חזרת הש״ץ:",
           "instruction": true
         },
         {
@@ -534,7 +562,9 @@
         },
         {
           "he": "בחנוכה ופורים אומרים על הנסים. שכח לומר על הנסים ונזכר קודם שאמר השם מברכת הטוב שמך אפילו אמר ברוך אתה חוזר ואומר על הנסים. אבל אם כבר סיים הברכה או שאמר ברוך א\"י אינו חוזר (דה\"ח תרפ\"ב ותרצ\"ג).",
-          "en": "(On Chanukah and Purim the following prayer is added. If you omitted it, you need not repeat the Shemoneh Esrei. If, however, you became aware of your omission before concluding the blessing, you should say it at that time, and conclude by saying, “וְעַל כֻּלָּם, and for all the foregoing.”)",
+          "en": "(On חנוכה and פורים the following prayer is added. If you omitted it, you need not repeat the שמונה עשרה. If, however, you became aware of your omission before concluding the blessing, you should say it at that time, and conclude by saying, “וְעַל כֻּלָּם, and for all the foregoing.”)",
+          "shortHe": "בחנוכה ופורים. אם שכח, ראה הוראות מלאות.",
+          "shortEn": "On חנוכה and פורים. If omitted, see full instructions.",
           "condition": "AL_HANISSIM",
           "instruction": true
         },
@@ -565,6 +595,8 @@
         {
           "he": "אם שכח לומר וכתוב אם נזכר קודם שאמר השם מברכת הטוב חוזר ואם לא נזכר עד לאחר שאמר השם אינו חוזר כמו שנתבאר לעיל אצל זכרנו ומי כמוך. (דה\"ח סי' תקפ\"ב)",
           "en": "If you forget to say this, you need not go back and repeat it. If you became aware of the omission before concluding the blessing, you can say it at that time.",
+          "shortHe": "אם שכח לומר אינו חוזר.",
+          "shortEn": "If omitted, you need not go back and repeat it.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -581,12 +613,13 @@
       "paragraphs": [
         {
           "he": "בתענית ציבור אומר כאן הש\"ץ ברכת כהנים:",
-          "en": "Birkas Kohanim is said by the Chazzan on public fast-days:",
+          "en": "ברכת כהנים is said by the חזן on public fast-days:",
           "instruction": true
         },
         {
           "he": "שליח ציבור:",
-          "en": "To be said by the Chazzan",
+          "en": "To be said by the חזן",
+          "shortEn": "חזן:",
           "instruction": true
         },
         {
@@ -616,6 +649,7 @@
         {
           "he": "ואם לא אמר בְּסֵֽפֶר חַיִּים כיון שסיים הברכה או רק בא\"י אינו חוזר. ונ\"ל דבזה ראוי לומר בספר תיכף כשסיים המברך את עמו ישראל בשלום קודם יהיו לרצון כיון שכבר גמר התפלה. (דהא לר\"ת לעולם אומרים בסוף ברכה אפילו בדבר שאין מחזירין אלא דהחולקים סוברים כיון דא\"צ לחזור א\"כ הוי הפסק באמצע תפלה מה שאין כן כאן.) (חיי אדם כלל כ\"ד סעי' כ\"ה)",
           "en": "If you forget to say this you need not go back and repeat it.",
+          "shortHe": "אם שכח לומר בְּסֵפֶר חַיִּים, אינו חוזר.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -647,7 +681,8 @@
         },
         {
           "he": "בימים שאין אומרים בהם תחנון יאמר הש\"ץ חצי קדיש.",
-          "en": "<i>On days when </i>Tachanun<i> is omitted the chazzan continues with Half Kaddish. When </i>Tachanun<i> is omitted on these days, it is also omitted at the preceding Mincha (afternoon service). </i>Tachanun<i> is also omitted in the presence of a bridegroom, and in the house of a mourner during the week of mourning.</i>",
+          "en": "<i>On days when </i>תחנון<i> is omitted the חזן continues with חצי קדיש. When </i>תחנון<i> is omitted on these days, it is also omitted at the preceding מנחה (afternoon service). </i>תחנון<i> is also omitted in the presence of a bridegroom, and in the house of a mourner during the week of mourning.</i>",
+          "shortEn": "When תחנון is omitted, the חזן says חצי קדיש.",
           "instruction": true
         }
       ]
@@ -659,8 +694,9 @@
       "paragraphs": [
         {
           "he": "בתענית ציבור ובעשי\"ת אומרים כאן אבינו מלכנו. גודל מעלת אבינו מלכנו הובא בספרים. ויסדה רבי עקיבא. ונתקן כנגד ברכות אמצעיות דתפלת י\"ח דחול. ולפי שיש בו מעין י\"ח אין אומרים בשבת.",
-          "en": "<i>During the Ten Days of Penitence, </i>Avinu Malkeinu<i> is recited here during </i>Shacharis<i>—the morning service, and </i>Mincha<i>—the afternoon service. It is also said by some congregations on public Fast Days. The number of petitions in this prayer varies with custom, but in our rite, </i>Avinu Malkeinu<i> consists of 44 petitions. Since many of them are similar to the petitions of </i>Shemoneh Esrei, Avinu Malkeinu<i> is never recited on Shabbos, when the petitions of </i>Shemoneh Esrei<i> are also omitted. This unique and moving prayer is recorded as having been recited by Rabbi Akiva. The Talmud (Maseches Taanis 25b) relates that Rabbi Eliezer once stepped down before the Ark and recited the 24 benedictions for fast days and his prayers were not answered. Rabbi Akiva stepped down after him and exclaimed, “Our Father, our King, we have no king except You. Our Father, our King, for Your sake have mercy on us,” and rain fell.</i>",
-          "instruction": true
+          "en": "<i>During the Ten Days of Penitence, </i>אבינו מלכנו<i> is recited here during </i>שחרית<i>—the morning service, and </i>מנחה<i>—the afternoon service. It is also said by some congregations on public Fast Days. The number of petitions in this prayer varies with custom, but in our rite, </i>אבינו מלכנו<i> consists of 44 petitions. Since many of them are similar to the petitions of </i>שמונה עשרה, אבינו מלכנו<i> is never recited on שבת, when the petitions of </i>שמונה עשרה<i> are also omitted. This unique and moving prayer is recorded as having been recited by Rabbi Akiva. The Talmud (Maseches Taanis 25b) relates that Rabbi Eliezer once stepped down before the Ark and recited the 24 benedictions for fast days and his prayers were not answered. Rabbi Akiva stepped down after him and exclaimed, “Our Father, our King, we have no king except You. Our Father, our King, for Your sake have mercy on us,” and rain fell.</i>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>אָבִֽינוּ מַלְכֵּֽנוּ</b> חָטָֽאנוּ לְפָנֶֽיךָ:",

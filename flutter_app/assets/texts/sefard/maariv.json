@@ -10,8 +10,9 @@
       "paragraphs": [
         {
           "he": "כשיגיע הלילה יתפלל תפלת ערבית. ואינה חובה שלא נתקנה אלא כנגד איברים ופדרים של תמיד של בין הערבים שלא נתעכלו ביום שקרבין והולכין כל הלילה. ומ\"מ מצוה איכא ואין לבטלה. ורב אלפס כתב דהאידנא קבעוה חובה ואין לבטלה כלל (טור או\"ח רל\"ה)",
-          "en": "Unlike the morning <i>Shacharis</i> and afternoon <i>Mincha</i> services which correspond to the two daily communal sacrifices (<i>Tamid</i>), offered in the Temple, one in the morning and one in the afternoon, the evening <i>Maariv</i> service has no counterpart in the Temple service, since sacrifices were never brought at night in the Temple. The <i>Maariv</i> service was instituted to correspond to the Temple ritual of keeping on the altar the unconsumed parts of sacrifices that had been offered earlier in the day. These parts were kept on the altar at night so that they could be completely consumed by its fire. This ritual was applicable only if there actually were uncon- sumed parts of offerings. Although the <i>Maariv</i> service was instituted to correspond to this ritual, and may therefore seem to be non-obligatory (see <i>Maseches Berachos</i> 27b), Rabbeinu Yitzchak Alfasi and all the other codifiers have ruled that <i>Maariv</i> has been accepted and hallowed by custom, and is therefore an obligatory service. The <i>Shema</i> is preceded by two blessings and followed by two other blessings.",
-          "instruction": true
+          "en": "Unlike the morning שחרית and afternoon מנחה services which correspond to the two daily communal sacrifices (תמיד), offered in the Temple, one in the morning and one in the afternoon, the evening ערבית service has no counterpart in the Temple service, since sacrifices were never brought at night in the Temple. The ערבית service was instituted to correspond to the Temple ritual of keeping on the altar the unconsumed parts of sacrifices that had been offered earlier in the day. These parts were kept on the altar at night so that they could be completely consumed by its fire. This ritual was applicable only if there actually were unconsumed parts of offerings. Although the ערבית service was instituted to correspond to this ritual, and may therefore seem to be non-obligatory (see <i>Maseches Berachos</i> 27b), Rabbeinu Yitzchak Alfasi and all the other codifiers have ruled that ערבית has been accepted and hallowed by custom, and is therefore an obligatory service. The שמע is preceded by two blessings and followed by two other blessings.",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "וְהוּא רַחוּם יְכַפֵּר עָוֹן וְלֹא־יַשְׁחִית וְהִרְבָּה לְהָשִׁיב אַפּוֹ וְלֹא־יָעִיר כָּל־חֲמָתוֹ: יְהֹוָה הוֹשִׁיעָה הַמֶּֽלֶךְ יַעֲנֵֽנוּ בְיוֹם־קָרְאֵֽנוּ:",
@@ -19,7 +20,7 @@
         },
         {
           "he": "ואומר שליח צבור:",
-          "en": "The <i>Chazzan</i> says:",
+          "en": "The חזן says:",
           "instruction": true
         },
         {
@@ -28,7 +29,7 @@
         },
         {
           "he": "ועונין הקהל:",
-          "en": "The congregation responds and the Chazzan repeats:",
+          "en": "The congregation responds and the חזן repeats:",
           "instruction": true
         },
         {
@@ -45,7 +46,8 @@
         },
         {
           "he": "יחיד אומר",
-          "en": "The following three words should be said when praying without a minyan:",
+          "en": "The following three words should be said when praying without a מנין:",
+          "shortEn": "When praying without a מנין:",
           "instruction": true
         },
         {
@@ -59,6 +61,7 @@
         {
           "he": "יש להפסיק מעט בין אחד לברוך כי עיקר קבול עול מלכות שמים היא פסוק ראשון. ויאמר בלחש:",
           "en": "The following three lines are to be said silently:",
+          "shortHe": "מפסיק מעט בין אחד לברוך ואומר בלחש:",
           "instruction": true
         },
         {
@@ -79,7 +82,8 @@
         },
         {
           "he": "יש לצרף <b>אֱלֹהֵיכֶם</b> ל<b>אֱמֶת</b>",
-          "en": "You must be careful to connect the last words of Shema, ה' אֱלֹקֵיכֶם (Adonoy, your God), with the word אֶמֶת (is true) without pause or interruption so that these three words form one sentence, meaning “Adonoy your God is true” (Maseches Berachos 13a).",
+          "en": "You must be careful to connect the last words of שמע, ה' אֱלֹקֵיכֶם (ה׳, your God), with the word אֶמֶת (is true) without pause or interruption so that these three words form one sentence, meaning “ה׳ your God is true” (Maseches Berachos 13a).",
+          "shortEn": "The last word of שמע (אֱלֹהֵיכֶם) should be immediately followed by אֶמֶת.",
           "instruction": true
         },
         {
@@ -88,7 +92,7 @@
         },
         {
           "he": "שליח ציבור:",
-          "en": "The chazan repeats:",
+          "en": "The חזן repeats:",
           "instruction": true
         },
         {
@@ -97,7 +101,7 @@
         },
         {
           "he": "אמת ואמונה אינה פותחת בברוך דהויא סמוכה לחבירתה דק\"ש לא הוי הפסק (טור או\"ח רלו)",
-          "en": "This is the first of the two berachos that follow the Shema.",
+          "en": "This is the first of the two ברכות that follow the שמע.",
           "instruction": true
         },
         {
@@ -114,8 +118,9 @@
         },
         {
           "he": "אומר השכיבנו וחותם שומר את עמו ישראל לעד מפני שלילה צריכה שימור מן המזיקין. ואע\"ג דקי\"ל כרבי יוחנן דאמר שצריך לסמוך אף גאולה של ערבית לתפלת ערבית השכיבנו לא הוי הפסק דכיון דתקינו ליה רבנן כגאולה אריכתא (טור או\"ח רלו)",
-          "en": "This is the second of the benedictions that follow the Sh'ma.",
-          "instruction": true
+          "en": "This is the second of the blessings that follow the שמע.",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>הַשְׁכִּיבֵֽנוּ</b> יְהֹוָה אֱלֹהֵֽינוּ לְשָׁלוֹם וְהַעֲמִידֵֽנוּ מַלְכֵּֽנוּ לְחַיִּים טוֹבִים וּלְשָׁלוֹם וּפְרוֹשׂ עָלֵֽינוּ סֻכַּת שְׁלוֹמֶֽךָ וְתַקְּ֒נֵֽנוּ בְּעֵצָה טוֹבָה מִלְּ֒פָנֶֽיךָ וְהוֹשִׁיעֵֽנוּ מְהֵרָה לְמַֽעַן שְׁמֶֽךָ. וְהָגֵן בַּעֲדֵֽנוּ וְהָסֵר מֵעָלֵֽינוּ אוֹיֵב דֶּֽבֶר וְחֶֽרֶב וְרָעָב וְיָגוֹן וְהָסֵר שָׂטָן מִלְּ֒פָנֵֽינוּ וּמֵאַחֲרֵֽינוּ וּבְצֵל כְּנָפֶֽיךָ תַּסְתִּירֵֽנוּ. כִּי אֵל שׁוֹמְ֒רֵֽנוּ וּמַצִּילֵֽנוּ אָֽתָּה כִּי אֵל מֶֽלֶךְ חַנּוּן וְרַחוּם אָֽתָּה. וּשְׁמוֹר צֵאתֵֽנוּ וּבוֹאֵֽנוּ לְחַיִּים וּלְשָׁלוֹם מֵעַתָּה וְעַד עוֹלָם. בָּרוּךְ אַתָּה יְהֹוָה שׁוֹמֵר עַמּוֹ יִשְׂרָאֵל לָעַד:",
@@ -123,8 +128,9 @@
         },
         {
           "he": "מה שנוהגין להפסיק בפסוקים ויראו עינינו וקדיש לפי שבימים ראשונים היו בתי כנסיות שלהם בשדות והיו יראים להתאחר שם עד זמן תפלת ערבית ותיקנו לומר פסוקים אלו שיש בהם י\"ח אזכרות כנגד י\"ח ברכות שיש בתפלת ערבית ונפטרין בקדיש ועתה שחזרו להתפלל ערבית בבתי כנסיות לא נתבטל מנהג הראשון ומ\"מ אין להפסיק בדברים אחרים ויש מן הגדולים שנהגו שלא לאמרם (טור או\"ח רלו)",
-          "en": "The following prayer was originally a compilation of eighteen verses instituted during the Gaonic era as a substitute for the <i>Shemoneh Esrei.</i> According to Avudraham, the <i>Shemoneh Esrei</i> was omitted because of decrees issued against the Jews that banned them from participating in the Evening Service. These eighteen verses, adopted in place of the <i>Shemoneh Esrei,</i> have remained a part of the <i>Maariv</i> service. Some Halachic commentaries maintain that these verses should not be included in <i>Maariv,</i> because they constitute an interruption between the final blessing after Shema and the <i>Shemoneh Esrei.</i>",
-          "instruction": true
+          "en": "The following prayer was originally a compilation of eighteen verses instituted during the Gaonic era as a substitute for the שמונה עשרה. According to Avudraham, the שמונה עשרה was omitted because of decrees issued against the Jews that banned them from participating in the Evening Service. These eighteen verses, adopted in place of the שמונה עשרה, have remained a part of the ערבית service. Some Halachic commentaries maintain that these verses should not be included in ערבית, because they constitute an interruption between the final blessing after שמע and the שמונה עשרה.",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "בָּרוּךְ יְהֹוָה לְעוֹלָם אָמֵן וְאָמֵן: בָּרוּךְ יְהֹוָה מִצִּיּוֹן שֹׁכֵן יְרוּשָׁלָֽםִ הַלְ֒לוּיָהּ: בָּרוּךְ יְהֹוָה אֱלֹהִים אֱלֹהֵי יִשְׂרָאֵל עֹשֵׂה נִפְלָאוֹת לְבַדּוֹ: וּבָרוּךְ שֵׁם כְּבוֹדוֹ לְעוֹלָם וְיִמָּלֵא כְבוֹדוֹ אֶת כָּל הָאָֽרֶץ אָמֵן וְאָמֵן: יְהִי כְבוֹד יְהֹוָה לְעוֹלָם יִשְׂמַח יְהֹוָה בְּמַעֲשָׂיו: יְהִי שֵׁם יְהֹוָה מְבֹרָךְ מֵעַתָּה וְעַד עוֹלָם: כִּי לֹא יִטּשׁ יְהֹוָה אֶת עַמּוֹ בַּעֲבוּר שְׁמוֹ הַגָּדוֹל כִּי הוֹאִיל יְהֹוָה לַעֲשׂוֹת אֶתְכֶם לוֹ לְעָם: וַיַּרְא כָּל הָעָם וַיִּפְּ֒לוּ עַל פְּנֵיהֶם וַיֹּאמְ֒רוּ יְהֹוָה הוּא הָאֱלֹהִים יְהֹוָה הוּא הָאֱלֹהִים: וְהָיָה יְהֹוָה לְמֶֽלֶךְ עַל כָּל הָאָֽרֶץ בַּיּוֹם הַהוּא יִהְיֶה יְהֹוָה אֶחָד וּשְׁמוֹ אֶחָד: יְהִי חַסְדְּ֒ךָ יְהֹוָה עָלֵֽינוּ כַּאֲשֶׁר יִחַֽלְנוּ לָךְ: הוֹשִׁיעֵֽנוּ יְהֹוָה אֱלֹהֵֽינוּ וְקַבְּ֒צֵֽנוּ מִן הַגּוֹיִם לְהוֹדוֹת לְשֵׁם קָדְשֶֽׁךָ לְהִשְׁתַּבֵּֽחַ בִּתְהִלָּתֶֽךָ: כָּל גּוֹיִם אֲשֶׁר עָשִֽׂיתָ יָבֹֽאוּ וְיִשְׁתַּחֲווּ לְפָנֶֽיךָ אֲדֹנָי וִיכַבְּ֒דוּ לִשְׁמֶֽךָ: כִּי גָדוֹל אַתָּה וְעֹשֵׂה נִפְלָאוֹת אַתָּה אֱלֹהִים לְבַדֶּֽךָ: וַאֲנַֽחְנוּ עַמְּ֒ךָ וְצֹאן מַרְעִיתֶֽךָ נוֹדֶה לְּךָ לְעוֹלָם לְדוֹר וָדוֹר נְסַפֵּר תְּהִלָּתֶֽךָ: בָּרוּךְ יְהֹוָה בַּיּוֹם בָּרוּךְ יְהֹוָה בַּלָּֽיְלָה בָּרוּךְ יְהֹוָה בְּשָׁכְבֵֽנוּ בָּרוּךְ יְהֹוָה בְּקוּמֵֽנוּ: כִּי בְיָדְ֒ךָ נַפְשׁוֹת הַחַיִּים וְהַמֵּתִים אֲשֶׁר בְּיָדוֹ נֶֽפֶשׁ כָּל חָי וְרֽוּחַ כָּל בְּשַׂר אִישׁ: בְּיָדְ֒ךָ אַפְקִיד רוּחִי פָּדִֽיתָה אוֹתִי יְהֹוָה אֵל אֱמֶת: אֱלֹהֵֽינוּ שֶׁבַּשָּׁמַֽיִם יַחֵד שִׁמְךָ וְקַיֵּם מַלְכוּתְ֒ךָ תָּמִיד וּמְלֹךְ עָלֵֽינוּ לְעוֹלָם וָעֶד:",
@@ -136,7 +142,7 @@
         },
         {
           "he": "ואומר שליח צבור חצי קדיש:",
-          "en": "The Chazzan recites the following half-Kaddish",
+          "en": "The חזן recites the following חצי קדיש",
           "instruction": true
         },
         {
@@ -173,7 +179,7 @@
         },
         {
           "he": "בעשי\"ת:",
-          "en": "(During the Ten Days of Penitence add:",
+          "en": "During the Ten Days of Penitence, add:",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -184,7 +190,9 @@
         },
         {
           "he": "אם לא אמר זכרנו ונזכר לאחר שכבר אמר בא\"י אינו חוזר אבל אם נזכר קודם שאמר השם אף שאמר ברוך אתה אומר זכרנו כו' מלך עוזר כסדר. הטועה ומזכיר זכרנו בשאר ימות השנה אם נזכר קודם שאמר וכתבנו פוסק ומתחיל מלך עוזר וגו' אבל אם אמר וכתבנו חוזר לראש התפלה. (דה\"ח)",
-          "en": "If you forgot to say this, and became aware of your omission before saying the blessing, you should recite it. If you have already said \"Blessed are You Adonoy,\" you must continue the prayers without saying \"Remember.\"",
+          "en": "If you forgot to say this, and became aware of your omission before saying the blessing, you should recite it. If you have already said \"Blessed are You ה׳,\" you must continue the prayers without saying \"Remember.\"",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -204,7 +212,7 @@
         },
         {
           "he": "בקיץ:",
-          "en": "From the Musaf of the first day of Pesach until the Musaf of Shemini Atzeres one should say:",
+          "en": "From the מוסף of the first day of פסח until the מוסף of שמיני עצרת one should say:",
           "condition": "MORID_HATAL",
           "instruction": true
         },
@@ -215,7 +223,7 @@
         },
         {
           "he": "בחורף:",
-          "en": "<i>From the Musaf of </i>Shemini Atzeres<i> until the </i>Musaf<i> of the first day of Pesach you should say:</i>",
+          "en": "<i>From the מוסף of </i>שמיני עצרת<i> until the </i>מוסף<i> of the first day of פסח you should say:</i>",
           "condition": "MASHIV_HARUACH",
           "instruction": true
         },
@@ -226,7 +234,9 @@
         },
         {
           "he": "טעה ולא אמר בחורף משיב הרוח ומוריד הגשם אם נזכר קודם שאמר הברכה מחיה המתים אומרו במקום שנזכר. אבל אם לא נזכר עד לאחר שסיים הברכה מחיה המתים צריך לחזור לראש התפלה. ואם נסתפק לו אם אמר משיב הרוח או לא אמר. אם הוא לאחר שלושים יום חזקתו שגם עתה התפלל כראוי. אבל בתוך שלושים יום צריך לחזור ולהתפלל (קיצור שו\"ע יט)",
-          "en": "If you neglected to say this, and became aware of your omission before saying the blessing מְחַיֵּה הַמֵּתִים, \"the Resurrector of the dead,\" you must say it at that time. If you reminded yourself after saying וְנֶאֱמָן אַתָּה \"You are faithful,\" you must repeat it and then complete the blessing of מְחַיֵּה הַמֵּתִים. If you became aware of your omission after starting the blessing אַתָּה קָדוֹשׁ \"You are holy,\" even if you only said the word \"You,\" say the Shemoneh Esrei from the beginning. If during the first thirty days after <i>Shemini Atzeres</i> you are in doubt whether you said it, you must assume that you didnot say it. After thirty days, however, since you have become accustomed to saying it, you may assume that you recited the proper phrase and you need not repeat the Shemoneh Esrei.",
+          "en": "If you neglected to say this, and became aware of your omission before saying the blessing מְחַיֵּה הַמֵּתִים, \"the Resurrector of the dead,\" you must say it at that time. If you reminded yourself after saying וְנֶאֱמָן אַתָּה \"You are faithful,\" you must repeat it and then complete the blessing of מְחַיֵּה הַמֵּתִים. If you became aware of your omission after starting the blessing אַתָּה קָדוֹשׁ \"You are holy,\" even if you only said the word \"You,\" say the שמונה עשרה from the beginning. If during the first thirty days after שמיני עצרת you are in doubt whether you said it, you must assume that you did not say it. After thirty days, however, since you have become accustomed to saying it, you may assume that you recited the proper phrase and you need not repeat the שמונה עשרה.",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "MASHIV_HARUACH",
           "instruction": true
         },
@@ -236,7 +246,7 @@
         },
         {
           "he": "בעשי\"ת:",
-          "en": "(During the Ten Days of Penitence add:",
+          "en": "During the Ten Days of Penitence, add:",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -248,6 +258,8 @@
         {
           "he": "אם שכח לומר מי כמוך דינו כמו בזכרנו.",
           "en": "If you forgot to say this, the same law applies as above concerning \"Remember us for life.\"",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -282,7 +294,9 @@
         },
         {
           "he": "אם טעה וסיים האל הקדוש אם נזכר בתוך כדי דיבור ואמר המלך הקדוש יצא ואם לאו צריך לחזור לראש התפלה וה\"ה אם מסופק אם אמר צריך לחזור לראש. ובימות השנה אם אמר המלך הקדוש אינו חוזר.",
-          "en": "If you mistakenly said, \"the Almighty\" instead of \"the King,\" or if you are in doubt—if you realized your error after a lapse of time sufficient to utter a three word greeting (Shalom Aleichem Rebbe), or if you had already started the next blessing, you must say the Shmoneh Esrei from the beginning. If you became aware of your error before that, you should immediately say \"the King the Holy One\" and continue your prayers.",
+          "en": "If you mistakenly said, \"the Almighty\" instead of \"the King,\" or if you are in doubt—if you realized your error after a lapse of time sufficient to utter a three word greeting (שלום עליך רבי), or if you had already started the next blessing, you must say the שמונה עשרה from the beginning. If you became aware of your error before that, you should immediately say \"the King the Holy One\" and continue your prayers.",
+          "shortHe": "אם טעה, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         }
@@ -357,9 +371,10 @@
         },
         {
           "he": "בימות החמה:",
-          "en": "From the first day of Pesach until the evening service [<i>Maariv</i>] on December 4, or, on a civil leap year, December 5, we say the following line.",
+          "en": "From the first day of פסח until the evening service [ערבית] on December 4, or, on a civil leap year, December 5, we say the following line.",
           "condition": "VTEN_BRACHA",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "בְּרָכָה",
@@ -368,9 +383,10 @@
         },
         {
           "he": "בימות הגשמים:",
-          "en": "From the evening service [<i>Maariv</i>] on December 4, or, on a civil leap year, December 5, until the First day of Pesach, we say the following line.",
+          "en": "From the evening service [ערבית] on December 4, or, on a civil leap year, December 5, until the first day of פסח, we say the following line.",
           "condition": "VTEN_TAL_UMATAR",
-          "instruction": true
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "טַל וּמָטָר לִבְרָכָה",
@@ -383,7 +399,9 @@
         },
         {
           "he": "אם שכח לומר טַל וּמָטָר ונזכר קודם שהתחיל תְּקַע אומרו במקום שנזכר. התחיל לומר תְּקַע יאמרנה בשׁוֹמֵֽעַ תְּפִלָּה. ואם לא נזכר בש\"ת יאמרנה בין ש\"ת לרְצֵה. שכח גם שם אם נזכר קודם שעקר רגליו חוזר לברכת השנים ויתחיל בָּרֵךְ עָלֵֽינוּ ויתפלל כסדר. ואם עקר רגליו חוזר לראש התפלה.",
-          "en": "* If you forgot to say this and became aware of your omission before concluding the blessing, you may say it at that time and conclude the blessing. If you became aware of your omission after saying the blessing, continue the prayers, and before concluding the 16th blessing שׁוֹמֵעַ תְּפִילָּה, \"Who heeds prayer,\" say: וְתֵן טַל וּמָטָר לִבְרָכָה כִּי אַתָּה וגו' \"bestow dew and rain for blessing, for you heed etc.\". If you reminded yourself after concluding the blessing שׁוֹמֵעַ תְּפִילָּה, but before you started רְצֵה, \"be pleased,\" you may say: \"bestow dew and rain,\"וְתֵן טַל וּמָטָר and then continue with רְצֵה . If you remembered after that you must go back and say the 9th blessing, בָּרֵךְ עָלֵינוּ, and continue from there. But if you became aware of your omission after concluding the entire Shemoneh Esrei [and taking three steps backwards] you must repeat the entire Shemoneh Esrei.",
+          "en": "* If you forgot to say this and became aware of your omission before concluding the blessing, you may say it at that time and conclude the blessing. If you became aware of your omission after saying the blessing, continue the prayers, and before concluding the 16th blessing שׁוֹמֵעַ תְּפִילָּה, \"Who heeds prayer,\" say: וְתֵן טַל וּמָטָר לִבְרָכָה כִּי אַתָּה וגו' \"bestow dew and rain for blessing, for you heed etc.\". If you reminded yourself after concluding the blessing שׁוֹמֵעַ תְּפִילָּה, but before you started רְצֵה, \"be pleased,\" you may say: \"bestow dew and rain,\"וְתֵן טַל וּמָטָר and then continue with רְצֵה . If you remembered after that you must go back and say the 9th blessing, בָּרֵךְ עָלֵינוּ, and continue from there. But if you became aware of your omission after concluding the entire שמונה עשרה [and taking three steps backwards] you must repeat the entire שמונה עשרה.",
+          "shortHe": "אם שכח, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "VTEN_TAL_UMATAR",
           "instruction": true
         }
@@ -424,7 +442,9 @@
         },
         {
           "he": "בכל השנה אם אמר המלך המשפט יצא וא\"צ לחזור. ובעשי\"ת אם טעה ואמר מלך אוהב צדקה ומשפט אם נזכר תוך כדי דבור אומר המלך המשפט. ואם לאחר כ\"ד לא יאמר ואין מחזירין אותו.",
-          "en": "If you mistakenly said, \"King, Lover of righteousness and justice,\" instead of \"the King of Justice\" and became aware of your mistake within the time it takes to utter the three word greeting (Sholom Aleichem Rebbe), you should immediately say \"the King of Justice.\" If you remembered after that interval, you may continue the Shemoneh Esrei since the word \"King\" was mentioned in the regular blessing.",
+          "en": "If you mistakenly said, \"King, Lover of righteousness and justice,\" instead of \"the King of Justice\" and became aware of your mistake within the time it takes to utter the three word greeting (שלום עליך רבי), you should immediately say \"the King of Justice.\" If you remembered after that interval, you may continue the שמונה עשרה since the word \"King\" was mentioned in the regular blessing.",
+          "shortHe": "אם טעה, ראה הוראות מלאות.",
+          "shortEn": "If omitted, see full instructions.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         }
@@ -490,7 +510,8 @@
         },
         {
           "he": "בראש חדש ובחול המועד אומרים זה:",
-          "en": "On regular weekdays continue, \"And may our eyes\". On Rosh Chodesh and on Chol HaMoed, the following prayer is added:",
+          "en": "On regular weekdays continue, \"And may our eyes\". On ראש חודש and on חול המועד, the following prayer is added:",
+          "shortEn": "On ראש חודש and חול המועד:",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -531,7 +552,9 @@
       "paragraphs": [
         {
           "he": "כשאומר מודים כורע ראשו וגופו כאגמון עד שיתפקקו כל חוליות שבשדרה. וכשהוא כורע יכרע במהירות בפעם אחת וכשהוא זוקף זוקף בנחת ראשו תחלה ואחר כך גופו שלא תהא עליו כמשאוי (שו\"ע או\"ח סי' קיג)",
-          "en": "At the words, <i>We are thankful,</i> bend forward; at <i>Adonoy</i> return to an upright position.",
+          "en": "At the words, <i>We are thankful,</i> bend forward; at ה׳ return to an upright position.",
+          "shortHe": "כשאומר מודים כורע, ובשם ה' זוקף.",
+          "shortEn": "Bow at מוֹדִים; stand upright at ה׳.",
           "instruction": true
         },
         {
@@ -540,7 +563,9 @@
         },
         {
           "he": "בחנוכה ופורים אומרים על הנסים. שכח לומר על הנסים ונזכר קודם שאמר השם מברכת הטוב שמך אפילו אמר ברוך אתה חוזר ואומר על הנסים. אבל אם כבר סיים הברכה או שאמר ברוך א\"י אינו חוזר (דה\"ח תרפ\"ב ותרצ\"ג).",
-          "en": "(On Chanukah and Purim the following prayer is added. If you omitted it, you need not repeat the Shemoneh Esrei. If, however, you became aware of your omission before concluding the blessing, you should say it at that time, and conclude by saying, \"וְעַל כֻּלָּם, and for all the foregoing.\")",
+          "en": "(On חנוכה and פורים the following prayer is added. If you omitted it, you need not repeat the שמונה עשרה. If, however, you became aware of your omission before concluding the blessing, you should say it at that time, and conclude by saying, \"וְעַל כֻּלָּם, and for all the foregoing.\")",
+          "shortHe": "בחנוכה ופורים. אם שכח, ראה הוראות מלאות.",
+          "shortEn": "On חנוכה and פורים. If omitted, see full instructions.",
           "condition": "AL_HANISSIM",
           "instruction": true
         },
@@ -551,7 +576,7 @@
         },
         {
           "he": "בחנוכה:",
-          "en": "On Chanukah:",
+          "en": "On חנוכה:",
           "condition": "AL_HANISSIM_CHANUKA",
           "instruction": true
         },
@@ -562,7 +587,7 @@
         },
         {
           "he": "בפורים:",
-          "en": "On Purim:",
+          "en": "On פורים:",
           "condition": "AL_HANISSIM_PURIM",
           "instruction": true
         },
@@ -589,6 +614,8 @@
         {
           "he": "אם שכח לומר וכתוב אם נזכר קודם שאמר השם מברכת הטוב חוזר ואם לא נזכר עד לאחר שאמר השם אינו חוזר כמו שנתבאר לעיל אצל זכרנו ומי כמוך. (דה\"ח סי' תקפ\"ב)",
           "en": "If you forget to say this, you need not go back and repeat it. If you became aware of the omission before concluding the blessing, you can say it at that time.",
+          "shortHe": "אם שכח לומר אינו חוזר.",
+          "shortEn": "If omitted, you need not go back and repeat it.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -620,6 +647,7 @@
         {
           "he": "בעשי\"ת אומרים בספר חיים. ואם לא אמר כיון שסיים הברכה או רק בא\"י אינו חוזר. ונ\"ל דבזה ראוי לומר בספר תיכף כשסיים המברך את עמו ישראל בשלום קודם יהיו לרצון כיון שכבר גמר התפלה. (דהא לר\"ת לעולם אומרים בסוף ברכה אפילו בדבר שאין מחזירין אלא דהחולקים סוברים כיון דא\"צ לחזור א\"כ הוי הפסק באמצע תפלה מה שאין כן כאן.) (חיי אדם כלל כ\"ד סעי' כ\"ה)",
           "en": "If you forget to say this you need not go back and repeat it.",
+          "shortHe": "אם שכח לומר בְּסֵפֶר חַיִּים, אינו חוזר.",
           "condition": "ASERET_YEMEI_TESHUVA",
           "instruction": true
         },
@@ -645,7 +673,9 @@
         },
         {
           "he": "בחול אומר החזן קדיש שלם. במוצאי שבת אומר חצי קדיש ואחר כך אומרים הקהל <b>וִיהִי נֹֽעַם וְאַתָּה קָדוֹשׁ</b>:",
-          "en": "On weekday nights, the Chazzan continues with Whole-Kaddish. On Saturday night, the Chazzan says Half-Kaddish, and the Congregation continues with וִיהִי נֹֽעַם and וְאַתָּה קָדוֹשׁ below. If a Festival occurs on a weekday of the new week, the Chazzan instead says Whole-Kaddish and וִיהִי נֹֽעַם/וְאַתָּה קָדוֹשׁ are omitted. On <b>PURIM</b>, the Megillah is read here, followed by (וִיהִי נֹֽעַם and) וְאַתָּה קָדוֹשׁ below. On <b>TISHA B’AV</b>, Eichah and Kinos are said, followed by וְאַתָּה קָדוֹשׁ.",
+          "en": "On weekday nights, the חזן continues with קדיש שלם. On Saturday night, the חזן says חצי קדיש, and the Congregation continues with וִיהִי נֹֽעַם and וְאַתָּה קָדוֹשׁ below. If a Festival occurs on a weekday of the new week, the חזן instead says קדיש שלם and וִיהִי נֹֽעַם/וְאַתָּה קָדוֹשׁ are omitted. On <b>פורים</b>, the מגילה is read here, followed by (וִיהִי נֹֽעַם and) וְאַתָּה קָדוֹשׁ below. On <b>תשעה באב</b>, איכה and קינות are said, followed by וְאַתָּה קָדוֹשׁ.",
+          "shortHe": "בחול קדיש שלם; במוצאי שבת חצי קדיש ויהי נועם.",
+          "shortEn": "Weekdays: קדיש שלם. Saturday night: חצי קדיש and ויהי נועם.",
           "instruction": true
         },
         {
@@ -674,7 +704,7 @@
         },
         {
           "he": "בתפילת ערבית בארץ ישראל יש נוהגים לומר כאן שיר למעלות:",
-          "en": "In Israel, most who follow Nusach Sefard say Psalm 121:",
+          "en": "In Israel, most who follow נוסח ספרד say Psalm 121:",
           "instruction": true
         },
         {
@@ -683,7 +713,7 @@
         },
         {
           "he": "קדיש יתום:",
-          "en": "Mourner's Kaddish.",
+          "en": "קדיש יתום.",
           "instruction": true
         },
         {
@@ -862,7 +892,9 @@
       "paragraphs": [
         {
           "he": "ערבית אחר התפלה מתחילין לספור העומר שזמנו מתחלת ליל ט\"ז בניסן ומונה והולך מ\"ט יום. שכח לספור בתחלת הלילה הולך וסופר כל הלילה. ומצוה על כל אחד ואחד לספור לעצמו. וצריך לספור מעומד ולברך תחלה. וסופר הימים והשבועות כיצד ביום הראשון עומד ומברך על ספירת העומר היום יום אחד עד שמגיע לשבעה ימים ואז יאמר היום שבעה ימים שהם שבוע אחד וביום שמונה יאמר היום שמונה ימים שהם שבוע אחד ויום אחד עד שיגיע לי\"ד יאמר היום ארבעה עשר ימים שהם ב' שבועות וכן לעולם. (טור או\"ח תפ\"ט). ועתה בעונותינו שנתבטלה הבאת העומר אין הספירה מן התורה אלא מדרבנן זכר למקדש. ואם נסתפק לו אם מנה או לא מנה חוזר ומונה בלא ברכה. (אבודרהם).",
-          "en": "The Omer is counted from the second night of Pesach until the night before Shavuos. The counting of forty-nine days (seven weeks) between the Festival of Pesach and Shavuos (the Feast of Weeks), connects the exodus from Egypt with the festival of the giving of the Torah. Just as one who awaits a most intimate friend on a certain day counts the days in eager anticipation of his arrival, so do we count the days from our liberation till the day we receive the Torah, which is the culmination and fulfillment of our freedom. It is proper to count the Omer at the beginning of the night, usually after the Maariv Service, and the Omer should be counted while standing.",
+          "en": "The עומר is counted from the second night of פסח until the night before שבועות. The counting of forty-nine days (seven weeks) between the Festival of פסח and שבועות (the Feast of Weeks), connects the exodus from Egypt with the festival of the giving of the Torah. Just as one who awaits a most intimate friend on a certain day counts the days in eager anticipation of his arrival, so do we count the days from our liberation till the day we receive the Torah, which is the culmination and fulfillment of our freedom. It is proper to count the עומר at the beginning of the night, usually after the ערבית Service, and the עומר should be counted while standing.",
+          "shortHe": "סופרים העומר מעומד בלילה מליל ט\"ז בניסן במשך מ\"ט יום.",
+          "shortEn": "Count the עומר standing at night, from the second night of פסח for 49 days.",
           "instruction": true
         },
         {

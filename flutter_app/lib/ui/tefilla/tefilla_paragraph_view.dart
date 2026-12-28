@@ -8,6 +8,7 @@ import 'tefilla_markup.dart';
 
 const double translationScale = 0.75;
 const double instructionScale = smallMarkupScale;
+const double headingScale = 0.92;
 
 TextStyle _plainStyle(BuildContext context, double size, {Color? color}) => TextStyle(
       inherit: false,
@@ -28,6 +29,9 @@ class TefillaTextBlock extends StatelessWidget {
     required this.hebrewFont,
     this.bold = false,
     this.instruction = false,
+    this.heading = false,
+    this.horizontalPadding = 16,
+    this.bottomPadding,
   });
 
   final String he;
@@ -38,26 +42,52 @@ class TefillaTextBlock extends StatelessWidget {
   final HebrewFont hebrewFont;
   final bool bold;
   final bool instruction;
+  final bool heading;
+  final double horizontalPadding;
+  final double? bottomPadding;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final muted = scheme.onSurfaceVariant;
-    final scale = instruction ? instructionScale : 1.0;
+    final scale = instruction
+        ? instructionScale
+        : heading
+            ? headingScale
+            : 1.0;
+    final hebrewColor = instruction
+        ? muted
+        : heading
+            ? scheme.primary
+            : null;
+    final hebrewWeight = bold
+        ? FontWeight.bold
+        : heading
+            ? FontWeight.w600
+            : null;
     final hebrewStyle = hebrewFont
-        .applyTo(_plainStyle(context, textSize * scale, color: instruction ? muted : null))
-        .copyWith(fontWeight: bold ? FontWeight.bold : null);
+        .applyTo(_plainStyle(context, textSize * scale, color: hebrewColor))
+        .copyWith(fontWeight: hebrewWeight);
     final translation = en;
     final hasHebrew = he.isNotEmpty;
-    final translationSize = instruction && !hasHebrew ? textSize * instructionScale : textSize * translationScale * scale;
-    final translationStyle = _plainStyle(context, translationSize, color: muted);
+    final translationSize = instruction && !hasHebrew
+        ? textSize * instructionScale
+        : heading
+            ? textSize * translationScale * 0.95
+            : textSize * translationScale * scale;
+    final translationStyle = _plainStyle(
+      context,
+      translationSize,
+      color: heading ? scheme.primary : muted,
+    ).copyWith(fontWeight: heading ? FontWeight.w600 : null);
     final hasTranslation = showTranslation && translation != null && translation.isNotEmpty;
     final sideBySide = hasTranslation && hasHebrew && layout != TranslationLayout.below;
+    final topPadding = heading ? 10.0 : 0.0;
 
     Widget hebrewText() => Text.rich(
           tefillaMarkupSpan(he, style: hebrewStyle, mutedColor: muted),
           style: hebrewStyle,
-          textAlign: sideBySide ? TextAlign.start : TextAlign.justify,
+          textAlign: sideBySide || heading ? TextAlign.start : TextAlign.justify,
           textDirection: TextDirection.rtl,
         );
 
@@ -72,7 +102,7 @@ class TefillaTextBlock extends StatelessWidget {
       final hebrewColumn = Expanded(child: hebrewText());
       final translationColumn = Expanded(child: translationText());
       return Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        padding: EdgeInsets.fromLTRB(horizontalPadding, topPadding, horizontalPadding, bottomPadding ?? (heading ? 4 : 10)),
         child: Row(
           textDirection: TextDirection.ltr,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,11 +119,24 @@ class TefillaTextBlock extends StatelessWidget {
       children: [
         if (hasHebrew)
           Padding(
-            padding: EdgeInsets.fromLTRB(16, 0, 16, hasTranslation ? 4 : 8),
+            padding: EdgeInsets.fromLTRB(
+              horizontalPadding,
+              topPadding,
+              horizontalPadding,
+              hasTranslation ? 4 : (bottomPadding ?? (heading ? 4 : 8)),
+            ),
             child: hebrewText(),
           ),
         if (hasTranslation)
-          Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 10), child: translationText()),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              horizontalPadding,
+              hasHebrew ? 0 : topPadding,
+              horizontalPadding,
+              bottomPadding ?? (heading ? 4 : 10),
+            ),
+            child: translationText(),
+          ),
       ],
     );
   }
@@ -108,6 +151,8 @@ class TefillaInstructionParagraphs extends StatelessWidget {
     required this.showInstructionsInEnglish,
     required this.layout,
     required this.hebrewFont,
+    this.expandedInstructions = const {},
+    this.onToggleInstruction,
   });
 
   final List<TefillaParagraph> paragraphs;
@@ -116,6 +161,8 @@ class TefillaInstructionParagraphs extends StatelessWidget {
   final bool showInstructionsInEnglish;
   final TranslationLayout layout;
   final HebrewFont hebrewFont;
+  final Set<TefillaParagraph> expandedInstructions;
+  final ValueChanged<TefillaParagraph>? onToggleInstruction;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -123,21 +170,143 @@ class TefillaInstructionParagraphs extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (final paragraph in paragraphs)
-            _buildParagraph(paragraph),
+            _InstructionParagraphItem(
+              paragraph: paragraph,
+              textSize: textSize,
+              showTranslation: showTranslation,
+              showInstructionsInEnglish: showInstructionsInEnglish,
+              layout: layout,
+              hebrewFont: hebrewFont,
+              expanded: expandedInstructions.contains(paragraph),
+              onToggle: onToggleInstruction == null ? null : () => onToggleInstruction!(paragraph),
+            ),
         ],
       );
+}
 
-  Widget _buildParagraph(TefillaParagraph paragraph) {
+class _InstructionParagraphItem extends StatefulWidget {
+  const _InstructionParagraphItem({
+    required this.paragraph,
+    required this.textSize,
+    required this.showTranslation,
+    required this.showInstructionsInEnglish,
+    required this.layout,
+    required this.hebrewFont,
+    required this.expanded,
+    this.onToggle,
+  });
+
+  final TefillaParagraph paragraph;
+  final double textSize;
+  final bool showTranslation;
+  final bool showInstructionsInEnglish;
+  final TranslationLayout layout;
+  final HebrewFont hebrewFont;
+  final bool expanded;
+  final VoidCallback? onToggle;
+
+  @override
+  State<_InstructionParagraphItem> createState() => _InstructionParagraphItemState();
+}
+
+class _InstructionParagraphItemState extends State<_InstructionParagraphItem> {
+  bool _localExpanded = false;
+
+  bool get _isExpanded => widget.onToggle != null ? widget.expanded : _localExpanded;
+
+  void _handleToggle() {
+    final callback = widget.onToggle;
+    if (callback != null) {
+      callback();
+    } else {
+      setState(() => _localExpanded = !_localExpanded);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final paragraph = widget.paragraph;
     final hasEnglish = paragraph.en != null && paragraph.en!.isNotEmpty;
-    final englishOnly = !showTranslation && showInstructionsInEnglish && hasEnglish;
-    return TefillaTextBlock(
-      he: englishOnly ? '' : paragraph.he,
-      en: showTranslation || englishOnly ? paragraph.en : null,
-      textSize: textSize,
-      showTranslation: showTranslation || englishOnly,
-      layout: layout,
-      hebrewFont: hebrewFont,
-      instruction: true,
+    final englishOnly = !widget.showTranslation && widget.showInstructionsInEnglish && hasEnglish;
+    final hebrewOnly = !widget.showTranslation && !englishOnly;
+    final hasShortHe = paragraph.shortHe != null && paragraph.shortHe!.isNotEmpty;
+    final hasShortEn = hasEnglish && paragraph.shortEn != null && paragraph.shortEn!.isNotEmpty;
+    final expandable = englishOnly
+        ? hasShortEn
+        : hebrewOnly
+            ? hasShortHe
+            : (hasShortHe || hasShortEn);
+
+    if (!expandable) {
+      return TefillaTextBlock(
+        he: englishOnly ? '' : paragraph.he,
+        en: widget.showTranslation || englishOnly ? paragraph.en : null,
+        textSize: widget.textSize,
+        showTranslation: widget.showTranslation || englishOnly,
+        layout: widget.layout,
+        hebrewFont: widget.hebrewFont,
+        instruction: true,
+      );
+    }
+
+    final expanded = _isExpanded;
+    final displayHe = englishOnly ? '' : (expanded ? paragraph.he : (paragraph.shortHe ?? paragraph.he));
+    final displayEn = widget.showTranslation || englishOnly
+        ? (expanded ? paragraph.en : (paragraph.shortEn ?? paragraph.en))
+        : null;
+    final scheme = Theme.of(context).colorScheme;
+    final iconSize = (widget.textSize * instructionScale * 1.15).clamp(16.0, 24.0);
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+      child: Material(
+        color: expanded ? scheme.surfaceContainerLow : Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
+        child: Semantics(
+          button: true,
+          hint: expanded ? 'Collapse instruction' : 'Expand instruction',
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: _handleToggle,
+            child: AnimatedSize(
+              duration: const Duration(milliseconds: 180),
+              curve: Curves.easeOut,
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(4, expanded ? 6 : 2, 4, expanded ? 6 : 2),
+                child: Row(
+                  textDirection: hebrewOnly ? TextDirection.rtl : TextDirection.ltr,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: TefillaTextBlock(
+                        he: displayHe,
+                        en: displayEn,
+                        textSize: widget.textSize,
+                        showTranslation: widget.showTranslation || englishOnly,
+                        layout: widget.layout,
+                        hebrewFont: widget.hebrewFont,
+                        instruction: true,
+                        horizontalPadding: 0,
+                        bottomPadding: 0,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Icon(
+                        expanded ? Icons.expand_less : Icons.expand_more,
+                        size: iconSize,
+                        color: scheme.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -152,6 +321,9 @@ class TefillaParagraphView extends StatelessWidget {
     required this.layout,
     required this.hebrewFont,
     required this.showInstructions,
+    this.showHiddenInstructions = false,
+    this.expandedInstructions = const {},
+    this.onToggleInstruction,
   });
 
   final VisibleParagraph paragraph;
@@ -161,10 +333,22 @@ class TefillaParagraphView extends StatelessWidget {
   final TranslationLayout layout;
   final HebrewFont hebrewFont;
   final bool showInstructions;
+  final bool showHiddenInstructions;
+  final Set<TefillaParagraph> expandedInstructions;
+  final ValueChanged<TefillaParagraph>? onToggleInstruction;
 
   @override
   Widget build(BuildContext context) {
-    final main = TefillaTextBlock(
+    final before = showInstructions
+        ? paragraph.visibleInstructionsBefore(includeHidden: showHiddenInstructions)
+        : const <TefillaParagraph>[];
+    final after = showInstructions
+        ? paragraph.visibleInstructionsAfter(includeHidden: showHiddenInstructions)
+        : const <TefillaParagraph>[];
+    final hasUnrevealedInstructions = (!showInstructions && paragraph.hasInstructions) ||
+        (showInstructions && !showHiddenInstructions && paragraph.hasHiddenInstructions);
+
+    Widget main = TefillaTextBlock(
       he: showInstructions ? paragraph.he : paragraph.heWithoutInstructions,
       en: showInstructions ? paragraph.en : paragraph.enWithoutInstructions,
       textSize: textSize,
@@ -172,52 +356,55 @@ class TefillaParagraphView extends StatelessWidget {
       layout: layout,
       hebrewFont: hebrewFont,
       bold: paragraph.bold,
+      heading: paragraph.isHeading,
     );
-    if (!showInstructions || !paragraph.hasAttachedInstructions) {
-      if (!showInstructions && paragraph.hasInstructions) {
-        final accent = Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.7);
-        return Stack(
-          children: [
-            main,
-            Positioned(
-              top: 2,
-              bottom: 10,
-              right: 6,
-              width: 3,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: accent,
-                  borderRadius: BorderRadius.circular(1.5),
-                ),
+    if (hasUnrevealedInstructions) {
+      final accent = Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.7);
+      main = Stack(
+        children: [
+          main,
+          Positioned(
+            top: 2,
+            bottom: 10,
+            right: 6,
+            width: 3,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: accent,
+                borderRadius: BorderRadius.circular(1.5),
               ),
             ),
-          ],
-        );
-      }
-      return main;
+          ),
+        ],
+      );
     }
+    if (before.isEmpty && after.isEmpty) return main;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (paragraph.instructionsBefore.isNotEmpty)
+        if (before.isNotEmpty)
           TefillaInstructionParagraphs(
-            paragraphs: paragraph.instructionsBefore,
+            paragraphs: before,
             textSize: textSize,
             showTranslation: showTranslation,
             showInstructionsInEnglish: showInstructionsInEnglish,
             layout: layout,
             hebrewFont: hebrewFont,
+            expandedInstructions: expandedInstructions,
+            onToggleInstruction: onToggleInstruction,
           ),
         main,
-        if (paragraph.instructionsAfter.isNotEmpty)
+        if (after.isNotEmpty)
           TefillaInstructionParagraphs(
-            paragraphs: paragraph.instructionsAfter,
+            paragraphs: after,
             textSize: textSize,
             showTranslation: showTranslation,
             showInstructionsInEnglish: showInstructionsInEnglish,
             layout: layout,
             hebrewFont: hebrewFont,
+            expandedInstructions: expandedInstructions,
+            onToggleInstruction: onToggleInstruction,
           ),
       ],
     );

@@ -10,7 +10,8 @@
       "paragraphs": [
         {
           "he": "בחול קודם ברכת המזון אומרים:",
-          "en": "<i>Psalm 137 is recited before </i>Birkas Hamazon<i> on weekdays in memory of the destruction of the Beis Hamikdash:</i>",
+          "en": "<i>Psalm 137 is recited before </i>ברכת המזון<i> on weekdays in memory of the destruction of the בית המקדש:</i>",
+          "shortEn": "Before ברכת המזון on weekdays:",
           "instruction": true
         },
         {
@@ -19,7 +20,8 @@
         },
         {
           "he": "בשבת קודם ברכת המזון אומרים:",
-          "en": "Psalm 126 is recited on Shabbos, Yom Tov and other festive occasions such as weddings, circumcisions or redemption of the first born.",
+          "en": "Psalm 126 is recited on שבת, יום טוב and other festive occasions such as weddings, circumcisions or redemption of the first born.",
+          "shortEn": "Before ברכת המזון on שבת, יום טוב, and festive occasions:",
           "instruction": true
         },
         {
@@ -28,7 +30,8 @@
         },
         {
           "he": "שלושה שאכלו כאחד חייבין בזימון, וכך מזמנין:",
-          "en": "When three or more males, aged 13 or older eat together one of them leads the group in reciting the Birkas Hamazon.",
+          "en": "When three or more males, aged 13 or older eat together one of them leads the group in reciting the ברכת המזון.",
+          "shortEn": "זימון for three or more men:",
           "instruction": true
         },
         {
@@ -61,6 +64,7 @@
         {
           "he": "וממשיך:",
           "en": "The leader continues: (the words “our God” are substituted for “Him” and “He” if ten males are in the group):",
+          "shortEn": "Leader continues (with ten, add \"our God\"):",
           "instruction": true
         },
         {
@@ -100,7 +104,7 @@
         },
         {
           "he": "ברכה זו משה רבינו ע\"ה תקנה כשירד המן לישראל",
-          "en": "<b>FIRST BERACHA</b>",
+          "en": "<b>FIRST ברכה</b>",
           "instruction": true
         },
         {
@@ -109,7 +113,7 @@
         },
         {
           "he": "ברכה זו יהושע תקנה כשנכנסו ישראל לארץ",
-          "en": "<b>SECOND BERACHA</b>",
+          "en": "<b>SECOND ברכה</b>",
           "instruction": true
         },
         {
@@ -118,7 +122,9 @@
         },
         {
           "he": "בחנוכה ופורים אומרים כאן על הניסים. ואם לא אמרו אין מחזירין אותו. ומכל מקום יוכל לאמרו בתוך שאר הרחמן. ויאמר הָרַחֲמָן הוּא יַעֲשֶׂה־לָּנוּ נִסִים וְנִפְלָאוֹת כְּמוֹ שֶׁעָשָׂה לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה וכו' בִּימֵי מַתִּתְיָהוּ וכו' או בִּימֵי מָרְדְּכַי וכו'.",
-          "en": "On regular weekdays, continue, “For everything”. On Chanukah and Purim add עַל הַנִּסִּים. If you forgot to say עַל הַנִּסִּים, you may include it when you reach הָרַחֲמָן by saying: הָרַחֲמָן הוּא יַעֲשֶׂה־לָּנוּ נִסִים וְנִפְלָאוֹת כְּמוֹ שֶׁעָשָׂה לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה. and then continue on Chanukah with: בִּימֵי מַתִּתְיָהוּ, and on Purim with: בִּימֵי מָרְדְּכַי וְאֶסְתֵּר. If you reminded yourself before concluding the second blessing עַל הָאָרֶץ וְעַל הַמָּזוֹן, you may repeat it at that time and continue with the Birkas Hamazon.",
+          "en": "On regular weekdays, continue, “For everything”. On חנוכה and פורים add עַל הַנִּסִּים. If you forgot to say עַל הַנִּסִּים, you may include it when you reach הָרַחֲמָן by saying: הָרַחֲמָן הוּא יַעֲשֶׂה־לָּנוּ נִסִים וְנִפְלָאוֹת כְּמוֹ שֶׁעָשָׂה לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה. and then continue on חנוכה with: בִּימֵי מַתִּתְיָהוּ, and on פורים with: בִּימֵי מָרְדְּכַי וְאֶסְתֵּר. If you reminded yourself before concluding the second blessing עַל הָאָרֶץ וְעַל הַמָּזוֹן, you may repeat it at that time and continue with the ברכת המזון.",
+          "shortHe": "בחנוכה ופורים אומרים על הניסים. אם שכח, ראה הוראות מלאות.",
+          "shortEn": "On חנוכה and פורים. If omitted, see full instructions.",
           "condition": "AL_HANISSIM",
           "instruction": true
         },
@@ -129,7 +135,7 @@
         },
         {
           "he": "בחנוכה אומרים:",
-          "en": "On Chanukah:",
+          "en": "On חנוכה:",
           "condition": "AL_HANISSIM_CHANUKA",
           "instruction": true
         },
@@ -140,7 +146,7 @@
         },
         {
           "he": "בפורים אומרים:",
-          "en": "On Purim:",
+          "en": "On פורים:",
           "condition": "AL_HANISSIM_PURIM",
           "instruction": true
         },
@@ -155,8 +161,9 @@
         },
         {
           "he": "בונה ירושלים דוד ושלמה תקנוה. דוד תקן על ישראל עמך ועל ירושלים עירך. ושלמה תיקן ועל הבית הגדול וכו'.",
-          "en": "<b>THIRD BERACHA</b>",
-          "instruction": true
+          "en": "<b>THIRD ברכה</b>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>רַחֵם</b> יְהֹוָה אֱלֺהֵֽינוּ עַל־יִשְׂרָאֵל עַמֶּֽךָ וְעַל יְרוּשָׁלַֽיִם עִירֶֽךָ וְעַל צִיּוֹן מִשְׁכַּן כְּבוֹדֶֽךָ וְעַל מַלְכוּת בֵּית דָּוִד מְשִׁיחֶֽךָ וְעַל־הַבַּֽיִת הַגָּדוֹל וְהַקָּדוֹשׁ שֶׁנִּקְרָא שִׁמְךָ עָלָיו אֱלֺהֵֽינוּ אָבִֽינוּ רְעֵֽנוּ זוּנֵֽנוּ פַּרְנְ֒סֵֽנוּ וְכַלְכְּ֒לֵֽנוּ וְהַרְוִיחֵֽנוּ וְהַרְוַח־לָֽנוּ יְהֹוָה אֱלֺהֵֽינוּ מְהֵרָה מִכָּל־צָרוֹתֵֽינוּ וְנָא אַל־תַּצְרִיכֵֽנוּ יְהֹוָה אֱלֺהֵֽינוּ לֺא לִידֵי מַתְּ֒נַת בָּשָׂר וָדָם וְלֺא לִידֵי הַלְוָאָתָם כִּי אִם לְיָדְ֒ךָ הַמְּלֵאָה הַפְּ֒תוּחָה הַקְּ֒דוֹשָׁה וְהָרְ֒חָבָה שֶׁלֺּא נֵבוֹשׁ וְלֺא נִכָּלֵם לְעוֹלָם וָעֶד:",
@@ -164,9 +171,9 @@
         },
         {
           "he": "בשבת מוסיפים:",
-          "en": "On regular weekdays, continue, “Rebuild”. On Shabbos add:",
-          "instruction": true,
-          "condition": "SHABBAT"
+          "en": "On regular weekdays, continue, “Rebuild”. On שבת add:",
+          "condition": "SHABBAT",
+          "instruction": true
         },
         {
           "he": "<b>רְצֵה</b> וְהַחֲלִיצֵֽנוּ יְהֹוָה אֱלֺהֵֽינוּ בְּמִצְוֹתֶֽיךָ וּבְמִצְוַת יוֹם הַשְּׁ֒בִיעִי הַשַּׁבָּת הַגָּדוֹל וְהַקָּדוֹשׁ הַזֶּה כִּי יוֹם זֶה גָדוֹל וְקָדוֹשׁ הוּא לְפָנֶֽיךָ לִשְׁבָּת בּוֹ וְלָנֽוּחַ בּוֹ בְּאַהֲבָה כְּמִצְוַת רְצוֹנֶֽךָ וּבִרְצוֹנְ֒ךָ הָנִֽיחַ לָֽנוּ יְהֹוָה אֱלֺהֵֽינוּ שֶׁלֺּא תְהֵא צָרָה וְיָגוֹן וַאֲנָחָה בְּיוֹם מְנוּחָתֵֽנוּ וְהַרְאֵֽנוּ יְהֹוָה אֱלֺהֵֽינוּ בְּנֶחָמַת צִיּוֹן עִירֶֽךָ וּבְבִנְיַן יְרוּשָׁלַֽיִם עִיר קָדְשֶֽׁךָ כִּי אַתָּה הוּא בַּעַל הַיְשׁוּעוֹת וּבַעַל הַנֶּחָמוֹת:",
@@ -175,7 +182,7 @@
         },
         {
           "he": "בראש חודש ובחול המועד אומרים כאן \"יעלה ויבא\":",
-          "en": "On Rosh Chodesh and Yom Tov add:",
+          "en": "On ראש חודש and יום טוב add:",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -224,7 +231,9 @@
         },
         {
           "he": "שכח לומר רצה בשבת או יעלה ויבא בראש חודש ויום טוב וחול המועד ונזכר קודם שאמר השם מברכת בונה ירושלים אומרו שם אבל אם אמר השם אם נזכר קודם שהתחיל הטוב והמטיב ראה להלן דיני שכחה:",
-          "en": "<i>If you forgot to say רְצֵה or יַעֲלֶה וְיָבֹא and became aware of it </i>before<i> starting the fourth blessing (הַטּוֹב וְהַמֵּטִיב), or even if you are in doubt, see below for the appropriate blessing. If you reminded yourself after you had already begun the fourth blessing and have said: בָּרוּךְ אַתָּה ה', then you must repeat the entire Birkas Hamazon. These laws apply only to Shabbos, and the Festival days of Pesach, Shavuos and Sukkos. On Chol Ha-Moed or on Rosh Chodesh days that do not fall on Shabbos, you need not repeat the Birkas Hamazon even though you began the blessing of הַטּוֹב וְהַמֵּטִיב.</i>",
+          "en": "<i>If you forgot to say רְצֵה or יַעֲלֶה וְיָבֹא and became aware of it </i>before<i> starting the fourth blessing (הַטּוֹב וְהַמֵּטִיב), or even if you are in doubt, see below for the appropriate blessing. If you reminded yourself after you had already begun the fourth blessing and have said: בָּרוּךְ אַתָּה ה', then you must repeat the entire ברכת המזון. These laws apply only to שבת, and the Festival days of פסח, שבועות and סוכות. On חול המועד or on ראש חודש days that do not fall on שבת, you need not repeat the ברכת המזון even though you began the blessing of הַטּוֹב וְהַמֵּטִיב.</i>",
+          "shortHe": "אם שכח רצה או יעלה ויבא, ראה הוראות מלאות.",
+          "shortEn": "If you omitted רצה or יעלה ויבא, see full instructions.",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -234,8 +243,9 @@
         },
         {
           "he": "הטוב והמטיב ביבנה תקנוה ביום שנתנו הרוגי ביתר לקבורה. הטוב שלא הסריחו. והמטיב שנתנו לקבורה.",
-          "en": "<b>FOURTH BERACHA</b>",
-          "instruction": true
+          "en": "<b>FOURTH ברכה</b>",
+          "instruction": true,
+          "hidden": true
         },
         {
           "he": "<b>בָּרוּךְ</b> אַתָּה יְהֹוָה אֱלֺהֵֽינוּ מֶֽלֶךְ הָעוֹלָם, הָאֵל אָבִֽינוּ, מַלְכֵּֽנוּ, אַדִּירֵֽנוּ בּוֹרְ֒אֵֽנוּ, גּוֹאֲלֵֽנוּ, יוֹצְ֒רֵֽנוּ, קְדוֹשֵֽׁנוּ קְדוֹשׁ יַעֲקֹב, רוֹעֵנוּ רוֹעֵה יִשְׂרָאֵל, הַמֶּֽלֶךְ הַטּוֹב, וְהַמֵּטִיב לַכֹּל, שֶׁבְּ֒כָל יוֹם וָיוֹם הוּא הֵטִיב, הוּא מֵטִיב, הוּא יֵיטִיב לָנוּ, הוּא גְמָלָֽנוּ, הוּא גוֹמְ֒לֵֽנוּ, הוּא יִגְמְ֒לֵֽנוּ לָעַד לְחֵן וּלְחֶֽסֶד וּלְרַחֲמִים וּלְרֶוַח הַצָּלָה וְהַצְלָחָה בְּרָכָה וִישׁוּעָה, נֶחָמָה, פַּרְנָסָה וְכַלְכָּלָה, וְרַחֲמִים, וְחַיִּים וְשָׁלוֹם, וְכָל־טוֹב, וּמִכָּל־טוּב לְעוֹלָם אַל יְחַסְּ֒רֵֽנוּ:",
@@ -294,6 +304,7 @@
         {
           "he": "אם אוכל על שלחן אחרים יברך לבעה\"ב. ואפילו בנים הסמוכים על שלחן אביהם, וגם האב הנסמך על שלחן בניו וגם אשתו תאמר כן:",
           "en": "A guest says:",
+          "shortHe": "אורח מברך לבעל הבית:",
           "instruction": true
         },
         {
@@ -306,7 +317,7 @@
         },
         {
           "he": "בשבת אומר:",
-          "en": "On Shabbos say:",
+          "en": "On שבת say:",
           "instruction": true
         },
         {
@@ -315,7 +326,7 @@
         },
         {
           "he": "בראש חודש:",
-          "en": "On Rosh Chodesh say:",
+          "en": "On ראש חודש say:",
           "condition": "ROSH_CHODESH",
           "instruction": true
         },
@@ -326,9 +337,9 @@
         },
         {
           "he": "ביו\"ט אומר:",
-          "en": "On Yom Tov say:",
-          "instruction": true,
-          "condition": "YOM_TOV"
+          "en": "On יום טוב say:",
+          "condition": "YOM_TOV",
+          "instruction": true
         },
         {
           "he": "<b>הָרַחֲמָן</b> הוּא יַנְחִילֵֽנוּ יוֹם שֶׁכֻּלּוֹ טוֹב:",
@@ -337,7 +348,7 @@
         },
         {
           "he": "בראש השנה:",
-          "en": "On Rosh Hashono say:",
+          "en": "On ראש השנה say:",
           "condition": "YOM_TOV",
           "instruction": true
         },
@@ -348,7 +359,7 @@
         },
         {
           "he": "בסוכות:",
-          "en": "On Sukkos say:",
+          "en": "On סוכות say:",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -372,7 +383,7 @@
       "paragraphs": [
         {
           "he": "בשבת אומר:",
-          "en": "If you forgot to say רְצֵה on Shabbos:",
+          "en": "If you forgot to say רְצֵה on שבת:",
           "instruction": true
         },
         {
@@ -381,7 +392,7 @@
         },
         {
           "he": "בראש חודש:",
-          "en": "If you forgot to say יַעֲלֶה וְיָבֹא on Rosh Chodesh:",
+          "en": "If you forgot to say יַעֲלֶה וְיָבֹא on ראש חודש:",
           "condition": "ROSH_CHODESH",
           "instruction": true
         },
@@ -392,7 +403,7 @@
         },
         {
           "he": "ביו\"ט אומר:",
-          "en": "If you forgot to say יַעֲלֶה וְיָבֹא on Yom Tov:",
+          "en": "If you forgot to say יַעֲלֶה וְיָבֹא on יום טוב:",
           "instruction": true
         },
         {
@@ -401,7 +412,7 @@
         },
         {
           "he": "ביו\"ט שחל בשבת:",
-          "en": "If a Yom Tov occurs on Shabbos and you forgot to say רְצֵה and יַעֲלֶה וְיָבֹא:",
+          "en": "If a יום טוב occurs on שבת and you forgot to say רְצֵה and יַעֲלֶה וְיָבֹא:",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -412,7 +423,7 @@
         },
         {
           "he": "בראש השנה:",
-          "en": "If you forgot to say יַעֲלֶה וְיָבֹא on Rosh Hashanah:",
+          "en": "If you forgot to say יַעֲלֶה וְיָבֹא on ראש השנה:",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -423,7 +434,8 @@
         },
         {
           "he": "בראש השנה שחל בשבת:",
-          "en": "If Rosh Hashanah occurs on Shabbos and you forgot to say רְצֵה and יַעֲלֶה וְיָבֹא:",
+          "en": "If ראש השנה occurs on שבת and you forgot to say רְצֵה and יַעֲלֶה וְיָבֹא:",
+          "shortEn": "On ראש השנה on שבת:",
           "condition": "YAALEH_VEYAVO",
           "instruction": true
         },
@@ -483,6 +495,7 @@
         },
         {
           "he": "<i>על בשר ודגים. חלב וביצה וגבינה. כמהין ופטריות וכדומה. גם על המשקים חוץ מיין אומר:</i>",
+          "shortHe": "על בשר, דגים, חלב, ביצה, ומשקים (חוץ מיין):",
           "instruction": true
         },
         {
@@ -577,6 +590,7 @@
       "paragraphs": [
         {
           "he": "על פירות האילן חוץ מז' מינים ופירות האדמה וירקות ועל כל המשקין ועל דבר שאין גידולו מן הארץ",
+          "shortHe": "על שאר פירות, ירקות, משקים, ודבר שאין גידולו מן הארץ:",
           "instruction": true
         },
         {
@@ -662,6 +676,7 @@
         },
         {
           "he": "מצות עשה מן התורה לעשות מעקה, וצריך שיהיה גבהו לא פחות מעשרה טפחים, ושיהיה חזק שיכולים להשען עליו, ולפני שיקבענו יברך:",
+          "shortHe": "לפני קביעת מעקה מברך:",
           "instruction": true
         },
         {
@@ -669,6 +684,7 @@
         },
         {
           "he": "מצות עשה מן התורה לקבוע מזוזה, וצריך לקבוע אותה על מזוזת ימין הנכנס בתוך חלל הפתח, תחת המשקוף, ובטפח הסמוך לחוץ, ובתחילת שליש העליון של גובה השער <small><i>מלמטה למעלה</i></small>, ותהיה זקופה לאורך מזוזת הפתח, ולפני שיקבענה יברך:",
+          "shortHe": "לפני קביעת מזוזה מברך:",
           "instruction": true
         },
         {
@@ -681,6 +697,7 @@
         },
         {
           "he": "הקונה מהגוי כלי מתכת או זכוכית, או שקנה מיהודי כלי שנעשה על ידי גוי, חייב להטבילו לפני שישתמש בו, ולפני שיטבלנו יברך:",
+          "shortHe": "לפני טבילת כלים מברך:",
           "instruction": true
         },
         {
@@ -702,6 +719,7 @@
         },
         {
           "he": "ברכת פטר חמור: חמורה שילדה זכר פטר רחם צריך לפדותו מן הכהן, כמו שנאמר - \"ופטר חמור תפדה בשה\". ולפני שיפדהו יברך:",
+          "shortHe": "לפני פדיון פטר חמור מברך:",
           "instruction": true
         },
         {

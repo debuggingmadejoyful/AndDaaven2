@@ -10,6 +10,7 @@ import '../../data/liturgy/visible_tefilla.dart';
 import '../../data/preferences/app_preferences.dart';
 import '../../data/preferences/preferences_repository.dart';
 import '../../data/providers.dart';
+import '../../data/tefilla/tefilla.dart';
 import '../../data/tefilla/tefilla_type.dart';
 import '../components/app_drawer.dart';
 import '../components/book_glyph.dart';
@@ -49,6 +50,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
   late final PinchLockScrollPhysics _physics = PinchLockScrollPhysics(locked: _pinching);
   final Map<int, BuildContext> _registry = {};
   final Set<int> _revealed = {};
+  final Set<TefillaParagraph> _expandedInstructions = Set<TefillaParagraph>.identity();
 
   TefillaListModel? _model;
   Object? _layoutSignature;
@@ -79,6 +81,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
         ref.read(tefillaScrollMemoryProvider.notifier).save(oldWidget.type, order);
       }
       _revealed.clear();
+      _expandedInstructions.clear();
       _layoutSignature = null;
       _lastObservedOrder = null;
       _currentSectionIndex = null;
@@ -261,6 +264,12 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
     });
   }
 
+  void _toggleInstruction(TefillaParagraph paragraph) {
+    setState(() {
+      if (!_expandedInstructions.remove(paragraph)) _expandedInstructions.add(paragraph);
+    });
+  }
+
   void _jumpToSection(SectionEntry entry) {
     _scaffoldKey.currentState?.closeEndDrawer();
     if (!_listController.isAttached || !_scrollController.hasClients) return;
@@ -293,7 +302,10 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
   TefillaListModel _modelFor(VisibleTefilla visible, bool showInstructions) {
     final current = _model;
     if (current != null && current.isFor(visible, showInstructions)) return current;
-    if (current != null && !identical(current.visible.tefilla, visible.tefilla)) _revealed.clear();
+    if (current != null && !identical(current.visible.tefilla, visible.tefilla)) {
+      _revealed.clear();
+      _expandedInstructions.clear();
+    }
     return _model = TefillaListModel.build(visible, showInstructions: showInstructions);
   }
 
@@ -402,7 +414,11 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
         if (target != null)
           MenuItemButton(
             onPressed: () => _toggleReveal(target),
-            child: Text(targetRevealed ? 'Hide instructions' : 'Show instructions'),
+            child: Text(
+              preferences.showInstructions
+                  ? (targetRevealed ? 'Hide hidden instructions' : 'Show hidden instructions')
+                  : (targetRevealed ? 'Hide instructions' : 'Show instructions'),
+            ),
           ),
       ],
       child: PinchZoomListener(
@@ -463,6 +479,8 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
             showInstructionsInEnglish: preferences.showInstructionsInEnglish,
             layout: preferences.translationLayout,
             hebrewFont: preferences.hebrewFont,
+            expandedInstructions: _expandedInstructions,
+            onToggleInstruction: _toggleInstruction,
           ),
         ),
       ParagraphItem(:final paragraph) => _buildParagraph(item.order, paragraph, preferences),
@@ -483,7 +501,10 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
   }
 
   Widget _buildParagraph(int order, VisibleParagraph paragraph, AppPreferences preferences) {
-    final revealed = preferences.showInstructions || _revealed.contains(order);
+    final canPeek = preferences.showInstructions
+        ? paragraph.hasHiddenInstructions
+        : paragraph.hasInstructions;
+    final revealed = _revealed.contains(order);
     final view = _sized(
       (size) => TefillaParagraphView(
         paragraph: paragraph,
@@ -492,10 +513,13 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
         showInstructionsInEnglish: preferences.showInstructionsInEnglish,
         layout: preferences.translationLayout,
         hebrewFont: preferences.hebrewFont,
-        showInstructions: revealed,
+        showInstructions: preferences.showInstructions || revealed,
+        showHiddenInstructions: revealed,
+        expandedInstructions: _expandedInstructions,
+        onToggleInstruction: _toggleInstruction,
       ),
     );
-    if (preferences.showInstructions || !paragraph.hasInstructions) return view;
+    if (!canPeek) return view;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onLongPressStart: (details) => _openParagraphMenu(order, details.globalPosition),

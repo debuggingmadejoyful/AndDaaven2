@@ -56,12 +56,18 @@ class TefillaListModel {
     final items = <TefillaListItem>[];
     final entries = <SectionEntry>[];
     for (final section in visible.sections) {
-      final hasOrphans = showInstructions && section.orphanInstructions.isNotEmpty;
+      final visibleOrphans = showInstructions
+          ? [
+              for (final paragraph in section.orphanInstructions)
+                if (!paragraph.hidden) paragraph,
+            ]
+          : const <TefillaParagraph>[];
+      final hasOrphans = visibleOrphans.isNotEmpty;
       if (!section.hasText && !hasOrphans) continue;
       final base = (sectionIndex[section.section] ?? 0) * _sectionStride;
       entries.add(SectionEntry(section.title, items.length, titleEn: section.titleEn));
       items.add(SectionHeaderItem(base, section));
-      if (hasOrphans) items.add(OrphanInstructionsItem(base + 1, section.orphanInstructions));
+      if (hasOrphans) items.add(OrphanInstructionsItem(base + 1, visibleOrphans));
       final paragraphIndex = Map<TefillaParagraph, int>.identity();
       final allParagraphs = section.section.paragraphs;
       for (var j = 0; j < allParagraphs.length; j++) {

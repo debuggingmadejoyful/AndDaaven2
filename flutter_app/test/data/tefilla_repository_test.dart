@@ -1,4 +1,5 @@
 import 'package:davening/data/tefilla/nusach.dart';
+import 'package:davening/data/tefilla/tefilla.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/data/tefilla/tefilla_repository.dart';
 import 'package:davening/data/tefilla/tefilla_type.dart';
@@ -153,5 +154,47 @@ void main() {
     expect(esther.sections.first.title, 'פרק א');
     expect(esther.sections.last.title, 'פרק י');
     expect(esther.sections.first.paragraphs.first.en, contains('Ahasuerus'));
+  });
+
+  test('TefillaParagraph parses optional shortHe and shortEn and ignores empty strings', () {
+    final full = TefillaParagraph.fromJson({
+      'he': 'הוראה ארוכה מאוד',
+      'en': 'Very long instruction text',
+      'shortHe': 'הוראה קצרה',
+      'shortEn': 'Short note',
+      'instruction': true,
+    });
+    expect(full.shortHe, 'הוראה קצרה');
+    expect(full.shortEn, 'Short note');
+
+    final empty = TefillaParagraph.fromJson({
+      'he': 'הוראה',
+      'en': 'Note',
+      'shortHe': '',
+      'shortEn': '',
+      'instruction': true,
+    });
+    expect(empty.shortHe, isNull);
+    expect(empty.shortEn, isNull);
+    expect(empty.hidden, isFalse);
+    expect(empty.heading, isFalse);
+
+    final hidden = TefillaParagraph.fromJson({
+      'he': 'הערה מוסתרת',
+      'instruction': true,
+      'hidden': true,
+    });
+    expect(hidden.instruction, isTrue);
+    expect(hidden.hidden, isTrue);
+    expect(hidden.heading, isFalse);
+
+    final heading = TefillaParagraph.fromJson({
+      'he': 'זכירת יציאת מצרים',
+      'en': 'The Exodus',
+      'heading': true,
+    });
+    expect(heading.heading, isTrue);
+    expect(heading.instruction, isFalse);
+    expect(heading.hidden, isFalse);
   });
 }
