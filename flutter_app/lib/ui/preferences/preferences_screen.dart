@@ -115,6 +115,12 @@ class PreferencesScreen extends ConsumerWidget {
                             MaterialPageRoute<void>(builder: (_) => const DaveningOverridesScreen()),
                           ),
                         ),
+                      PreferenceSwitchRow(
+                        key: const ValueKey('pref-show-amidah-compass'),
+                        label: 'Show Kotel compass in Amidah',
+                        value: preferences.showAmidahCompass,
+                        onChanged: notifier.setShowAmidahCompass,
+                      ),
                     ],
                   ),
                   if (nusach == Nusach.edotHamizrach)

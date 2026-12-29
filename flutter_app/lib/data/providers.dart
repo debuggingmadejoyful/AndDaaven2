@@ -144,6 +144,11 @@ class PreferencesNotifier extends Notifier<AppPreferences> {
     state = _repository.current;
   }
 
+  Future<void> setShowAmidahCompass(bool show) async {
+    await _repository.setShowAmidahCompass(show);
+    state = _repository.current;
+  }
+
   Future<void> setLastSeenChangelogVersion(int version) async {
     await _repository.setLastSeenChangelogVersion(version);
     state = _repository.current;

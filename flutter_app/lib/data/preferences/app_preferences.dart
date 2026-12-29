@@ -27,6 +27,7 @@ class AppPreferences {
     this.timeFormat = TimeFormatMode.system,
     this.showHomeZmanim = true,
     this.homeZmanim = Zman.defaultHomeZmanim,
+    this.showAmidahCompass = true,
     this.lastSeenChangelogVersion = 0,
   });
 
@@ -53,6 +54,7 @@ class AppPreferences {
   final TimeFormatMode timeFormat;
   final bool showHomeZmanim;
   final List<Zman> homeZmanim;
+  final bool showAmidahCompass;
   final int lastSeenChangelogVersion;
 
   CityPreset? get manualCity => CityPreset.fromId(manualCityId);
@@ -86,6 +88,7 @@ class AppPreferences {
     TimeFormatMode? timeFormat,
     bool? showHomeZmanim,
     List<Zman>? homeZmanim,
+    bool? showAmidahCompass,
     int? lastSeenChangelogVersion,
   }) =>
       AppPreferences(
@@ -108,6 +111,7 @@ class AppPreferences {
         timeFormat: timeFormat ?? this.timeFormat,
         showHomeZmanim: showHomeZmanim ?? this.showHomeZmanim,
         homeZmanim: homeZmanim ?? this.homeZmanim,
+        showAmidahCompass: showAmidahCompass ?? this.showAmidahCompass,
         lastSeenChangelogVersion: lastSeenChangelogVersion ?? this.lastSeenChangelogVersion,
       );
 
@@ -139,6 +143,7 @@ class AppPreferences {
       other.timeFormat == timeFormat &&
       other.showHomeZmanim == showHomeZmanim &&
       _sameZmanim(other.homeZmanim, homeZmanim) &&
+      other.showAmidahCompass == showAmidahCompass &&
       other.lastSeenChangelogVersion == lastSeenChangelogVersion;
 
   @override
@@ -160,6 +165,7 @@ class AppPreferences {
         timeFormat,
         showHomeZmanim,
         Object.hashAll(homeZmanim),
+        showAmidahCompass,
         lastSeenChangelogVersion,
       );
 }

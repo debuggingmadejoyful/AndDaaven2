@@ -138,8 +138,7 @@ void main() {
     expect(find.text('6,492 km to Kotel'), findsOneWidget);
   });
 
-  testWidgets('CompassScreen updates live with CompassActive, calibration warning, and calculation method',
-      (tester) async {
+  testWidgets('CompassScreen updates live with CompassActive and calibration warning', (tester) async {
     final controller = StreamController<CompassState>();
     addTearDown(controller.close);
     final prefs = await preferencesWith({'onboarding_done': true, 'manual_city': 'NEW_YORK'});
@@ -173,18 +172,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Turn left 46°'), findsOneWidget);
     expect(find.text('Move your phone in a figure-8 to calibrate the compass.'), findsNothing);
-
-    await tester.ensureVisible(find.text('Rhumb line'));
-    await tester.tap(find.text('Rhumb line'));
-    await tester.pumpAndSettle();
-    expect(find.text('96° E'), findsOneWidget);
-    expect(find.text('Facing the Kotel'), findsOneWidget);
-
-    await tester.ensureVisible(find.text('Great circle'));
-    await tester.tap(find.text('Great circle'));
-    await tester.pumpAndSettle();
-    expect(find.text('54° NE'), findsOneWidget);
-    expect(find.text('Turn left 46°'), findsOneWidget);
+    expect(find.text('Rhumb line'), findsNothing);
   });
 
   testWidgets('TefillaScreen renders AmidahCompassBanner and pushes CompassScreen with back button',
@@ -245,5 +233,43 @@ void main() {
     expect(find.byType(CompassScreen), findsNothing);
     expect(find.byType(TefillaScreen), findsOneWidget);
     expect(find.byKey(const ValueKey('amidah-compass-banner')), findsOneWidget);
+  });
+
+  testWidgets('TefillaScreen hides AmidahCompassBanner when showAmidahCompass is off', (tester) async {
+    final prefs = await preferencesWith({
+      'onboarding_done': true,
+      'manual_city': 'JOHANNESBURG',
+      'show_amidah_compass': false,
+    });
+    const mincha = Tefilla(
+      type: TefillaType.mincha,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        TefillaSection(
+          title: 'עמידה',
+          compass: true,
+          paragraphs: [TefillaParagraph(he: 'אדני שפתי תפתח')],
+        ),
+      ],
+    );
+    final visible = buildVisibleTefilla(mincha, null);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          preferencesRepositoryProvider.overrideWithValue(prefs),
+          visibleTefillaProvider(TefillaType.mincha).overrideWith((ref) async => visible),
+          compassSourceProvider.overrideWithValue(_FakeCompassSource(Stream.value(const CompassUnavailable()))),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const TefillaScreen(type: TefillaType.mincha),
+        ),
+      ),
+    );
+    await settleApp(tester);
+
+    expect(find.byKey(const ValueKey('amidah-compass-banner')), findsNothing);
+    expect(find.byType(AmidahCompassBanner), findsNothing);
   });
 }

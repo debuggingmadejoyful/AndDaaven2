@@ -413,11 +413,18 @@ class TefillaParagraphView extends StatelessWidget {
 }
 
 class TefillaSectionHeader extends StatelessWidget {
-  const TefillaSectionHeader({super.key, required this.section, required this.textSize, required this.hebrewFont});
+  const TefillaSectionHeader({
+    super.key,
+    required this.section,
+    required this.textSize,
+    required this.hebrewFont,
+    this.showCompass = true,
+  });
 
   final VisibleSection section;
   final double textSize;
   final HebrewFont hebrewFont;
+  final bool showCompass;
 
   @override
   Widget build(BuildContext context) {
@@ -443,7 +450,7 @@ class TefillaSectionHeader extends StatelessWidget {
         ),
         if (section.showsOmerBanner)
           OmerBanner(count: section.omerCount!, hebrew: section.omerCountHebrew, hebrewFont: hebrewFont),
-        if (section.showCompass) const AmidahCompassBanner(),
+        if (section.showCompass && showCompass) const AmidahCompassBanner(),
       ],
     );
   }

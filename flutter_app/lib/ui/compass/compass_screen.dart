@@ -31,7 +31,6 @@ class _CompassScreenState extends ConsumerState<CompassScreen> {
     final locationAsync = ref.watch(locationProvider);
     final location = locationAsync.value;
     final hasPermission = ref.watch(locationPermissionProvider).value ?? false;
-    final method = ref.watch(compassMethodProvider);
     final target = ref.watch(kotelTargetProvider);
     final headingAsync = ref.watch(compassHeadingProvider);
     final compassState = headingAsync.hasError
@@ -181,25 +180,6 @@ class _CompassScreenState extends ConsumerState<CompassScreen> {
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          SegmentedButton<CompassMethod>(
-            segments: const [
-              ButtonSegment(
-                value: CompassMethod.greatCircle,
-                label: Text('Great circle'),
-              ),
-              ButtonSegment(
-                value: CompassMethod.rhumbLine,
-                label: Text('Rhumb line'),
-              ),
-            ],
-            selected: {method},
-            onSelectionChanged: (selection) {
-              if (selection.isNotEmpty) {
-                ref.read(compassMethodProvider.notifier).setMethod(selection.first);
-              }
-            },
           ),
         ],
       );

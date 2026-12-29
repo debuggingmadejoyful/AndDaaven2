@@ -337,6 +337,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
         preferences.showInstructionsInEnglish,
         preferences.translationLayout,
         preferences.hebrewFont,
+        preferences.showAmidahCompass,
       );
       final previous = _layoutSignature;
       _layoutSignature = signature;
@@ -470,7 +471,14 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
 
   Widget _buildItem(TefillaListItem item, AppPreferences preferences) {
     final child = switch (item) {
-      SectionHeaderItem(:final section) => _sized((size) => TefillaSectionHeader(section: section, textSize: size, hebrewFont: preferences.hebrewFont)),
+      SectionHeaderItem(:final section) => _sized(
+          (size) => TefillaSectionHeader(
+            section: section,
+            textSize: size,
+            hebrewFont: preferences.hebrewFont,
+            showCompass: preferences.showAmidahCompass,
+          ),
+        ),
       OrphanInstructionsItem(:final paragraphs) => _sized(
           (size) => TefillaInstructionParagraphs(
             paragraphs: paragraphs,
