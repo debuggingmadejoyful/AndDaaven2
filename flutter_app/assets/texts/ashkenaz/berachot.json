@@ -29,6 +29,10 @@
           "en": "A Song of Ascents. When Adonoy brings about the return to Zion we will have been like dreamers. Then will our mouths be filled with laughter, and our tongue with joyous song. Then will they say among the nations: ‘Adonoy has done great things for them.’ Adonoy had done great things for us; we will [then] rejoice. Adonoy! bring back our exiles like springs in the desert. Those who sow in tears will reap with joyous song. [Though] he walks along weeping, carrying the bag of seed, he will return with joyous song carrying his sheaves."
         },
         {
+          "he": "תְּהִלַּת יְהֹוָה יְדַבֶּר־פִּי, וִיבָרֵךְ כָּל־בָּשָׂר שֵׁם קָדְשׁוֹ לְעוֹלָם וָעֶד: וַאֲנַחְנוּ נְבָרֵךְ יָהּ מֵעַתָּה וְעַד־עוֹלָם הַלְלוּיָהּ: הוֹדוּ לַיהֹוָה כִּי־טוֹב, כִּי לְעוֹלָם חַסְדּוֹ: מִי יְמַלֵּל גְּבוּרוֹת יְהֹוָה, יַשְׁמִיעַ כָּל־תְּהִלָּתוֹ:",
+          "en": "Praise of Adonoy, my mouth will declare and all flesh will bless His holy Name forever and ever. And we will bless God from now forever. Praise God. Give thanks to Adonoy, for He is good, for His kindness endures forever. Who can recount the mighty acts of Adonoy, or proclaim all His praise?"
+        },
+        {
           "he": "שלושה שאכלו כאחד חייבין בזימון, וכך מזמנין:",
           "en": "When three or more males, aged 13 or older eat together one of them leads the group in reciting the ברכת המזון.",
           "shortEn": "זימון for three or more men:",
@@ -316,13 +320,25 @@
           "en": "From on high, may there be invoked upon them and upon us, [the] merit to insure peace, And may we receive a blessing from Adonoy, and kindness from the God of our deliverance; and may we find favor and understanding in the eyes of God and man."
         },
         {
+          "he": "<b>הָרַחֲמָן</b> הוּא יְבָרֵךְ אֶת מְדִינַת יִשְׂרָאֵל, רֵאשִׁית צְמִיחַת גְּאֻלָּתֵֽנוּ:",
+          "en": "May the Merciful One bless the State of Israel, the first flowering of our redemption.",
+          "condition": "STATE_OF_ISRAEL"
+        },
+        {
+          "he": "<b>הָרַחֲמָן</b> הוּא יְבָרֵךְ אֶת חַיָּלֵי צְבָא הֲגַנָּה לְיִשְׂרָאֵל, הָעוֹמְדִים עַל מִשְׁמַר אַרְצֵֽנוּ:",
+          "en": "May the Merciful One bless the soldiers of the Israel Defense Forces, who stand guard over our land.",
+          "condition": "STATE_OF_ISRAEL"
+        },
+        {
           "he": "בשבת אומר:",
           "en": "On שבת say:",
+          "condition": "SHABBAT",
           "instruction": true
         },
         {
           "he": "<b>הָרַחֲמָן</b> הוּא יַנְחִילֵֽנוּ יוֹם שֶׁכֻּלּוֹ שַׁבָּת וּמְנוּחָה לְחַיֵּי הָעוֹלָמִים:",
-          "en": "May the Merciful One let us inherit the day which will be completely Shabbos and rest, for life everlasting."
+          "en": "May the Merciful One let us inherit the day which will be completely Shabbos and rest, for life everlasting.",
+          "condition": "SHABBAT"
         },
         {
           "he": "בראש חודש:",
@@ -369,8 +385,32 @@
           "condition": "YAALEH_VEYAVO"
         },
         {
-          "he": "<b>הָרַחֲמָן</b> הוּא יְזַכֵּֽנוּ לִימוֹת הַמָּשִֽׁיחַ וּלְחַיֵּי הָעוֹלָם הַבָּא, מַגְדִּיל יְשׁוּעוֹת מַלְכּוֹ (<small>בשבת וביו\"ט אומר:</small> מִגְדּוֹל יְשׁוּעוֹת מַלְכּוֹ), וְעֹֽשֶׂה חֶֽסֶד לִמְשִׁיחוֹ לְדָוִד וּלְזַרְעוֹ עַד עוֹלָם: עֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵֽינוּ וְעַל כָּל־יִשְׂרָאֵל, וְאִמְרוּ אָמֵן:",
-          "en": "May the Merciful One make us worthy of the days of the Messiah and life of the World to Come. He who gives great deliverance to His king, (<i>On Shabbos and Yom Tov say:</i> He who is a tower of deliverance to His king,) and shows kindness to His anointed— to David and his descendants forever. He Who makes peace in His high heavens may He make peace for us and for all Israel, and say, Amein."
+          "he": "<b>הָרַחֲמָן</b> הוּא יְזַכֵּֽנוּ לִימוֹת הַמָּשִֽׁיחַ וּלְחַיֵּי הָעוֹלָם הַבָּא:",
+          "en": "May the Merciful One make us worthy of the days of the Messiah and life of the World to Come."
+        },
+        {
+          "he": "בחול אומרים:",
+          "en": "On weekdays:",
+          "condition": "MAGDIL",
+          "instruction": true,
+          "hidden": true
+        },
+        {
+          "he": "<b>מַגְדִּיל</b> יְשׁוּעוֹת מַלְכּוֹ וְעֹשֶׂה חֶֽסֶד לִמְשִׁיחוֹ לְדָוִד וּלְזַרְעוֹ עַד עוֹלָם: עֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵֽינוּ וְעַל כָּל־יִשְׂרָאֵל, וְאִמְרוּ אָמֵן:",
+          "en": "He who gives great deliverance to His king, and shows kindness to His anointed, to David and his descendants forever. He Who makes peace in His high heavens, may He make peace for us and for all Israel, and say, Amein.",
+          "condition": "MAGDIL"
+        },
+        {
+          "he": "בשבת, ביום טוב, בראש חודש, בחול המועד ובמוצאי שבת אומרים:",
+          "en": "On שבת, יום טוב, ראש חודש, חול המועד, and מוצאי שבת:",
+          "condition": "MIGDOL",
+          "instruction": true,
+          "hidden": true
+        },
+        {
+          "he": "<b>מִגְדּוֹל</b> יְשׁוּעוֹת מַלְכּוֹ וְעֹשֶׂה חֶֽסֶד לִמְשִׁיחוֹ לְדָוִד וּלְזַרְעוֹ עַד עוֹלָם: עֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵֽינוּ וְעַל כָּל־יִשְׂרָאֵל, וְאִמְרוּ אָמֵן:",
+          "en": "He who is a tower of deliverance to His king, and shows kindness to His anointed, to David and his descendants forever. He Who makes peace in His high heavens, may He make peace for us and for all Israel, and say, Amein.",
+          "condition": "MIGDOL"
         },
         {
           "he": "<b>יְראוּ</b> אֶת־יְהֹוָה קְדוֹשָׁיו, כִּי אֵין מַחְסוֹר לִירֵאָיו: כְּפִירִים רָשׁוּ וְרָעֵֽבוּ, וְדוֹרְ֒שֵׁי יְהֹוָה לֺא־יַחְסְ֒רוּ כָל־טוֹב: הוֹדוּ לַיהוָֹה כִּי־טוֹב, כִּי לְעוֹלָם חַסְדּוֹ: פּוֹתֵֽחַ אֶת־יָדֶֽךָ, וּמַשְׂבִּֽיעַ לְכָל־חַי רָצוֹן: בָּרוּךְ הַגֶּֽבֶר אֲשֶׁר יִבְטַח בַּיהוָֹה, וְהָיָה יְהֹוָה מִבְטַחוֹ: נַֽעַר הָיִֽיתִי גַם־זָקַֽנְתִּי וְלֺא־רָאִֽיתִי צַדִּיק נֶעֱזָב, וְזַרְעוֹ מְבַקֶּשׁ־לָֽחֶם: יְהֹוָה עוֹז לְעַמּוֹ יִתֵּן, יְהֹוָה יְבָרֵךְ אֶת־עַמּוֹ בַּשָּׁלוֹם:",

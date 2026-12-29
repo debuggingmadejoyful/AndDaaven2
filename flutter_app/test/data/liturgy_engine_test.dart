@@ -1,5 +1,8 @@
+import 'package:davening/data/calendar/city_preset.dart';
 import 'package:davening/data/calendar/civil_time.dart';
 import 'package:davening/data/calendar/hebrew_calendar.dart';
+import 'package:davening/data/calendar/israel_mode.dart';
+import 'package:davening/data/calendar/jewish_date_provider.dart';
 import 'package:davening/data/calendar/kosher_support.dart';
 import 'package:davening/data/liturgy/liturgy_engine.dart';
 import 'package:davening/data/tefilla/nusach.dart';
@@ -19,6 +22,7 @@ LiturgyRuling evaluate(
   LiturgySettings settings = defaults,
   Nusach nusach = Nusach.ashkenaz,
   bool inJerusalem = false,
+  bool isNight = false,
 }) =>
     LiturgyEngine.evaluate(
       type,
@@ -27,6 +31,7 @@ LiturgyRuling evaluate(
       settings,
       nusach: nusach,
       inJerusalem: inJerusalem,
+      isNight: isNight,
     )!;
 
 extension on LiturgyRuling {
@@ -360,6 +365,99 @@ void main() {
 
       expect(evaluate(roshChodesh).said(TefillaCondition.lamnatzeach), isFalse);
       expect(evaluate(sunday).said(TefillaCondition.lamnatzeach), isTrue);
+    });
+
+    test('magdil and migdol follow weekday, shabbat, yom tov, rosh chodesh, chol hamoed, and motzaei shabbat', () {
+      final wednesday = firstMatching(5787, JewishDate.CHESHVAN, 11, (jc) => jc.getDayOfWeek() == JewishDate.wednesday);
+      final wednesdayDay = evaluate(wednesday, type: TefillaType.berachot, isNight: false);
+      expect(wednesdayDay.said(TefillaCondition.magdil), isTrue);
+      expect(wednesdayDay.said(TefillaCondition.migdol), isFalse);
+
+      final wednesdayNight = evaluate(wednesday, type: TefillaType.berachot, isNight: true);
+      expect(wednesdayNight.said(TefillaCondition.magdil), isTrue);
+      expect(wednesdayNight.said(TefillaCondition.migdol), isFalse);
+
+      final shabbat = firstMatching(5787, JewishDate.CHESHVAN, 11, (jc) => jc.getDayOfWeek() == JewishDate.saturday);
+      final fridayNight = evaluate(shabbat, type: TefillaType.berachot, isNight: true);
+      expect(fridayNight.said(TefillaCondition.magdil), isFalse);
+      expect(fridayNight.said(TefillaCondition.migdol), isTrue);
+
+      final shabbatDay = evaluate(shabbat, type: TefillaType.berachot, isNight: false);
+      expect(shabbatDay.said(TefillaCondition.magdil), isFalse);
+      expect(shabbatDay.said(TefillaCondition.migdol), isTrue);
+
+      final sunday = shabbat.plusDays(1);
+      final motzaeiShabbatEvening = evaluate(sunday, type: TefillaType.berachot, isNight: true);
+      expect(motzaeiShabbatEvening.said(TefillaCondition.magdil), isFalse);
+      expect(motzaeiShabbatEvening.said(TefillaCondition.migdol), isTrue);
+
+      final jerusalem = CityPreset.jerusalem.toLocation();
+      final zone = TimeZones.location('Asia/Jerusalem');
+
+      final motzaeiShabbatAfterSunset = JewishDateProvider.liturgicalDay(
+        instantAt(shabbat, zone, 23, 0),
+        jerusalem,
+        IsraelMode.auto,
+        zone,
+      );
+      final motzaeiShabbatDayRuling =
+          LiturgyEngine.evaluateDay(TefillaType.berachot, motzaeiShabbatAfterSunset, defaults)!;
+      expect(motzaeiShabbatDayRuling.said(TefillaCondition.magdil), isFalse);
+      expect(motzaeiShabbatDayRuling.said(TefillaCondition.migdol), isTrue);
+
+      final melavehMalkahAfterMidnightDay = JewishDateProvider.liturgicalDay(
+        instantAt(sunday, zone, 1, 0),
+        jerusalem,
+        IsraelMode.auto,
+        zone,
+      );
+      final melavehMalkahRuling =
+          LiturgyEngine.evaluateDay(TefillaType.berachot, melavehMalkahAfterMidnightDay, defaults)!;
+      expect(melavehMalkahRuling.said(TefillaCondition.magdil), isFalse);
+      expect(melavehMalkahRuling.said(TefillaCondition.migdol), isTrue);
+
+      final sundayDaytime = JewishDateProvider.liturgicalDay(
+        instantAt(sunday, zone, 12, 0),
+        jerusalem,
+        IsraelMode.auto,
+        zone,
+      );
+      final sundayDaytimeRuling = LiturgyEngine.evaluateDay(TefillaType.berachot, sundayDaytime, defaults)!;
+      expect(sundayDaytimeRuling.said(TefillaCondition.magdil), isTrue);
+      expect(sundayDaytimeRuling.said(TefillaCondition.migdol), isFalse);
+
+      final sundayDay = evaluate(sunday, type: TefillaType.berachot, isNight: false);
+      expect(sundayDay.said(TefillaCondition.magdil), isTrue);
+      expect(sundayDay.said(TefillaCondition.migdol), isFalse);
+
+      final roshChodesh = dateOf(5786, JewishDate.IYAR, 1);
+      final roshChodeshRuling = evaluate(roshChodesh, type: TefillaType.berachot, isNight: false);
+      expect(roshChodeshRuling.said(TefillaCondition.magdil), isFalse);
+      expect(roshChodeshRuling.said(TefillaCondition.migdol), isTrue);
+
+      final cholHamoed = dateOf(5786, JewishDate.NISSAN, 17);
+      final cholHamoedRuling = evaluate(cholHamoed, type: TefillaType.berachot, isNight: false);
+      expect(cholHamoedRuling.said(TefillaCondition.magdil), isFalse);
+      expect(cholHamoedRuling.said(TefillaCondition.migdol), isTrue);
+
+      final yomTov = dateOf(5786, JewishDate.SIVAN, 6);
+      final yomTovRuling = evaluate(yomTov, type: TefillaType.berachot, isNight: false);
+      expect(yomTovRuling.said(TefillaCondition.magdil), isFalse);
+      expect(yomTovRuling.said(TefillaCondition.migdol), isTrue);
+    });
+
+    test('stateOfIsrael defaults to true and can be hidden via override', () {
+      final weekday = firstMatching(5787, JewishDate.CHESHVAN, 11, (jc) => jc.getDayOfWeek() == JewishDate.wednesday);
+      expect(evaluate(weekday, type: TefillaType.berachot).said(TefillaCondition.stateOfIsrael), isTrue);
+
+      final hidden = evaluate(
+        weekday,
+        type: TefillaType.berachot,
+        settings: const LiturgySettings(
+          conditionOverrides: {TefillaCondition.stateOfIsrael: ConditionOverride.hide},
+        ),
+      );
+      expect(hidden.said(TefillaCondition.stateOfIsrael), isFalse);
     });
   });
 }

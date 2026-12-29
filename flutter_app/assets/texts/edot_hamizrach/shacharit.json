@@ -615,6 +615,7 @@
     {
       "title": "עמידה",
       "titleEn": "Amida",
+      "compass": true,
       "paragraphs": [
         {
           "he": "<b>אֲ֭דֹנָי</b> שְׂפָתַ֣י תִּפְתָּ֑ח וּ֝פִ֗י יַגִּ֥יד תְּהִלָּתֶֽךָ׃"
@@ -1632,6 +1633,7 @@
       "title": "מוסף",
       "titleEn": "Mussaf",
       "condition": "ROSH_CHODESH",
+      "compass": true,
       "paragraphs": [
         {
           "he": "תפילת מוסף לשבת ראש חודש מובה במוסף של שבת",

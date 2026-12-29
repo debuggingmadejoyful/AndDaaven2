@@ -36,6 +36,7 @@ class WhatsNewDialog extends StatelessWidget {
                 const SizedBox(height: 6),
               ],
               for (final item in releases[i].changes) _BulletLine(text: item),
+              if (releases[i].note != null) _NoteLine(text: releases[i].note!),
             ],
           ],
         ),
@@ -76,6 +77,7 @@ class ChangelogScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 for (final item in changelogReleases[i].changes) _BulletLine(text: item),
+                                if (changelogReleases[i].note != null) _NoteLine(text: changelogReleases[i].note!),
                               ],
                             ),
                           ),
@@ -110,4 +112,21 @@ class _BulletLine extends StatelessWidget {
       ),
     );
   }
+}
+
+class _NoteLine extends StatelessWidget {
+  const _NoteLine({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 8),
+        child: Text(
+          text,
+          style: context
+              .composeBody(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant)
+              .copyWith(fontStyle: FontStyle.italic),
+        ),
+      );
 }

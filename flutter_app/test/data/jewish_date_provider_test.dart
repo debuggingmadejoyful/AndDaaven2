@@ -202,6 +202,61 @@ void main() {
     });
   });
 
+  test('liturgicalDate tracks isNight before dawn, during daytime, and after sunset', () {
+    final beforeDawn = instantIn(const CivilDate(2026, 7, 12), 2, 0, 'Asia/Jerusalem');
+    final beforeDawnResult = JewishDateProvider.liturgicalDate(beforeDawn, jerusalem, jerusalemZone);
+    expect(beforeDawnResult.gregorianDate, const CivilDate(2026, 7, 12));
+    expect(beforeDawnResult.isNight, isTrue);
+
+    final daytime = instantIn(const CivilDate(2026, 7, 12), 12, 0, 'Asia/Jerusalem');
+    final daytimeResult = JewishDateProvider.liturgicalDate(daytime, jerusalem, jerusalemZone);
+    expect(daytimeResult.gregorianDate, const CivilDate(2026, 7, 12));
+    expect(daytimeResult.isNight, isFalse);
+
+    final afterSunset = instantIn(const CivilDate(2026, 7, 12), 23, 0, 'Asia/Jerusalem');
+    final afterSunsetResult = JewishDateProvider.liturgicalDate(afterSunset, jerusalem, jerusalemZone);
+    expect(afterSunsetResult.gregorianDate, const CivilDate(2026, 7, 13));
+    expect(afterSunsetResult.isNight, isTrue);
+
+    final fallbackBeforeDawn = JewishDateProvider.liturgicalDate(
+      instantIn(const CivilDate(2026, 7, 12), 4, 59, 'Asia/Jerusalem'),
+      null,
+      jerusalemZone,
+    );
+    expect(fallbackBeforeDawn.isNight, isTrue);
+
+    final fallbackAtDawn = JewishDateProvider.liturgicalDate(
+      instantIn(const CivilDate(2026, 7, 12), 5, 0, 'Asia/Jerusalem'),
+      null,
+      jerusalemZone,
+    );
+    expect(fallbackAtDawn.isNight, isFalse);
+  });
+
+  test('watch flips isNight from true to false at Sunday dawn after Motzaei Shabbat', () {
+    fakeAsync((async) {
+      final start = instantIn(const CivilDate(2026, 7, 12), 2, 0, 'Asia/Jerusalem');
+      final provider = JewishDateProvider(clock: () => start.add(async.elapsed), fallbackZone: jerusalemZone);
+      final days = <LiturgicalDay>[];
+      final subscription = provider.watch(jerusalem, IsraelMode.auto).listen(days.add);
+
+      async.flushMicrotasks();
+      expect(days, hasLength(1));
+      expect(days.single.gregorianDate, const CivilDate(2026, 7, 12));
+      expect(days.single.jewishCalendar.getDayOfWeek(), 1);
+      expect(days.single.isNight, isTrue);
+
+      final dawn = JewishDateProvider.dawnInstant(const CivilDate(2026, 7, 12), jerusalem, jerusalemZone);
+      async.elapse(dawn.difference(start) + const Duration(seconds: 2));
+      expect(days, hasLength(2));
+      expect(days.last.gregorianDate, const CivilDate(2026, 7, 12));
+      expect(days.last.isNight, isFalse);
+
+      subscription.cancel();
+      expect(async.pendingTimers, isEmpty);
+    });
+  });
+
   test('watch uses the 18:00 fallback with no location', () {
     fakeAsync((async) {
       final start = instantIn(const CivilDate(2026, 7, 12), 17, 0, 'Asia/Jerusalem');

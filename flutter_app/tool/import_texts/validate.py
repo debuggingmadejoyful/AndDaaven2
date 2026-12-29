@@ -15,7 +15,7 @@ NUSACH_IDS = ("ashkenaz", "sefard", "edot_hamizrach")
 TYPES = ("SHACHARIT", "MINCHA", "MAARIV", "BERACHOT", "KIDDUSH_LEVANA", "CHANUKKA", "ESTHER")
 FILE_KEYS = {"type", "nusach", "source", "translationSource", "sections"}
 FILE_REQUIRED = {"type", "nusach", "source", "sections"}
-SECTION_KEYS = {"title", "titleEn", "condition", "paragraphs"}
+SECTION_KEYS = {"title", "titleEn", "condition", "compass", "paragraphs"}
 PARAGRAPH_KEYS = {"he", "en", "shortHe", "shortEn", "condition", "instruction", "hidden", "heading", "weekday", "omerDay"}
 TAG = re.compile(r"<[^>]*>")
 ALLOWED_TAG = re.compile(r"^<(/?)(b|i|small)>$|^<br>$")
@@ -122,6 +122,8 @@ def check_file(path, relative, expected_type, expected_nusach, problems):
         check_condition(section.get("condition"), where, problems)
         if "condition" in section and section["condition"] is None:
             problems.add(where, "condition is null; omit the key instead")
+        if "compass" in section and section["compass"] is not True:
+            problems.add(where, "compass must be true when present")
         paragraphs = section.get("paragraphs")
         if not isinstance(paragraphs, list) or not paragraphs:
             problems.add(where, "paragraphs must be a non-empty list")

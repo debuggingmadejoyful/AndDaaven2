@@ -31,6 +31,9 @@ CONDITIONS = (
     "YOM_TOV",
     "MIZMOR_LETODA",
     "LAMNATZEACH",
+    "MAGDIL",
+    "MIGDOL",
+    "STATE_OF_ISRAEL",
 )
 
 LABELS = (

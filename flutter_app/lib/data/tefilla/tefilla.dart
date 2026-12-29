@@ -51,6 +51,7 @@ class TefillaSection {
     required this.title,
     this.titleEn,
     this.condition,
+    this.compass = false,
     this.paragraphs = const [],
   });
 
@@ -60,6 +61,7 @@ class TefillaSection {
       title: json['title'] as String? ?? '',
       titleEn: json['titleEn'] as String?,
       condition: TefillaCondition.fromKey(json['condition'] as String?),
+      compass: json['compass'] as bool? ?? false,
       paragraphs: [
         for (final paragraph in paragraphs)
           TefillaParagraph.fromJson(paragraph as Map<String, dynamic>),
@@ -70,6 +72,7 @@ class TefillaSection {
   final String title;
   final String? titleEn;
   final TefillaCondition? condition;
+  final bool compass;
   final List<TefillaParagraph> paragraphs;
 
   TefillaCondition? effectiveCondition(TefillaParagraph paragraph) =>

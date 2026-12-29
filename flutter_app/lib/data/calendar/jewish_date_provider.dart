@@ -19,6 +19,7 @@ class LiturgicalDay {
     required this.inIsrael,
     required this.location,
     required this.nextRolloverAt,
+    this.isNight = false,
   });
 
   final KosherJavaJewishCalendar jewishCalendar;
@@ -29,6 +30,7 @@ class LiturgicalDay {
   final bool inIsrael;
   final DaveningLocation? location;
   final DateTime nextRolloverAt;
+  final bool isNight;
 
   bool get usesFallbackRollover => location == null;
 
@@ -38,17 +40,19 @@ class LiturgicalDay {
       other.gregorianDate == gregorianDate &&
       other.inIsrael == inIsrael &&
       other.location == location &&
-      other.nextRolloverAt == nextRolloverAt;
+      other.nextRolloverAt == nextRolloverAt &&
+      other.isNight == isNight;
 
   @override
-  int get hashCode => Object.hash(gregorianDate, inIsrael, location, nextRolloverAt);
+  int get hashCode => Object.hash(gregorianDate, inIsrael, location, nextRolloverAt, isNight);
 }
 
 class LiturgicalDateResult {
-  const LiturgicalDateResult(this.gregorianDate, this.nextRolloverAt);
+  const LiturgicalDateResult(this.gregorianDate, this.nextRolloverAt, {this.isNight = false});
 
   final CivilDate gregorianDate;
   final DateTime nextRolloverAt;
+  final bool isNight;
 }
 
 class JewishDateProvider {
@@ -59,6 +63,8 @@ class JewishDateProvider {
 
   static const int fallbackRolloverHour = 18;
   static const int fallbackRolloverMinute = 0;
+  static const int fallbackDawnHour = 5;
+  static const int fallbackDawnMinute = 0;
 
   LiturgicalDay today(DaveningLocation? location, IsraelMode mode) =>
       liturgicalDay(toInstant(_clock()), location, mode, fallbackZone);
@@ -73,8 +79,13 @@ class JewishDateProvider {
       controller.add(day);
       final zone = location?.timeZone ?? fallbackZone;
       final now = toInstant(_clock());
-      final nextMidnight = instantAt(civilDateAt(now, zone).plusDays(1), zone);
-      final nextChange = day.nextRolloverAt.isBefore(nextMidnight) ? day.nextRolloverAt : nextMidnight;
+      final civilToday = civilDateAt(now, zone);
+      final nextMidnight = instantAt(civilToday.plusDays(1), zone);
+      var nextChange = day.nextRolloverAt.isBefore(nextMidnight) ? day.nextRolloverAt : nextMidnight;
+      final todayDawn = dawnInstant(civilToday, location, zone);
+      if (now.isBefore(todayDawn) && todayDawn.isBefore(nextChange)) {
+        nextChange = todayDawn;
+      }
       var wait = nextChange.difference(now) + const Duration(seconds: 1);
       if (wait < const Duration(seconds: 1)) wait = const Duration(seconds: 1);
       timer = Timer(wait, tick);
@@ -100,12 +111,16 @@ class JewishDateProvider {
   ) {
     final zone = location?.timeZone ?? fallbackZone;
     final civilToday = civilDateAt(now, zone);
+    final todayDawn = dawnInstant(civilToday, location, zone);
     final todayRollover = rolloverInstant(civilToday, location, zone);
-    if (now.isBefore(todayRollover)) {
-      return LiturgicalDateResult(civilToday, todayRollover);
+    if (!now.isBefore(todayRollover)) {
+      final tomorrow = civilToday.plusDays(1);
+      return LiturgicalDateResult(tomorrow, rolloverInstant(tomorrow, location, zone), isNight: true);
     }
-    final tomorrow = civilToday.plusDays(1);
-    return LiturgicalDateResult(tomorrow, rolloverInstant(tomorrow, location, zone));
+    if (now.isBefore(todayDawn)) {
+      return LiturgicalDateResult(civilToday, todayRollover, isNight: true);
+    }
+    return LiturgicalDateResult(civilToday, todayRollover, isNight: false);
   }
 
   static LiturgicalDay liturgicalDay(
@@ -127,6 +142,7 @@ class JewishDateProvider {
       inIsrael: inIsrael,
       location: location,
       nextRolloverAt: result.nextRolloverAt,
+      isNight: result.isNight,
     );
   }
 
@@ -149,5 +165,13 @@ class JewishDateProvider {
       if (sunset != null) return sunset;
     }
     return instantAt(date, zone, fallbackRolloverHour, fallbackRolloverMinute);
+  }
+
+  static DateTime dawnInstant(CivilDate date, DaveningLocation? location, tz.Location? zone) {
+    if (location != null) {
+      final dawn = KosherZmanim(location, date).alosHashachar;
+      if (dawn != null) return dawn;
+    }
+    return instantAt(date, zone, fallbackDawnHour, fallbackDawnMinute);
   }
 }

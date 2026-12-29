@@ -141,6 +141,27 @@ void main() {
 
     final sefBerachot = await assetsRepo.load(TefillaType.berachot, Nusach.sefard);
     expect(sefBerachot.sections.first.title, 'ברכת המזון');
+    expect(sefBerachot.sections.first.paragraphs[2].he, contains('תְּהִלַּת יְהֹוָה'));
+
+    final ashBerachot = await assetsRepo.load(TefillaType.berachot, Nusach.ashkenaz);
+    expect(ashBerachot.sections.first.paragraphs[4].he, contains('תְּהִלַּת יְהֹוָה'));
+
+    final compassExpectations = <(Nusach, TefillaType, List<String>)>[
+      (Nusach.ashkenaz, TefillaType.shacharit, ['אבות', 'מוסף לראש חודש: אבות']),
+      (Nusach.ashkenaz, TefillaType.mincha, ['אבות']),
+      (Nusach.ashkenaz, TefillaType.maariv, ['אבות']),
+      (Nusach.sefard, TefillaType.shacharit, ['עמידה', 'מוסף לראש חודש']),
+      (Nusach.sefard, TefillaType.mincha, ['עמידה']),
+      (Nusach.sefard, TefillaType.maariv, ['עמידה']),
+      (Nusach.edotHamizrach, TefillaType.shacharit, ['עמידה', 'מוסף']),
+      (Nusach.edotHamizrach, TefillaType.mincha, ['עמידה']),
+      (Nusach.edotHamizrach, TefillaType.maariv, ['עמידה']),
+    ];
+    for (final (nusach, type, titles) in compassExpectations) {
+      final loaded = await assetsRepo.load(type, nusach);
+      final flagged = loaded.sections.where((s) => s.compass).map((s) => s.title).toList();
+      expect(flagged, titles, reason: '$nusach $type compass sections');
+    }
 
     final edotMaariv = await assetsRepo.load(TefillaType.maariv, Nusach.edotHamizrach);
     final omer = edotMaariv.sections.last;

@@ -3,14 +3,27 @@ class ChangelogRelease {
     required this.buildNumber,
     required this.version,
     required this.changes,
+    this.note,
   });
 
   final int buildNumber;
   final String version;
   final List<String> changes;
+  final String? note;
 }
 
 const List<ChangelogRelease> changelogReleases = [
+  ChangelogRelease(
+    buildNumber: 8,
+    version: '1.0.3',
+    changes: [
+      'Added a Kotel compass in the menu below Zmanim and a live direction indicator at the start of every Amidah',
+      'Added the Tehillat Hashem verses after Shir HaMaalot in Birkat HaMazon',
+      'Automatic Magdil and Migdol switching in Birkat HaMazon, including Saturday night for Melaveh Malkah',
+      'Added the State of Israel and IDF soldiers HaRachaman paragraphs in Birkat HaMazon (can be hidden in Overrides)',
+    ],
+    note: 'Thanks to Dovi B. for the feedback behind these updates.',
+  ),
   ChangelogRelease(
     buildNumber: 7,
     version: '1.0.2',

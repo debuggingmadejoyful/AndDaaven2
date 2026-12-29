@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/liturgy/visible_tefilla.dart';
 import '../../data/preferences/preference_enums.dart';
 import '../../data/tefilla/tefilla.dart';
+import '../compass/amidah_compass_banner.dart';
 import '../theme/hebrew_typeface.dart';
 import 'tefilla_markup.dart';
 
@@ -442,6 +443,7 @@ class TefillaSectionHeader extends StatelessWidget {
         ),
         if (section.showsOmerBanner)
           OmerBanner(count: section.omerCount!, hebrew: section.omerCountHebrew, hebrewFont: hebrewFont),
+        if (section.showCompass) const AmidahCompassBanner(),
       ],
     );
   }

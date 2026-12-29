@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/providers.dart';
 import '../data/tefilla/tefilla_type.dart';
+import 'compass/compass_screen.dart';
 import 'preferences/preferences_screen.dart';
 import 'tefilla/tefilla_screen.dart';
 import 'zmanim/zmanim_screen.dart';
@@ -13,6 +14,7 @@ abstract final class Destinations {
   static const String home = '/';
   static const String tefilla = '/tefilla';
   static const String zmanim = '/zmanim';
+  static const String compass = '/compass';
   static const String preferences = '/preferences';
 }
 
@@ -72,6 +74,27 @@ void openZmanim(BuildContext context) {
     MaterialPageRoute<void>(
       settings: const RouteSettings(name: Destinations.zmanim),
       builder: (_) => const ZmanimScreen(),
+    ),
+  );
+}
+
+void openCompass(BuildContext context) {
+  _logScreenView(context, 'compass');
+  _replaceAboveHome(
+    context,
+    MaterialPageRoute<void>(
+      settings: const RouteSettings(name: Destinations.compass),
+      builder: (_) => const CompassScreen(),
+    ),
+  );
+}
+
+void pushCompass(BuildContext context) {
+  _logScreenView(context, 'compass');
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      settings: const RouteSettings(name: Destinations.compass),
+      builder: (_) => const CompassScreen(showBackButton: true),
     ),
   );
 }

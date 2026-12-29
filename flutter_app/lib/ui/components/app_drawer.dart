@@ -65,6 +65,13 @@ class AppDrawer extends ConsumerWidget {
                 onTap: () => go(current.name == Destinations.zmanim, openZmanim),
               ),
               DrawerItem(
+                key: const ValueKey('drawer-compass'),
+                label: const Text('Kotel compass'),
+                icon: Icons.explore_outlined,
+                selected: current.name == Destinations.compass,
+                onTap: () => go(current.name == Destinations.compass, openCompass),
+              ),
+              DrawerItem(
                 label: const Text('Settings'),
                 icon: Icons.settings,
                 selected: current.name == Destinations.preferences,

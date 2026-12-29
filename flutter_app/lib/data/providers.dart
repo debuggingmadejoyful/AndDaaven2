@@ -9,6 +9,8 @@ import 'calendar/jewish_date_provider.dart';
 import 'calendar/kosher_support.dart';
 import 'calendar/location_repository.dart';
 import 'calendar/zmanim_calculator.dart';
+import 'compass/compass_sensor.dart';
+import 'compass/kotel_compass.dart';
 import 'liturgy/liturgy_engine.dart';
 import 'liturgy/visible_tefilla.dart';
 import 'preferences/app_preferences.dart';
@@ -243,3 +245,32 @@ class TefillaScrollMemoryNotifier extends Notifier<Map<TefillaType, int>> {
 
 final tefillaScrollMemoryProvider =
     NotifierProvider<TefillaScrollMemoryNotifier, Map<TefillaType, int>>(TefillaScrollMemoryNotifier.new);
+
+final compassSourceProvider = Provider<CompassSensorSource>((ref) => const MethodChannelCompassSource());
+
+class CompassMethodNotifier extends Notifier<CompassMethod> {
+  @override
+  CompassMethod build() => CompassMethod.greatCircle;
+
+  void setMethod(CompassMethod method) => state = method;
+}
+
+final compassMethodProvider = NotifierProvider<CompassMethodNotifier, CompassMethod>(CompassMethodNotifier.new);
+
+final kotelTargetProvider = Provider<KotelTarget?>((ref) {
+  final location = ref.watch(locationProvider).value;
+  if (location == null) return null;
+  final method = ref.watch(compassMethodProvider);
+  return computeKotelDirection(location.latitude, location.longitude, method: method);
+});
+
+final compassHeadingProvider = StreamProvider.autoDispose<CompassState>((ref) async* {
+  final coords = ref.watch(
+    locationProvider.select((async) {
+      final loc = async.value;
+      return loc == null ? null : (loc.latitude, loc.longitude);
+    }),
+  );
+  final source = ref.watch(compassSourceProvider);
+  yield* source.watch(latitude: coords?.$1, longitude: coords?.$2);
+});

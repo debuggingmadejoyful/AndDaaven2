@@ -113,6 +113,7 @@ abstract final class LiturgyEngine {
         settings,
         nusach: nusach,
         inJerusalem: inJerusalem ?? (day.inIsrael && isJerusalemLocation(day.location)),
+        isNight: day.isNight,
       );
 
   static LiturgyRuling? evaluate(
@@ -122,6 +123,7 @@ abstract final class LiturgyEngine {
     LiturgySettings settings, {
     Nusach nusach = Nusach.ashkenaz,
     bool inJerusalem = false,
+    bool isNight = false,
   }) {
     if (!settings.enabled) return null;
     final rules = LiturgyRules();
@@ -164,6 +166,11 @@ abstract final class LiturgyEngine {
     final purimToday = inJerusalem ? yomTovIndex == JewishCalendar.SHUSHAN_PURIM : jc.isPurim();
     final dayOfOmer = jc.getDayOfOmer();
     final inOmer = dayOfOmer >= 1 && dayOfOmer <= 49;
+    final migdol = dayOfWeek == JewishDate.saturday ||
+        jc.isYomTovAssurBemelacha() ||
+        jc.isCholHamoed() ||
+        jc.isRoshChodesh() ||
+        (dayOfWeek == JewishDate.sunday && isNight);
 
     final said = <TefillaCondition, bool>{
       TefillaCondition.yaalehVeyavo: rules.isYaalehVeyavoRecited(jc),
@@ -197,6 +204,9 @@ abstract final class LiturgyEngine {
       TefillaCondition.mizmorLetoda:
           !(jc.isCholHamoedPesach() || yomTovIndex == JewishCalendar.EREV_PESACH || isErevYomKippur),
       TefillaCondition.lamnatzeach: tachanunShacharis,
+      TefillaCondition.magdil: !migdol,
+      TefillaCondition.migdol: migdol,
+      TefillaCondition.stateOfIsrael: true,
     };
 
     switch (settings.rainOverride) {

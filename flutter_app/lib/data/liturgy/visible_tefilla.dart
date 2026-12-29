@@ -87,6 +87,8 @@ class VisibleSection {
 
   TefillaCondition? get condition => section.condition;
 
+  bool get showCompass => section.compass;
+
   bool get showsOmerBanner => omerCount != null;
 
   bool get hasText => paragraphs.isNotEmpty;
