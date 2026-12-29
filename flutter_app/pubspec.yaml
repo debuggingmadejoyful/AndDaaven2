@@ -1,7 +1,7 @@
 name: davening
 description: "Ner Tefilla - Siddur"
 publish_to: 'none'
-version: 1.0.3+9
+version: 1.0.4+10
 
 environment:
   sdk: ^3.13.7

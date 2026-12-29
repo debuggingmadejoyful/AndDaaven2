@@ -29,7 +29,8 @@ enum TefillaCondition {
   lamnatzeach('LAMNATZEACH', 'Lamnatzeach (Psalm 20)'),
   magdil('MAGDIL', 'Magdil (weekday)'),
   migdol('MIGDOL', 'Migdol (Shabbat, Yom Tov, Rosh Chodesh, Motzaei Shabbat)'),
-  stateOfIsrael('STATE_OF_ISRAEL', 'State of Israel & IDF (Birkat HaMazon)');
+  stateOfIsrael('STATE_OF_ISRAEL', 'State of Israel & IDF (Birkat HaMazon)'),
+  torahReading('TORAH_READING', 'Torah reading (Shacharit)');
 
   const TefillaCondition(this.key, this.displayName);
 

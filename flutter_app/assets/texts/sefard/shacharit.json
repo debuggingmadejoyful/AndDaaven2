@@ -2589,17 +2589,20 @@
     {
       "title": "קריאת התורה",
       "titleEn": "Torah Reading",
+      "condition": "TORAH_READING",
       "paragraphs": [
         {
           "he": "אין אומרים אא\"א לא בר\"ח ולא בע\"פ ולא בערב יו\"כ ולא בחנוכה ולא בשני ימים של פורים קטן וגדול. ויש נוהגים שאין אומרים אותו בכל יום שאין אומרים בו תחנון. אין אומרים אא\"א בבית האבל. וצריך לאומרו מעומד.",
           "en": "The following paragraph is said on Mondays and Thursdays except on ראש חודש, the eve of פסח, תשעה באב, חנוכה, the 14th and 15th אדר and אדר שני (פורים and פורים קטן), the eve of יום כיפור, and it is also omitted in the house of a mourner. This prayer is recited while standing, as it includes a form of וידוי (<i>confession</i>) which must be said while standing. On Mondays and Thursdays, as we are about to open the Ark to take out the ספר תורה for public reading, we realize that we have transgressed much that is written in the Torah and are unworthy even to take it into our hands. Aware of our inadequacy and unworthiness, we utter the words, \"Almighty who is slow to anger etc....\", appealing to Him for forgiveness.",
           "shortHe": "אומרים מעומד בשני וחמישי כשיש תחנון.",
           "shortEn": "Said while standing. Omitted on days when תחנון is not said, and in the house of a mourner.",
-          "instruction": true
+          "instruction": true,
+          "condition": "VEHU_RACHUM"
         },
         {
           "he": "אֵל אֶֽרֶךְ אַפַּֽיִם וּמָלֵא רַחֲמִים, אַל־תַּסְתֵּר פָּנֶֽיךָ מִמֶּֽנוּ: חֽוּסָה יְהֹוָה עַל־יִשְׂרָאֵל עַמֶּֽךָ וְהַצִּילֵֽנוּ מִכָּל־רָע: חָטָֽאנוּ לְךָ אָדוֹן, סְלַח נָא כְּרוֹב רַחֲמֶֽיךָ אֵל:",
-          "en": "Almighty who is slow to anger and full of compassion, do not hide Your presence from us. Adonoy, spare Your people and save us from all evil. We have sinned against You, Master, forgive us, please, in keeping with Your abundant mercy, Almighty."
+          "en": "Almighty who is slow to anger and full of compassion, do not hide Your presence from us. Adonoy, spare Your people and save us from all evil. We have sinned against You, Master, forgive us, please, in keeping with Your abundant mercy, Almighty.",
+          "condition": "VEHU_RACHUM"
         },
         {
           "he": "משה רבינו ונביאים שעמו תקנו שיהו קורין בתורה בשני וחמישי. כדי שלא ישהו ישראל שלשה ימים בלא תורה. ושני וחמישי הם ימי רצון. שבשני עלה משרע\"ה לקבל לוחות אחרונים וירד בחמישי. ומתקנת עזרא שיהו קורין תלתא גברי. וכשמוציאין ס\"ת צריך לנהוג בו כבוד הרבה ויביט בו משעה שמוציאין אותו מהארון עד שמניחין אותו במקומו. ולא ידבר דברים ושיחה בטילה. כי זה הוא ביזוי התורה. (דה\"ח)",
@@ -2728,6 +2731,7 @@
     {
       "title": "ברכת ברוך שפטרני",
       "titleEn": "Blessing by the father of a Bar Mitzvah",
+      "condition": "TORAH_READING",
       "paragraphs": [
         {
           "he": "מי שהגיע בנו לבן י\"ג שנה ויום אחד יברך האב בשעה שבנו עולה לתורה פעם ראשונה ברכה זו בלא שם ומלכות:",
@@ -2896,33 +2900,40 @@
         {
           "he": "בשני ובחמישי ושאר ימים שמוציאין ספר תורה אומרים יהללו כשמחזירים הס\"ת למקומו. ואומר החזן:",
           "en": "On Mondays, Thursdays and other days when the Torah is read, as the ספר תורה is returned to the Ark the חזן takes the Torah and says:",
-          "instruction": true
+          "instruction": true,
+          "condition": "TORAH_READING"
         },
         {
           "he": "<b>יְהַלְ֒לוּ אֶת־שֵׁם יְהֹוָה כִּי־נִשְׂגָּב שְׁמוֹ לְבַדּוֹ:</b>",
-          "en": "<b>They will praise the Name of Adonoy</b> <b>for His Name alone is exalted.</b>"
+          "en": "<b>They will praise the Name of Adonoy</b> <b>for His Name alone is exalted.</b>",
+          "condition": "TORAH_READING"
         },
         {
           "he": "קהל:",
           "en": "חזן and congregation:",
-          "instruction": true
+          "instruction": true,
+          "condition": "TORAH_READING"
         },
         {
           "he": "הוֹדוֹ עַל־אֶֽרֶץ וְשָׁמָֽיִם: וַיָּֽרֶם קֶֽרֶן לְעַמּוֹ תְּהִלָּה לְכָל־חֲסִידָיו לִבְנֵי יִשְׂרָאֵל עַם קְרֹבוֹ הַלְ֒לוּיָהּ:",
-          "en": "His majesty is over the earth and the skies. He will raise the might of His people, [which is] praise for all His pious ones, for the children of Israel, the people near to Him. Praise God."
+          "en": "His majesty is over the earth and the skies. He will raise the might of His people, [which is] praise for all His pious ones, for the children of Israel, the people near to Him. Praise God.",
+          "condition": "TORAH_READING"
         },
         {
           "he": "לְדָוִד מִזְמוֹר לַיהוָֹה הָאָֽרֶץ וּמְ֒לוֹאָהּ תֵּבֵל וְיֽשְׁ֒בֵי בָהּ: כִּי־הוּא עַל־יַמִּים יְסָדָהּ וְעַל־נְהָרוֹת יְכוֹנְ֒נֶֽהָ: מִי־יַעֲלֶה בְהַר־יְהֹוָה וּמִי יָקוּם בִּמְ֒קוֹם קָדְשׁוֹ: נְקִי כַפַּֽיִם וּבַר־לֵבָב אֲשֶׁר לֺא־נָשָׂא לַשָּׁוְא נַפְשִׁי וְלֺא נִשְׁבַּע לְמִרְמָה: יִשָּׂא בְרָכָה מֵאֵת יְהֹוָה וּצְ֒דָקָה מֵאֱלֺהֵי יִשְׁעוֹ: זֶה דּוֹר דּוֹרְ֒שָׁיו מְבַקְ֒שֵׁי פָנֶֽיךָ יַעֲקֹב סֶֽלָה: שְׂאוּ שְׁעָרִים רָאשֵׁיכֶם וְהִנָּשְׂ֒אוּ פִּתְ֒חֵי עוֹלָם וְיָבוֹא מֶֽלֶךְ הַכָּבוֹד: מִי זֶה מֶֽלֶךְ הַכָּבוֹד יְהֹוָה עִזּוּז וְגִבּוֹר יְהֹוָה גִּבּוֹר מִלְחָמָה: שְׂאוּ שְׁעָרִים רָאשֵׁיכֶם וּשְׂ֒אוּ פִּתְ֒חֵי עוֹלָם וְיָבוֹא מֶֽלֶךְ הַכָּבוֹד: מִי הוּא זֶה מֶֽלֶךְ הַכָּבוֹד יְהֹוָה צְבָאוֹת הוּא מֶֽלֶךְ הַכָּבוֹד סֶֽלָה:",
-          "en": "A psalm of David: the earth is Adonoy's and the fullness thereof, the inhabited world and those who dwell in it. For He founded it upon the seas, and established it upon rivers. Who may ascend the mountain of Adonoy, and who may stand in the place of His holiness? The clean of hands and the pure of heart, who has not borne My soul in vain, and has not sworn deceitfully. He will bear Adonoy's blessing and righteousness from the God of his deliverance. This is the generation of those who seek Him, and seekers of Your Presence, [God of] Jacob, <i>selah.</i> Lift up your heads, gates, and be uplifted [you] entranceways to eternity, so that the King of Glory may enter. Who is this King of Glory? Adonoy, strong and mighty; Adonoy, the Mighty One in battle. Lift up your heads, gates, and lift, entranceways to eternity, so that the King of Glory may enter. Who is He, this King of Glory? Adonoy of hosts, He is the King of Glory, <i>selah.</i>"
+          "en": "A psalm of David: the earth is Adonoy's and the fullness thereof, the inhabited world and those who dwell in it. For He founded it upon the seas, and established it upon rivers. Who may ascend the mountain of Adonoy, and who may stand in the place of His holiness? The clean of hands and the pure of heart, who has not borne My soul in vain, and has not sworn deceitfully. He will bear Adonoy's blessing and righteousness from the God of his deliverance. This is the generation of those who seek Him, and seekers of Your Presence, [God of] Jacob, <i>selah.</i> Lift up your heads, gates, and be uplifted [you] entranceways to eternity, so that the King of Glory may enter. Who is this King of Glory? Adonoy, strong and mighty; Adonoy, the Mighty One in battle. Lift up your heads, gates, and lift, entranceways to eternity, so that the King of Glory may enter. Who is He, this King of Glory? Adonoy of hosts, He is the King of Glory, <i>selah.</i>",
+          "condition": "TORAH_READING"
         },
         {
           "he": "בשעת הכנסת ס\"ת להיכל אומרים זה:",
           "en": "As the Torah is returned to the Ark the following is said:",
-          "instruction": true
+          "instruction": true,
+          "condition": "TORAH_READING"
         },
         {
           "he": "וּבְ֒נֻחֹה יֹאמַר שׁוּבָה יְהֹוָה רִבְ֒בוֹת אַלְ֒פֵי יִשְׂרָאֵל: קוּמָה יְהֹוָה לִמְ֒נוּחָתֶֽךָ אַתָּה וַאֲרוֹן עֻזֶּֽךָ: כֹּהֲנֶֽיךָ יִלְבְּ֒שׁוּ צֶֽדֶק וַחֲסִידֶֽיךָ יְרַנֵּֽנוּ: בַּעֲבוּר דָּוִד עַבְדֶּֽךָ אַל תָּשֵׁב פְּנֵי מְשִׁיחֶֽךָ: כִּי לֶֽקַח טוֹב נָתַֽתִּי לָכֶם תּוֹרָתִי אַל תַּעֲזֹֽבוּ: עֵץ חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ וְתוֹמְ֒כֶֽיהָ מְאֻשָּׁר: דְּרָכֶֽיהָ דַּרְ֒כֵי נֹֽעַם וְכָל נְתִיבוֹתֶֽיהָ שָׁלוֹם: הֲשִׁיבֵֽנוּ יְהֹוָה אֵלֶֽיךָ וְנָשׁוּבָה חַדֵּשׁ יָמֵֽינוּ כְּקֶֽדֶם:",
-          "en": "And when it rested, he would say: Return, Adonoy, to the myriads and thousands of Israel. Arise, Adonoy unto Your resting place, You and the Ark of Your strength. Let Your priests clothe themselves in righteousness, and let Your devoted ones sing in joy. For the sake of David, Your servant, do not reject Your anointed. For I have given you good instruction, do not forsake My Torah. It is a tree of life to those who grasp it, and those who support it are fortunate. Its ways are ways of pleasantness and all its paths are peace. Cause us to return to you, Adonoy, and we shall return; renew our days as of old."
+          "en": "And when it rested, he would say: Return, Adonoy, to the myriads and thousands of Israel. Arise, Adonoy unto Your resting place, You and the Ark of Your strength. Let Your priests clothe themselves in righteousness, and let Your devoted ones sing in joy. For the sake of David, Your servant, do not reject Your anointed. For I have given you good instruction, do not forsake My Torah. It is a tree of life to those who grasp it, and those who support it are fortunate. Its ways are ways of pleasantness and all its paths are peace. Cause us to return to you, Adonoy, and we shall return; renew our days as of old.",
+          "condition": "TORAH_READING"
         }
       ]
     },

@@ -171,6 +171,15 @@ abstract final class LiturgyEngine {
         jc.isCholHamoed() ||
         jc.isRoshChodesh() ||
         (dayOfWeek == JewishDate.sunday && isNight);
+    final torahReading = dayOfWeek == JewishDate.monday ||
+        dayOfWeek == JewishDate.thursday ||
+        dayOfWeek == JewishDate.saturday ||
+        jc.isRoshChodesh() ||
+        jc.isYomTovAssurBemelacha() ||
+        jc.isCholHamoed() ||
+        jc.isChanukah() ||
+        purimToday ||
+        fastDay;
 
     final said = <TefillaCondition, bool>{
       TefillaCondition.yaalehVeyavo: rules.isYaalehVeyavoRecited(jc),
@@ -207,6 +216,7 @@ abstract final class LiturgyEngine {
       TefillaCondition.magdil: !migdol,
       TefillaCondition.migdol: migdol,
       TefillaCondition.stateOfIsrael: true,
+      TefillaCondition.torahReading: torahReading,
     };
 
     switch (settings.rainOverride) {

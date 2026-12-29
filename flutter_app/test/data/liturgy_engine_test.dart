@@ -459,5 +459,38 @@ void main() {
       );
       expect(hidden.said(TefillaCondition.stateOfIsrael), isFalse);
     });
+
+    test('torahReading is true on Mon/Thu, Shabbat, Rosh Chodesh, Yom Tov, Chol HaMoed, Chanukah, Purim, and fast days', () {
+      final monday = firstMatching(5787, JewishDate.CHESHVAN, 11, (jc) => jc.getDayOfWeek() == JewishDate.monday);
+      expect(evaluate(monday).said(TefillaCondition.torahReading), isTrue);
+      expect(evaluate(monday.plusDays(1)).said(TefillaCondition.torahReading), isFalse);
+      expect(evaluate(monday.plusDays(2)).said(TefillaCondition.torahReading), isFalse);
+      expect(evaluate(monday.plusDays(3)).said(TefillaCondition.torahReading), isTrue);
+      expect(evaluate(monday.plusDays(4)).said(TefillaCondition.torahReading), isFalse);
+      expect(evaluate(monday.plusDays(5)).said(TefillaCondition.torahReading), isTrue);
+      expect(evaluate(monday.plusDays(6)).said(TefillaCondition.torahReading), isFalse);
+
+      final roshChodeshTuesday = firstMatching(5786, JewishDate.TEVES, 1, (jc) => jc.isRoshChodesh());
+      expect(evaluate(roshChodeshTuesday).said(TefillaCondition.torahReading), isTrue);
+
+      final chanukahWednesday = firstMatching(5786, JewishDate.KISLEV, 25, (jc) => jc.isChanukah() && jc.getDayOfWeek() == JewishDate.wednesday);
+      expect(evaluate(chanukahWednesday).said(TefillaCondition.torahReading), isTrue);
+
+      final tevet10 = dateOf(5786, JewishDate.TEVES, 10);
+      expect(evaluate(tevet10).said(TefillaCondition.torahReading), isTrue);
+
+      final cholHamoed = dateOf(5786, JewishDate.NISSAN, 17);
+      expect(evaluate(cholHamoed).said(TefillaCondition.torahReading), isTrue);
+
+      final month = purimMonth(5786);
+      final purim14 = dateOf(5786, month, 14);
+      final shushan15 = dateOf(5786, month, 15);
+      expect(evaluate(purim14, inIsrael: true, inJerusalem: false).said(TefillaCondition.torahReading), isTrue);
+      expect(evaluate(shushan15, inIsrael: true, inJerusalem: true).said(TefillaCondition.torahReading), isTrue);
+      if (jewishCalendarFor(purim14).getDayOfWeek() != JewishDate.monday &&
+          jewishCalendarFor(purim14).getDayOfWeek() != JewishDate.thursday) {
+        expect(evaluate(purim14, inIsrael: true, inJerusalem: true).said(TefillaCondition.torahReading), isFalse);
+      }
+    });
   });
 }

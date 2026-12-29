@@ -34,6 +34,7 @@ CONDITIONS = (
     "MAGDIL",
     "MIGDOL",
     "STATE_OF_ISRAEL",
+    "TORAH_READING",
 )
 
 LABELS = (

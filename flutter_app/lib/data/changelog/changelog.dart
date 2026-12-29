@@ -14,6 +14,14 @@ class ChangelogRelease {
 
 const List<ChangelogRelease> changelogReleases = [
   ChangelogRelease(
+    buildNumber: 10,
+    version: '1.0.4',
+    changes: [
+      'Torah reading sections in Shacharit (opening and returning the ark, blessings, and Hagbahah) now show automatically only on days with Torah reading',
+    ],
+    note: 'Thanks to Howard J. for spotting this.',
+  ),
+  ChangelogRelease(
     buildNumber: 8,
     version: '1.0.3',
     changes: [
