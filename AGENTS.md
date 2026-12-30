@@ -46,5 +46,5 @@ Key parity and unit tests live under `flutter_app/test/data/` (including `kosher
 - Keep `flutter_app/android/app/google-services.json` and `flutter_app/ios/Runner/GoogleService-Info.plist` untracked (both are gitignored because this repository is public).
 - `flutter_app/android/app/build.gradle.kts` applies Google Services and Crashlytics only when `android/app/google-services.json` exists, and reads `NERTEFILLA_UPLOAD_*` upload keystore properties from Gradle properties.
 - `flutter_app/ios/Runner.xcodeproj/project.pbxproj` conditionally copies `ios/Runner/GoogleService-Info.plist` into the app bundle when present.
-- `.github/workflows/ios-release.yml` handles manual iOS builds and optional TestFlight uploads on `macos-latest`.
+- `.github/workflows/ios-release.yml` handles manual iOS builds and optional TestFlight uploads on `xcode-27`.
 - User-facing copy avoids the word "liturgy" and uses `davening` for Ashkenaz/Sefard and `tefilla` for Edot HaMizrach.

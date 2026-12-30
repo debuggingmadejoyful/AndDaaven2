@@ -11,7 +11,9 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-latest
+    runs-on: xcode-27
+    env:
+      BYPASS_PERMISSION_LOCATION_ALWAYS: "1"
 
     steps:
       - name: Checkout repository
