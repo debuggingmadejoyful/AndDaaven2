@@ -307,4 +307,57 @@ void main() {
     await settleApp(tester);
     expect(find.byType(PreferencesScreen), findsOneWidget);
   });
+
+  testWidgets('cold start restores recent active tefilla and clears when returning home or expired', (tester) async {
+    final start = DateTime.utc(2026, 12, 30, 8, 0);
+    final prefs = await preferencesWith({
+      'onboarding_done': true,
+      'last_seen_changelog_version': 999,
+      'manual_city': 'JERUSALEM',
+    });
+    await _pumpConfiguredApp(tester, prefs, clock: start);
+
+    await tester.tap(find.byKey(const ValueKey('home-MINCHA')));
+    await settleApp(tester);
+    expect(find.text('Fake Mincha'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+
+    await _pumpConfiguredApp(
+      tester,
+      await PreferencesRepository.load(),
+      clock: start.add(const Duration(minutes: 20)),
+    );
+    expect(find.text('Fake Mincha'), findsOneWidget);
+
+    await tapDrawerItem(tester, find.text('Home'));
+    expect(find.byType(HomeScreen), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+
+    await _pumpConfiguredApp(
+      tester,
+      await PreferencesRepository.load(),
+      clock: start.add(const Duration(minutes: 25)),
+    );
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Fake Mincha'), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('home-SHACHARIT')));
+    await settleApp(tester);
+    expect(find.text('Fake Shacharit'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+
+    await _pumpConfiguredApp(
+      tester,
+      await PreferencesRepository.load(),
+      clock: start.add(const Duration(hours: 3)),
+    );
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Fake Shacharit'), findsNothing);
+  });
 }

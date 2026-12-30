@@ -7,8 +7,10 @@ import '../calendar/zmanim_calculator.dart';
 import '../liturgy/liturgy_engine.dart';
 import '../tefilla/nusach.dart';
 import '../tefilla/tefilla_condition.dart';
+import '../tefilla/tefilla_type.dart';
 import 'app_preferences.dart';
 import 'preference_enums.dart';
+import 'tefilla_place.dart';
 
 abstract final class PreferenceKeys {
   static const String theme = 'dark_light_theme';
@@ -32,6 +34,8 @@ abstract final class PreferenceKeys {
   static const String homeZmanim = 'home_zmanim';
   static const String showAmidahCompass = 'show_amidah_compass';
   static const String lastSeenChangelogVersion = 'last_seen_changelog_version';
+  static const String activeTefilla = 'active_tefilla';
+  static const String tefillaScrollPositions = 'tefilla_scroll_positions';
 }
 
 class PreferencesRepository {
@@ -244,5 +248,30 @@ class PreferencesRepository {
   Future<void> setLastSeenChangelogVersion(int version) async {
     await _preferences.setInt(PreferenceKeys.lastSeenChangelogVersion, version);
     _emit(_current.copyWith(lastSeenChangelogVersion: version));
+  }
+
+  TefillaType? readActiveTefilla(DateTime now) =>
+      decodeActiveTefilla(_preferences.getString(PreferenceKeys.activeTefilla), now);
+
+  Future<void> setActiveTefilla(TefillaType? type, DateTime now) async {
+    if (type == null) {
+      await _preferences.remove(PreferenceKeys.activeTefilla);
+    } else {
+      await _preferences.setString(PreferenceKeys.activeTefilla, encodeActiveTefilla(type, now));
+    }
+  }
+
+  Map<TefillaType, TefillaScrollAnchor> readScrollPositions(DateTime now) =>
+      decodeScrollPositions(_preferences.getString(PreferenceKeys.tefillaScrollPositions), now);
+
+  Future<void> saveScrollPositions(Map<TefillaType, TefillaScrollAnchor> positions) async {
+    if (positions.isEmpty) {
+      await _preferences.remove(PreferenceKeys.tefillaScrollPositions);
+    } else {
+      await _preferences.setString(
+        PreferenceKeys.tefillaScrollPositions,
+        encodeScrollPositions(positions),
+      );
+    }
   }
 }

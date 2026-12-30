@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/changelog/changelog.dart';
 import '../../data/providers.dart';
 import '../../data/tefilla/nusach.dart';
+import '../navigation.dart';
 import 'whats_new_dialog.dart';
 
 class NusachChoice {
@@ -209,9 +210,15 @@ class _OnboardingGateState extends ConsumerState<OnboardingGate> {
       return;
     }
     final unseen = unseenChangelogReleases(prefs.lastSeenChangelogVersion);
-    if (unseen.isEmpty) return;
-    await WhatsNewDialog.show(context, unseen);
-    await notifier.setLastSeenChangelogVersion(currentChangelogVersion);
+    if (unseen.isNotEmpty) {
+      await WhatsNewDialog.show(context, unseen);
+      await notifier.setLastSeenChangelogVersion(currentChangelogVersion);
+    }
+    if (!mounted) return;
+    final active = ref.read(preferencesRepositoryProvider).readActiveTefilla(ref.read(clockProvider)());
+    if (active != null) {
+      openTefilla(context, active);
+    }
   }
 
   @override

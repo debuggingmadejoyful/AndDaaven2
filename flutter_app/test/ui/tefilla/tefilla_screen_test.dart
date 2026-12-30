@@ -679,9 +679,9 @@ void main() {
     await tester.tap(section20);
     await tester.pumpAndSettle();
 
-    final savedOrder = container.read(tefillaScrollMemoryProvider)[TefillaType.shacharit];
-    expect(savedOrder, isNotNull);
-    expect(savedOrder, greaterThan(0));
+    final savedAnchor = container.read(tefillaScrollMemoryProvider)[TefillaType.shacharit];
+    expect(savedAnchor, isNotNull);
+    expect(savedAnchor!.order, greaterThan(0));
 
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
@@ -689,6 +689,74 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
+        child: MaterialApp(theme: AppTheme.light, home: const TefillaScreen(type: TefillaType.shacharit)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('פרק 20'), findsOneWidget);
+  });
+
+  testWidgets('app lifecycle pause flushes scroll position and restores after cold restart', (tester) async {
+    final long = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        for (var i = 0; i < 40; i++)
+          TefillaSection(
+            title: 'פרק $i',
+            paragraphs: [
+              TefillaParagraph(he: 'שורה ראשונה $i'),
+              TefillaParagraph(he: 'שורה שנייה $i'),
+            ],
+          ),
+      ],
+    );
+    final now = DateTime.utc(2026, 12, 30, 8, 0);
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
+    final firstPrefs = await PreferencesRepository.load();
+    await firstPrefs.setActiveTefilla(TefillaType.shacharit, now);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          preferencesRepositoryProvider.overrideWithValue(firstPrefs),
+          clockProvider.overrideWithValue(() => now),
+          tefillaProvider(TefillaType.shacharit).overrideWith((ref) async => long),
+          visibleTefillaProvider(TefillaType.shacharit).overrideWith((ref) async => buildVisibleTefilla(long, null)),
+        ],
+        child: MaterialApp(theme: AppTheme.light, home: const TefillaScreen(type: TefillaType.shacharit)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+    final section20 = find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 20'));
+    await tester.scrollUntilVisible(
+      section20,
+      200,
+      scrollable: find.descendant(of: find.byType(SectionDrawer), matching: find.byType(Scrollable)),
+    );
+    await tester.ensureVisible(section20);
+    await tester.pumpAndSettle();
+    await tester.tap(section20);
+    await tester.pumpAndSettle();
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+
+    final restartedPrefs = await PreferencesRepository.load();
+    expect(restartedPrefs.readActiveTefilla(now.add(const Duration(minutes: 10))), TefillaType.shacharit);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          preferencesRepositoryProvider.overrideWithValue(restartedPrefs),
+          clockProvider.overrideWithValue(() => now.add(const Duration(minutes: 10))),
+          tefillaProvider(TefillaType.shacharit).overrideWith((ref) async => long),
+          visibleTefillaProvider(TefillaType.shacharit).overrideWith((ref) async => buildVisibleTefilla(long, null)),
+        ],
         child: MaterialApp(theme: AppTheme.light, home: const TefillaScreen(type: TefillaType.shacharit)),
       ),
     );

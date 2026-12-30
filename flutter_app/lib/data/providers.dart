@@ -16,6 +16,7 @@ import 'liturgy/visible_tefilla.dart';
 import 'preferences/app_preferences.dart';
 import 'preferences/preference_enums.dart';
 import 'preferences/preferences_repository.dart';
+import 'preferences/tefilla_place.dart';
 import 'tefilla/nusach.dart';
 import 'tefilla/tefilla.dart';
 import 'tefilla/tefilla_condition.dart';
@@ -232,24 +233,53 @@ final visibleTefillaProvider = FutureProvider.family<VisibleTefilla, TefillaType
   return buildVisibleTefilla(tefilla, ruling);
 });
 
-class TefillaScrollMemoryNotifier extends Notifier<Map<TefillaType, int>> {
+class TefillaScrollMemoryNotifier extends Notifier<Map<TefillaType, TefillaScrollAnchor>> {
   @override
-  Map<TefillaType, int> build() => const {};
+  Map<TefillaType, TefillaScrollAnchor> build() {
+    final repository = ref.watch(preferencesRepositoryProvider);
+    final now = ref.read(clockProvider)();
+    return repository.readScrollPositions(now);
+  }
 
-  void save(TefillaType type, int order) {
-    if (state[type] == order) return;
-    state = {...state, type: order};
+  TefillaScrollAnchor? positionFor(TefillaType type) {
+    final saved = state[type];
+    if (saved == null) return null;
+    if (!saved.isFreshAt(ref.read(clockProvider)())) return null;
+    return saved;
+  }
+
+  void save(TefillaType type, int order, {double top = 0}) {
+    final now = ref.read(clockProvider)();
+    final clampedTop = top > 0 ? 0.0 : top;
+    final nextAnchor = TefillaScrollAnchor(
+      order: order,
+      top: clampedTop,
+      updatedAtMs: now.millisecondsSinceEpoch,
+    );
+    final existing = state[type];
+    if (existing != null &&
+        existing.order == nextAnchor.order &&
+        (existing.top - nextAnchor.top).abs() < 1.0 &&
+        (nextAnchor.updatedAtMs - existing.updatedAtMs) < 5000) {
+      return;
+    }
+    final next = Map<TefillaType, TefillaScrollAnchor>.of(state)..[type] = nextAnchor;
+    state = Map.unmodifiable(next);
+    unawaited(ref.read(preferencesRepositoryProvider).saveScrollPositions(state));
   }
 
   void clear(TefillaType type) {
     if (!state.containsKey(type)) return;
-    final next = Map<TefillaType, int>.of(state)..remove(type);
+    final next = Map<TefillaType, TefillaScrollAnchor>.of(state)..remove(type);
     state = Map.unmodifiable(next);
+    unawaited(ref.read(preferencesRepositoryProvider).saveScrollPositions(state));
   }
 }
 
 final tefillaScrollMemoryProvider =
-    NotifierProvider<TefillaScrollMemoryNotifier, Map<TefillaType, int>>(TefillaScrollMemoryNotifier.new);
+    NotifierProvider<TefillaScrollMemoryNotifier, Map<TefillaType, TefillaScrollAnchor>>(
+  TefillaScrollMemoryNotifier.new,
+);
 
 final compassSourceProvider = Provider<CompassSensorSource>((ref) => const MethodChannelCompassSource());
 

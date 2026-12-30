@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -37,7 +39,7 @@ class _Anchor {
   final double top;
 }
 
-class _TefillaScreenState extends ConsumerState<TefillaScreen> {
+class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindingObserver {
   static const Duration _pinchSettle = Duration(milliseconds: 600);
 
   final ScrollController _scrollController = ScrollController();
@@ -55,7 +57,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
   TefillaListModel? _model;
   Object? _layoutSignature;
   int? _menuTarget;
-  int? _lastObservedOrder;
+  _Anchor? _lastObservedAnchor;
   int? _currentSectionIndex;
   TefillaType? _restoredForType;
   double _pinchStartSize = AppPreferences.defaultTextSize;
@@ -67,26 +69,65 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     final preferences = ref.read(preferencesProvider);
     _textSize = ValueNotifier(preferences.textSize);
     _syncWakelock(preferences.keepScreenOn);
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      _persistCurrentPlace(refreshActive: true);
+    }
+  }
+
+  void _persistCurrentPlace({required bool refreshActive}) {
+    if (!mounted) return;
+    final anchor = _captureAnchor() ?? _lastObservedAnchor;
+    if (anchor != null) {
+      _lastObservedAnchor = anchor;
+      try {
+        ref.read(tefillaScrollMemoryProvider.notifier).save(widget.type, anchor.order, top: anchor.top);
+      } catch (_) {}
+    }
+    if (refreshActive) {
+      try {
+        final now = ref.read(clockProvider)();
+        unawaited(ref.read(preferencesRepositoryProvider).setActiveTefilla(widget.type, now));
+      } catch (_) {}
+    }
+  }
+
+  void _onPopped() {
+    _persistCurrentPlace(refreshActive: false);
+    try {
+      final repository = ref.read(preferencesRepositoryProvider);
+      final now = ref.read(clockProvider)();
+      if (repository.readActiveTefilla(now) == widget.type) {
+        unawaited(repository.setActiveTefilla(null, now));
+      }
+    } catch (_) {}
+  }
+
+  @override
   void didUpdateWidget(TefillaScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.type != widget.type) {
-      final order = _lastObservedOrder;
-      if (order != null) {
-        ref.read(tefillaScrollMemoryProvider.notifier).save(oldWidget.type, order);
+      final anchor = _lastObservedAnchor;
+      if (anchor != null) {
+        ref.read(tefillaScrollMemoryProvider.notifier).save(oldWidget.type, anchor.order, top: anchor.top);
       }
       _revealed.clear();
       _expandedInstructions.clear();
       _layoutSignature = null;
-      _lastObservedOrder = null;
+      _lastObservedAnchor = null;
       _currentSectionIndex = null;
       _restoredForType = null;
-      if (ref.read(tefillaScrollMemoryProvider)[widget.type] == null) {
+      if (ref.read(tefillaScrollMemoryProvider.notifier).positionFor(widget.type) == null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted && _scrollController.hasClients) _scrollController.jumpTo(0);
         });
@@ -96,10 +137,10 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
 
   @override
   void deactivate() {
-    final order = _lastObservedOrder;
-    if (order != null) {
+    final anchor = _lastObservedAnchor;
+    if (anchor != null) {
       try {
-        ref.read(tefillaScrollMemoryProvider.notifier).save(widget.type, order);
+        ref.read(tefillaScrollMemoryProvider.notifier).save(widget.type, anchor.order, top: anchor.top);
       } catch (_) {}
     }
     super.deactivate();
@@ -107,6 +148,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _disableWakelock();
     _scrollController.dispose();
     _listController.dispose();
@@ -171,7 +213,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
     final model = _model;
     if (model == null || model.sections.isEmpty) return;
     final anchor = _captureAnchor();
-    final order = anchor?.order ?? _lastObservedOrder ?? model.items.first.order;
+    final order = anchor?.order ?? _lastObservedAnchor?.order ?? model.items.first.order;
     final next = _sectionIndexForOrder(model, order);
     if (next != _currentSectionIndex) {
       setState(() => _currentSectionIndex = next);
@@ -193,7 +235,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
         if (_listController.isAttached) {
           _listController.jumpToItem(index: index, scrollController: _scrollController, alignment: 0);
         }
-        nextAnchor = _Anchor(target.order, 0);
+        nextAnchor = target.order == anchor.order ? anchor : _Anchor(target.order, 0);
       } else {
         final box = _registry[target.order]?.findRenderObject();
         final itemHeight = box is RenderBox && box.hasSize ? box.size.height : 0.0;
@@ -277,8 +319,8 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
     final model = _model;
     if (model != null && entry.itemIndex < model.items.length) {
       final order = model.items[entry.itemIndex].order;
-      _lastObservedOrder = order;
-      ref.read(tefillaScrollMemoryProvider.notifier).save(widget.type, order);
+      _lastObservedAnchor = _Anchor(order, 0);
+      ref.read(tefillaScrollMemoryProvider.notifier).save(widget.type, order, top: 0);
       final sectionIndex = model.sections.indexOf(entry);
       if (sectionIndex >= 0 && sectionIndex != _currentSectionIndex) {
         setState(() => _currentSectionIndex = sectionIndex);
@@ -325,10 +367,11 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
     if (model != null) {
       if (_restoredForType != widget.type) {
         _restoredForType = widget.type;
-        final savedOrder = ref.read(tefillaScrollMemoryProvider)[widget.type];
-        if (savedOrder != null) {
-          _lastObservedOrder = savedOrder;
-          _restoreAnchor(_Anchor(savedOrder, 0), attempts: 4);
+        final saved = ref.read(tefillaScrollMemoryProvider.notifier).positionFor(widget.type);
+        if (saved != null) {
+          final anchor = _Anchor(saved.order, saved.top);
+          _lastObservedAnchor = anchor;
+          _restoreAnchor(anchor, attempts: 6);
         }
       }
       final signature = (
@@ -359,49 +402,54 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
       body = const Center(child: CircularProgressIndicator());
     }
 
-    return Scaffold(
-      key: _scaffoldKey,
-      drawer: const AppDrawer(),
-      endDrawer: model == null
-          ? null
-          : SectionDrawer(
-              sections: model.sections,
-              hebrewFont: preferences.hebrewFont,
-              showTranslation: preferences.showTranslation,
-              currentSectionIndex: _currentSectionIndex,
-              onSelected: _jumpToSection,
-            ),
-      onEndDrawerChanged: (isOpen) {
-        if (isOpen) _updateCurrentSection();
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _onPopped();
       },
-      appBar: AppBar(
-        leading: const DrawerMenuButton(),
-        title: Text(widget.type.englishName),
-        actions: [
-          _OverflowMenu(
-            hasTranslation: visible?.hasTranslation ?? false,
-            showTranslation: preferences.showTranslation,
-            showInstructions: preferences.showInstructions,
-            todaysPrayerLabel: preferences.nusach.todaysPrayerLabel,
-            onToggleTranslation: () =>
-                ref.read(preferencesProvider.notifier).setShowTranslation(!preferences.showTranslation),
-            onToggleInstructions: () =>
-                ref.read(preferencesProvider.notifier).setShowInstructions(!preferences.showInstructions),
-            onShowLiturgyInfo: _showLiturgyInfo,
-          ),
-          IconButton(
-            tooltip: 'Open sections list',
-            icon: const Icon(Icons.format_list_bulleted),
-            onPressed: model == null
-                ? null
-                : () {
-                    _updateCurrentSection();
-                    _scaffoldKey.currentState?.openEndDrawer();
-                  },
-          ),
-        ],
+      child: Scaffold(
+        key: _scaffoldKey,
+        drawer: const AppDrawer(),
+        endDrawer: model == null
+            ? null
+            : SectionDrawer(
+                sections: model.sections,
+                hebrewFont: preferences.hebrewFont,
+                showTranslation: preferences.showTranslation,
+                currentSectionIndex: _currentSectionIndex,
+                onSelected: _jumpToSection,
+              ),
+        onEndDrawerChanged: (isOpen) {
+          if (isOpen) _updateCurrentSection();
+        },
+        appBar: AppBar(
+          leading: const DrawerMenuButton(),
+          title: Text(widget.type.englishName),
+          actions: [
+            _OverflowMenu(
+              hasTranslation: visible?.hasTranslation ?? false,
+              showTranslation: preferences.showTranslation,
+              showInstructions: preferences.showInstructions,
+              todaysPrayerLabel: preferences.nusach.todaysPrayerLabel,
+              onToggleTranslation: () =>
+                  ref.read(preferencesProvider.notifier).setShowTranslation(!preferences.showTranslation),
+              onToggleInstructions: () =>
+                  ref.read(preferencesProvider.notifier).setShowInstructions(!preferences.showInstructions),
+              onShowLiturgyInfo: _showLiturgyInfo,
+            ),
+            IconButton(
+              tooltip: 'Open sections list',
+              icon: const Icon(Icons.format_list_bulleted),
+              onPressed: model == null
+                  ? null
+                  : () {
+                      _updateCurrentSection();
+                      _scaffoldKey.currentState?.openEndDrawer();
+                    },
+            ),
+          ],
+        ),
+        body: body,
       ),
-      body: body,
     );
   }
 
@@ -433,16 +481,19 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> {
               if (notification is ScrollUpdateNotification || notification is ScrollEndNotification) {
                 final anchor = _captureAnchor();
                 if (anchor != null) {
-                  _lastObservedOrder = anchor.order;
+                  _lastObservedAnchor = anchor;
                   if (notification is ScrollEndNotification) {
                     final type = widget.type;
                     final order = anchor.order;
+                    final top = anchor.top;
                     if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
                       WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (mounted) ref.read(tefillaScrollMemoryProvider.notifier).save(type, order);
+                        if (mounted) {
+                          ref.read(tefillaScrollMemoryProvider.notifier).save(type, order, top: top);
+                        }
                       });
                     } else {
-                      ref.read(tefillaScrollMemoryProvider.notifier).save(type, order);
+                      ref.read(tefillaScrollMemoryProvider.notifier).save(type, order, top: top);
                     }
                   }
                 }

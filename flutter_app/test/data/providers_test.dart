@@ -219,21 +219,43 @@ void main() {
     expect(stored.getString('time_format'), '12H');
   });
 
-  test('tefillaScrollMemoryProvider saves and clears scroll orders per tefilla', () async {
-    final container = await containerWith({});
+  test('tefillaScrollMemoryProvider saves, persists, expires, and clears scroll anchors per tefilla', () async {
+    var now = DateTime.utc(2026, 12, 30, 8, 0);
+    SharedPreferences.setMockInitialValues({});
+    final repository = await PreferencesRepository.load();
+    final container = ProviderContainer(
+      overrides: [
+        preferencesRepositoryProvider.overrideWithValue(repository),
+        clockProvider.overrideWithValue(() => now),
+      ],
+    );
+    addTearDown(container.dispose);
+
     expect(container.read(tefillaScrollMemoryProvider), isEmpty);
 
     final notifier = container.read(tefillaScrollMemoryProvider.notifier);
-    notifier.save(TefillaType.shacharit, 12);
+    notifier.save(TefillaType.shacharit, 12, top: -30);
     notifier.save(TefillaType.mincha, 4);
-    expect(container.read(tefillaScrollMemoryProvider), {
-      TefillaType.shacharit: 12,
-      TefillaType.mincha: 4,
-    });
+    expect(container.read(tefillaScrollMemoryProvider)[TefillaType.shacharit]?.order, 12);
+    expect(container.read(tefillaScrollMemoryProvider)[TefillaType.shacharit]?.top, -30);
+    expect(container.read(tefillaScrollMemoryProvider)[TefillaType.mincha]?.order, 4);
 
+    await Future<void>.delayed(Duration.zero);
+    final restarted = ProviderContainer(
+      overrides: [
+        preferencesRepositoryProvider.overrideWithValue(await PreferencesRepository.load()),
+        clockProvider.overrideWithValue(() => now),
+      ],
+    );
+    addTearDown(restarted.dispose);
+    expect(restarted.read(tefillaScrollMemoryProvider.notifier).positionFor(TefillaType.shacharit)?.order, 12);
+    expect(restarted.read(tefillaScrollMemoryProvider.notifier).positionFor(TefillaType.shacharit)?.top, -30);
+
+    now = now.add(const Duration(hours: 3));
+    expect(restarted.read(tefillaScrollMemoryProvider.notifier).positionFor(TefillaType.shacharit), isNull);
+
+    now = DateTime.utc(2026, 12, 30, 8, 5);
     notifier.clear(TefillaType.shacharit);
-    expect(container.read(tefillaScrollMemoryProvider), {
-      TefillaType.mincha: 4,
-    });
+    expect(container.read(tefillaScrollMemoryProvider).keys, [TefillaType.mincha]);
   });
 }

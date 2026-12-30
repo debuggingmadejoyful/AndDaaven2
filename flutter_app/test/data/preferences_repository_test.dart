@@ -5,8 +5,10 @@ import 'package:davening/data/liturgy/liturgy_engine.dart';
 import 'package:davening/data/preferences/app_preferences.dart';
 import 'package:davening/data/preferences/preference_enums.dart';
 import 'package:davening/data/preferences/preferences_repository.dart';
+import 'package:davening/data/preferences/tefilla_place.dart';
 import 'package:davening/data/tefilla/nusach.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
+import 'package:davening/data/tefilla/tefilla_type.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -186,5 +188,33 @@ void main() {
     expect([for (final preferences in emitted) preferences.hebrewFont], HebrewFont.values);
     expect(repository.current, isNot(repository.current.copyWith(hebrewFont: HebrewFont.shofar)));
     await subscription.cancel();
+  });
+
+  test('active tefilla and scroll positions persist and expire after timeout', () async {
+    final start = DateTime.utc(2026, 12, 30, 8, 0);
+    final repository = await repositoryWith({});
+
+    await repository.setActiveTefilla(TefillaType.shacharit, start);
+    await repository.saveScrollPositions({
+      TefillaType.shacharit: TefillaScrollAnchor(
+        order: 200010,
+        top: -48.5,
+        updatedAtMs: start.millisecondsSinceEpoch,
+      ),
+    });
+
+    final reloaded = await PreferencesRepository.load();
+    final stillFresh = start.add(const Duration(minutes: 45));
+    expect(reloaded.readActiveTefilla(stillFresh), TefillaType.shacharit);
+    final positions = reloaded.readScrollPositions(stillFresh);
+    expect(positions[TefillaType.shacharit]?.order, 200010);
+    expect(positions[TefillaType.shacharit]?.top, -48.5);
+
+    final expired = start.add(tefillaPlaceTimeout + const Duration(minutes: 1));
+    expect(reloaded.readActiveTefilla(expired), isNull);
+    expect(reloaded.readScrollPositions(expired), isEmpty);
+
+    await reloaded.setActiveTefilla(null, stillFresh);
+    expect(reloaded.readActiveTefilla(stillFresh), isNull);
   });
 }

@@ -14,6 +14,14 @@ class ChangelogRelease {
 
 const List<ChangelogRelease> changelogReleases = [
   ChangelogRelease(
+    buildNumber: 11,
+    version: '1.0.5',
+    changes: [
+      'Keeps your place when leaving and returning to the app, reopening the same tefilla at your exact scroll position',
+    ],
+    note: 'Thanks to Rivkie M. for the feedback.',
+  ),
+  ChangelogRelease(
     buildNumber: 10,
     version: '1.0.4',
     changes: [

@@ -295,6 +295,7 @@ void main() {
     await settleApp(tester);
 
     expect(find.byType(ChangelogScreen), findsOneWidget);
+    expect(find.text('Version 1.0.5'), findsOneWidget);
     expect(find.text('Version 1.0.4'), findsOneWidget);
     expect(find.text('Version 1.0.3'), findsOneWidget);
     expect(find.text('Version 1.0.2'), findsOneWidget);

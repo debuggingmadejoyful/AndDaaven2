@@ -46,17 +46,25 @@ void _logScreenView(BuildContext context, String name) {
   unawaited(ProviderScope.containerOf(context, listen: false).read(telemetryServiceProvider).logScreenView(name));
 }
 
+void _setActiveTefilla(BuildContext context, TefillaType? type) {
+  final container = ProviderScope.containerOf(context, listen: false);
+  final now = container.read(clockProvider)();
+  unawaited(container.read(preferencesRepositoryProvider).setActiveTefilla(type, now));
+}
+
 void _replaceAboveHome(BuildContext context, Route<void> route) {
   Navigator.of(context).pushAndRemoveUntil(route, (existing) => existing.isFirst);
 }
 
 void openHome(BuildContext context) {
   _logScreenView(context, 'home');
+  _setActiveTefilla(context, null);
   Navigator.of(context).popUntil((route) => route.isFirst);
 }
 
 void openTefilla(BuildContext context, TefillaType type) {
   _logScreenView(context, 'tefilla_${type.key.toLowerCase()}');
+  _setActiveTefilla(context, type);
   final builder = ProviderScope.containerOf(context, listen: false).read(tefillaScreenBuilderProvider);
   _replaceAboveHome(
     context,
@@ -69,6 +77,7 @@ void openTefilla(BuildContext context, TefillaType type) {
 
 void openZmanim(BuildContext context) {
   _logScreenView(context, 'zmanim');
+  _setActiveTefilla(context, null);
   _replaceAboveHome(
     context,
     MaterialPageRoute<void>(
@@ -80,6 +89,7 @@ void openZmanim(BuildContext context) {
 
 void openCompass(BuildContext context) {
   _logScreenView(context, 'compass');
+  _setActiveTefilla(context, null);
   _replaceAboveHome(
     context,
     MaterialPageRoute<void>(
@@ -101,6 +111,7 @@ void pushCompass(BuildContext context) {
 
 void openPreferences(BuildContext context) {
   _logScreenView(context, 'preferences');
+  _setActiveTefilla(context, null);
   _replaceAboveHome(
     context,
     MaterialPageRoute<void>(
