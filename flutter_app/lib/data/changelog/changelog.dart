@@ -14,6 +14,16 @@ class ChangelogRelease {
 
 const List<ChangelogRelease> changelogReleases = [
   ChangelogRelease(
+    buildNumber: 12,
+    version: '1.0.6',
+    changes: [
+      'Hide or show sections you do not say, from Settings (Hide / show sections) or Edit mode in the Sections list',
+      'Optional collapsed heading style for hidden sections so you can tap a heading to expand it for the current session',
+      'Grouped Sections drawer with expandable submenus so jumping through Shacharit, Mincha, and Maariv is much shorter',
+    ],
+    note: 'Thanks to Justin B. for the feedback.',
+  ),
+  ChangelogRelease(
     buildNumber: 11,
     version: '1.0.5',
     changes: [

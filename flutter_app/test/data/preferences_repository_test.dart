@@ -41,6 +41,8 @@ void main() {
     expect(preferences.timeFormat, TimeFormatMode.system);
     expect(preferences.showHomeZmanim, isTrue);
     expect(preferences.homeZmanim, Zman.defaultHomeZmanim);
+    expect(preferences.hiddenSections, isEmpty);
+    expect(preferences.showHiddenSectionStubs, isFalse);
   });
 
   test('values stored under the Kotlin keys are read back', () async {
@@ -216,5 +218,96 @@ void main() {
 
     await reloaded.setActiveTefilla(null, stillFresh);
     expect(reloaded.readActiveTefilla(stillFresh), isNull);
+  });
+
+  test('setSectionHidden adds and removes sorted unique IDs and persists across reload', () async {
+    final repository = await repositoryWith({});
+    await repository.setSectionHidden('shacharit_korbanot', true);
+    await repository.setSectionHidden('shacharit_akeidah', true);
+    await repository.setSectionHidden('shacharit_korbanot', true);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(PreferenceKeys.hiddenSections), 'shacharit_akeidah,shacharit_korbanot');
+
+    final reloaded = await PreferencesRepository.load();
+    expect(reloaded.current.hiddenSections, {'shacharit_akeidah', 'shacharit_korbanot'});
+    expect(reloaded.current.isSectionHidden('shacharit_akeidah'), isTrue);
+    expect(reloaded.current.isSectionHidden('shacharit_korbanot'), isTrue);
+
+    await reloaded.setSectionHidden('shacharit_akeidah', false);
+    expect((await SharedPreferences.getInstance()).getString(PreferenceKeys.hiddenSections), 'shacharit_korbanot');
+
+    final afterRemove = await PreferencesRepository.load();
+    expect(afterRemove.current.hiddenSections, {'shacharit_korbanot'});
+    expect(afterRemove.current.isSectionHidden('shacharit_akeidah'), isFalse);
+
+    await afterRemove.setSectionHidden('shacharit_korbanot', false);
+    expect(afterRemove.current.hiddenSections, isEmpty);
+    expect((await PreferencesRepository.load()).current.hiddenSections, isEmpty);
+  });
+
+  test('parseHiddenSections trims whitespace and ignores empty tokens', () {
+    expect(PreferencesRepository.parseHiddenSections(null), isEmpty);
+    expect(PreferencesRepository.parseHiddenSections(''), isEmpty);
+    expect(PreferencesRepository.parseHiddenSections(' ,  , '), isEmpty);
+    expect(
+      PreferencesRepository.parseHiddenSections(' shacharit_korbanot , , shacharit_akeidah , shacharit_korbanot '),
+      {'shacharit_korbanot', 'shacharit_akeidah'},
+    );
+    expect(
+      PreferencesRepository.encodeHiddenSections(['b', 'a', ' ', 'b']),
+      'a,b',
+    );
+  });
+
+  test('setShowHiddenSectionStubs persists across reload', () async {
+    final repository = await repositoryWith({});
+    expect(repository.current.showHiddenSectionStubs, isFalse);
+
+    await repository.setShowHiddenSectionStubs(true);
+    expect(repository.current.showHiddenSectionStubs, isTrue);
+    expect((await PreferencesRepository.load()).current.showHiddenSectionStubs, isTrue);
+
+    await repository.setShowHiddenSectionStubs(false);
+    expect((await PreferencesRepository.load()).current.showHiddenSectionStubs, isFalse);
+  });
+
+  test('resetHiddenSections clears hiddenSections and hidden stateOfIsrael while keeping other overrides', () async {
+    final repository = await repositoryWith({});
+    await repository.setSectionHidden('shacharit_akeidah', true);
+    await repository.setSectionHidden('mincha_korbanot', true);
+    await repository.setConditionOverride(TefillaCondition.stateOfIsrael, ConditionOverride.hide);
+    await repository.setConditionOverride(TefillaCondition.tachanun, ConditionOverride.hide);
+
+    await repository.resetHiddenSections();
+    expect(repository.current.hiddenSections, isEmpty);
+    expect(repository.current.overrideFor(TefillaCondition.stateOfIsrael), ConditionOverride.auto);
+    expect(repository.current.overrideFor(TefillaCondition.tachanun), ConditionOverride.hide);
+
+    final reloaded = await PreferencesRepository.load();
+    expect(reloaded.current.hiddenSections, isEmpty);
+    expect(reloaded.current.overrideFor(TefillaCondition.stateOfIsrael), ConditionOverride.auto);
+    expect(reloaded.current.overrideFor(TefillaCondition.tachanun), ConditionOverride.hide);
+  });
+
+  test('hiddenPassagesCountFor counts hiddenSections and hidden stateOfIsrael override', () {
+    const base = AppPreferences();
+    expect(base.hiddenPassagesCountFor(Nusach.ashkenaz), 0);
+
+    final withSections = base.copyWith(hiddenSections: {'shacharit_akeidah', 'mincha_korbanot'});
+    expect(withSections.hiddenPassagesCountFor(Nusach.ashkenaz), 2);
+
+    final withHiddenIsrael = withSections.copyWith(
+      conditionOverrides: {TefillaCondition.stateOfIsrael: ConditionOverride.hide},
+    );
+    expect(withHiddenIsrael.hiddenPassagesCountFor(Nusach.sefard), 3);
+
+    final withShownIsrael = withSections.copyWith(
+      conditionOverrides: {
+        TefillaCondition.stateOfIsrael: ConditionOverride.show,
+        TefillaCondition.tachanun: ConditionOverride.hide,
+      },
+    );
+    expect(withShownIsrael.hiddenPassagesCountFor(Nusach.edotHamizrach), 2);
   });
 }

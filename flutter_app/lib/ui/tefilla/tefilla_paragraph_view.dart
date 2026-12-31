@@ -419,27 +419,31 @@ class TefillaSectionHeader extends StatelessWidget {
     required this.textSize,
     required this.hebrewFont,
     this.showCompass = true,
+    this.collapseKey,
+    this.onCollapse,
   });
 
   final VisibleSection section;
   final double textSize;
   final HebrewFont hebrewFont;
   final bool showCompass;
+  final Key? collapseKey;
+  final VoidCallback? onCollapse;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-          child: Container(
-            padding: const EdgeInsets.only(bottom: 6),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: scheme.outlineVariant, width: 1)),
-            ),
+    final iconSize = (textSize * 1.15).clamp(18.0, 28.0);
+    final headerContent = Container(
+      padding: const EdgeInsets.only(bottom: 6),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: scheme.outlineVariant, width: 1)),
+      ),
+      child: Row(
+        textDirection: TextDirection.rtl,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
             child: Text(
               section.title,
               textAlign: TextAlign.start,
@@ -447,6 +451,27 @@ class TefillaSectionHeader extends StatelessWidget {
               style: hebrewFont.applyTo(_plainStyle(context, textSize)),
             ),
           ),
+          if (onCollapse != null) ...[
+            const SizedBox(width: 8),
+            Icon(Icons.expand_more, size: iconSize, color: scheme.primary),
+          ],
+        ],
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: onCollapse == null
+              ? headerContent
+              : InkWell(
+                  key: collapseKey,
+                  borderRadius: BorderRadius.circular(4),
+                  onTap: onCollapse,
+                  child: headerContent,
+                ),
         ),
         if (section.showsOmerBanner)
           OmerBanner(count: section.omerCount!, hebrew: section.omerCountHebrew, hebrewFont: hebrewFont),
@@ -505,4 +530,170 @@ class TefillaSourceFooter extends StatelessWidget {
           style: _plainStyle(context, 11, color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       );
+}
+
+class HiddenGroupStubBar extends StatelessWidget {
+  const HiddenGroupStubBar({
+    super.key,
+    required this.groupId,
+    required this.title,
+    this.titleEn,
+    required this.textSize,
+    required this.hebrewFont,
+    required this.showTranslation,
+    required this.onExpand,
+  });
+
+  final String groupId;
+  final String title;
+  final String? titleEn;
+  final double textSize;
+  final HebrewFont hebrewFont;
+  final bool showTranslation;
+  final VoidCallback onExpand;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final muted = scheme.onSurfaceVariant;
+    final subtitle = titleEn;
+    final hasSubtitle = showTranslation && subtitle != null && subtitle.isNotEmpty;
+    final iconSize = (textSize * 1.15).clamp(18.0, 28.0);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      child: Semantics(
+        button: true,
+        hint: 'Expand hidden section',
+        child: InkWell(
+          borderRadius: BorderRadius.circular(4),
+          onTap: onExpand,
+          child: Container(
+            padding: const EdgeInsets.only(bottom: 6),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: scheme.outlineVariant, width: 1)),
+            ),
+            child: Row(
+              textDirection: TextDirection.rtl,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        textDirection: TextDirection.rtl,
+                        textAlign: TextAlign.start,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: hebrewFont.applyTo(_plainStyle(context, textSize, color: muted)),
+                      ),
+                      if (hasSubtitle)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Text(
+                            subtitle,
+                            textDirection: TextDirection.ltr,
+                            textAlign: TextAlign.start,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: _plainStyle(context, textSize * translationScale * 0.9, color: muted),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Icon(Icons.chevron_left, size: iconSize, color: scheme.primary),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class ExpandedHiddenGroupBar extends StatelessWidget {
+  const ExpandedHiddenGroupBar({
+    super.key,
+    required this.groupId,
+    required this.title,
+    this.titleEn,
+    required this.textSize,
+    required this.hebrewFont,
+    required this.showTranslation,
+    required this.onCollapse,
+  });
+
+  final String groupId;
+  final String title;
+  final String? titleEn;
+  final double textSize;
+  final HebrewFont hebrewFont;
+  final bool showTranslation;
+  final VoidCallback onCollapse;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final muted = scheme.onSurfaceVariant;
+    final subtitle = titleEn;
+    final hasSubtitle = showTranslation && subtitle != null && subtitle.isNotEmpty;
+    final iconSize = (textSize * 1.15).clamp(18.0, 28.0);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      child: Semantics(
+        button: true,
+        hint: 'Collapse hidden section',
+        child: InkWell(
+          borderRadius: BorderRadius.circular(4),
+          onTap: onCollapse,
+          child: Container(
+            padding: const EdgeInsets.only(bottom: 6),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: scheme.outlineVariant, width: 1)),
+            ),
+            child: Row(
+              textDirection: TextDirection.rtl,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        textDirection: TextDirection.rtl,
+                        textAlign: TextAlign.start,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: hebrewFont.applyTo(_plainStyle(context, textSize, color: muted)),
+                      ),
+                      if (hasSubtitle)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Text(
+                            subtitle,
+                            textDirection: TextDirection.ltr,
+                            textAlign: TextAlign.start,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: _plainStyle(context, textSize * translationScale * 0.9, color: muted),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Icon(Icons.expand_more, size: iconSize, color: scheme.primary),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

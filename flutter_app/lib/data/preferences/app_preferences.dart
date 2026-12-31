@@ -29,6 +29,8 @@ class AppPreferences {
     this.homeZmanim = Zman.defaultHomeZmanim,
     this.showAmidahCompass = true,
     this.lastSeenChangelogVersion = 0,
+    this.hiddenSections = const {},
+    this.showHiddenSectionStubs = false,
   });
 
   static const double defaultTextSize = 16;
@@ -56,6 +58,8 @@ class AppPreferences {
   final List<Zman> homeZmanim;
   final bool showAmidahCompass;
   final int lastSeenChangelogVersion;
+  final Set<String> hiddenSections;
+  final bool showHiddenSectionStubs;
 
   CityPreset? get manualCity => CityPreset.fromId(manualCityId);
 
@@ -67,6 +71,12 @@ class AppPreferences {
 
   ConditionOverride overrideFor(TefillaCondition condition) =>
       conditionOverrides[condition] ?? ConditionOverride.auto;
+
+  bool isSectionHidden(String groupId) => hiddenSections.contains(groupId);
+
+  int hiddenPassagesCountFor(Nusach nusach) =>
+      hiddenSections.length +
+      (overrideFor(TefillaCondition.stateOfIsrael) == ConditionOverride.hide ? 1 : 0);
 
   AppPreferences copyWith({
     AppThemeMode? themeMode,
@@ -90,6 +100,8 @@ class AppPreferences {
     List<Zman>? homeZmanim,
     bool? showAmidahCompass,
     int? lastSeenChangelogVersion,
+    Set<String>? hiddenSections,
+    bool? showHiddenSectionStubs,
   }) =>
       AppPreferences(
         themeMode: themeMode ?? this.themeMode,
@@ -113,6 +125,8 @@ class AppPreferences {
         homeZmanim: homeZmanim ?? this.homeZmanim,
         showAmidahCompass: showAmidahCompass ?? this.showAmidahCompass,
         lastSeenChangelogVersion: lastSeenChangelogVersion ?? this.lastSeenChangelogVersion,
+        hiddenSections: hiddenSections ?? this.hiddenSections,
+        showHiddenSectionStubs: showHiddenSectionStubs ?? this.showHiddenSectionStubs,
       );
 
   static bool _sameZmanim(List<Zman> a, List<Zman> b) {
@@ -122,6 +136,9 @@ class AppPreferences {
     }
     return true;
   }
+
+  static bool _sameStrings(Set<String> a, Set<String> b) =>
+      identical(a, b) || (a.length == b.length && a.containsAll(b));
 
   @override
   bool operator ==(Object other) =>
@@ -144,10 +161,12 @@ class AppPreferences {
       other.showHomeZmanim == showHomeZmanim &&
       _sameZmanim(other.homeZmanim, homeZmanim) &&
       other.showAmidahCompass == showAmidahCompass &&
-      other.lastSeenChangelogVersion == lastSeenChangelogVersion;
+      other.lastSeenChangelogVersion == lastSeenChangelogVersion &&
+      _sameStrings(other.hiddenSections, hiddenSections) &&
+      other.showHiddenSectionStubs == showHiddenSectionStubs;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
         themeMode,
         textSize,
         hebrewFont,
@@ -167,5 +186,7 @@ class AppPreferences {
         Object.hashAll(homeZmanim),
         showAmidahCompass,
         lastSeenChangelogVersion,
-      );
+        Object.hashAllUnordered(hiddenSections),
+        showHiddenSectionStubs,
+      ]);
 }

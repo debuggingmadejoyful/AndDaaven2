@@ -7,6 +7,7 @@ import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/ui/components/whats_new_dialog.dart';
 import 'package:davening/ui/preferences/attribution_screen.dart';
 import 'package:davening/ui/preferences/davening_overrides_screen.dart';
+import 'package:davening/ui/preferences/optional_passages_screen.dart';
 import 'package:davening/ui/theme/hebrew_typeface.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -259,6 +260,8 @@ void main() {
 
     expect(find.text('Davening overrides'), findsOneWidget);
     expect(find.text('Keep screen on while davening'), findsOneWidget);
+    await tester.ensureVisible(find.text('Keep screen on while davening'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Keep screen on while davening'));
     await settleApp(tester);
     expect(preferences.current.keepScreenOn, isFalse);
@@ -318,5 +321,122 @@ void main() {
       expect(link.style!.decoration, TextDecoration.underline);
     }
     expect(root.toPlainText(), 'See (https://www.sefaria.org, http://example.com/a).');
+  });
+
+  testWidgets('Settings displays Optional passages summary and updates when passages are hidden', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    final preferences = await preferencesWith({'onboarding_done': true});
+    await pumpApp(tester, preferences);
+    await tapDrawerItem(tester, find.text('Settings'));
+
+    final optionalRow = find.byKey(const ValueKey('pref-optional-passages'));
+    await tester.scrollUntilVisible(optionalRow, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.descendant(of: optionalRow, matching: find.text('Hide / show sections')), findsOneWidget);
+    expect(find.descendant(of: optionalRow, matching: find.text('All shown')), findsOneWidget);
+
+    await tester.tap(optionalRow);
+    await settleApp(tester);
+    expect(find.byType(OptionalPassagesScreen), findsOneWidget);
+
+    await toggle(tester, 'pref-optional-shacharit_akeidah');
+    await toggle(tester, 'pref-optional-berachot_state_of_israel');
+
+    await tester.binding.handlePopRoute();
+    await settleApp(tester);
+    expect(find.descendant(of: optionalRow, matching: find.text('2 hidden')), findsOneWidget);
+  });
+
+  testWidgets('OptionalPassagesScreen shows nusach-appropriate passages and persists toggles', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    final preferences = await preferencesWith({'onboarding_done': true});
+    await pumpApp(tester, preferences);
+    await tapDrawerItem(tester, find.text('Settings'));
+
+    final optionalRow = find.byKey(const ValueKey('pref-optional-passages'));
+    await tester.scrollUntilVisible(optionalRow, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(optionalRow);
+    await settleApp(tester);
+
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_shesh_zechirot')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_prayer_before')), findsNothing);
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_petichat_eliyahu')), findsNothing);
+
+    await toggle(tester, 'pref-show-hidden-stubs');
+    await toggle(tester, 'pref-optional-shacharit_akeidah');
+    await toggle(tester, 'pref-optional-berachot_state_of_israel');
+
+    expect(preferences.current.showHiddenSectionStubs, isTrue);
+    expect(preferences.current.hiddenSections, contains('shacharit_akeidah'));
+    expect(preferences.current.conditionOverrides[TefillaCondition.stateOfIsrael], ConditionOverride.hide);
+
+    final stored = await SharedPreferences.getInstance();
+    expect(stored.getBool(PreferenceKeys.showHiddenSectionStubs), isTrue);
+    expect(stored.getString(PreferenceKeys.hiddenSections), 'shacharit_akeidah');
+    expect(stored.getString(PreferenceKeys.conditionOverrides), 'STATE_OF_ISRAEL=HIDE');
+
+    await tester.binding.handlePopRoute();
+    await settleApp(tester);
+    await choose(tester, 'pref-nusach', 'Sefard');
+    await tester.scrollUntilVisible(optionalRow, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(optionalRow);
+    await settleApp(tester);
+
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_prayer_before')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_shesh_zechirot')), findsNothing);
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_petichat_eliyahu')), findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await settleApp(tester);
+    await choose(tester, 'pref-nusach', 'Edot HaMizrach');
+    await tester.scrollUntilVisible(optionalRow, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(optionalRow);
+    await settleApp(tester);
+
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_petichat_eliyahu')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_chana')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_prayer_before')), findsNothing);
+    expect(find.byKey(const ValueKey('pref-optional-shacharit_shesh_zechirot')), findsNothing);
+  });
+
+  testWidgets('OptionalPassagesScreen lists non-curated hidden sections and Reset restores all', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    final preferences = await preferencesWith({
+      'onboarding_done': true,
+      PreferenceKeys.hiddenSections: 'shacharit_pesukei_dzimra,shacharit_akeidah',
+      PreferenceKeys.conditionOverrides: 'STATE_OF_ISRAEL=HIDE',
+    });
+    await pumpApp(tester, preferences);
+    await tapDrawerItem(tester, find.text('Settings'));
+
+    final optionalRow = find.byKey(const ValueKey('pref-optional-passages'));
+    await tester.scrollUntilVisible(optionalRow, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(optionalRow);
+    await settleApp(tester);
+
+    final otherRow = find.byKey(const ValueKey('pref-optional-other-shacharit_pesukei_dzimra'));
+    await tester.scrollUntilVisible(otherRow, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Other hidden sections'), findsOneWidget);
+    expect(otherRow, findsOneWidget);
+    expect(find.descendant(of: otherRow, matching: find.text("Shacharit · Pesukei D'Zimra")), findsOneWidget);
+
+    final resetButton = find.byKey(const ValueKey('pref-optional-reset'));
+    expect(resetButton, findsOneWidget);
+    await tester.tap(resetButton);
+    await settleApp(tester);
+
+    expect(preferences.current.hiddenSections, isEmpty);
+    expect(preferences.current.conditionOverrides.containsKey(TefillaCondition.stateOfIsrael), isFalse);
+    expect(find.text('Other hidden sections'), findsNothing);
+    expect(otherRow, findsNothing);
+    expect(resetButton, findsNothing);
   });
 }

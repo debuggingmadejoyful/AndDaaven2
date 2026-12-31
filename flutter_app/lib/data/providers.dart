@@ -154,6 +154,36 @@ class PreferencesNotifier extends Notifier<AppPreferences> {
     await _repository.setLastSeenChangelogVersion(version);
     state = _repository.current;
   }
+
+  Future<void> setSectionHidden(String groupId, bool hidden) async {
+    await _repository.setSectionHidden(groupId, hidden);
+    state = _repository.current;
+  }
+
+  Future<void> setSubSectionHidden({
+    required String parentGroupId,
+    required String subSectionId,
+    required Iterable<String> allSubSectionIds,
+    required bool hidden,
+  }) async {
+    await _repository.setSubSectionHidden(
+      parentGroupId: parentGroupId,
+      subSectionId: subSectionId,
+      allSubSectionIds: allSubSectionIds,
+      hidden: hidden,
+    );
+    state = _repository.current;
+  }
+
+  Future<void> setShowHiddenSectionStubs(bool show) async {
+    await _repository.setShowHiddenSectionStubs(show);
+    state = _repository.current;
+  }
+
+  Future<void> resetHiddenSections() async {
+    await _repository.resetHiddenSections();
+    state = _repository.current;
+  }
 }
 
 final preferencesProvider = NotifierProvider<PreferencesNotifier, AppPreferences>(PreferencesNotifier.new);

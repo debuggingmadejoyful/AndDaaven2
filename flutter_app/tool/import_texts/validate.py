@@ -15,8 +15,9 @@ NUSACH_IDS = ("ashkenaz", "sefard", "edot_hamizrach")
 TYPES = ("SHACHARIT", "MINCHA", "MAARIV", "BERACHOT", "KIDDUSH_LEVANA", "CHANUKKA", "ESTHER")
 FILE_KEYS = {"type", "nusach", "source", "translationSource", "sections"}
 FILE_REQUIRED = {"type", "nusach", "source", "sections"}
-SECTION_KEYS = {"title", "titleEn", "condition", "compass", "paragraphs"}
+SECTION_KEYS = {"title", "titleEn", "condition", "compass", "paragraphs", "group", "groupTitle", "groupTitleEn", "drawerHidden"}
 PARAGRAPH_KEYS = {"he", "en", "shortHe", "shortEn", "condition", "instruction", "hidden", "heading", "weekday", "omerDay"}
+GROUP_ID = re.compile(r"^[a-z0-9_]+\Z")
 TAG = re.compile(r"<[^>]*>")
 ALLOWED_TAG = re.compile(r"^<(/?)(b|i|small)>$|^<br>$")
 ENTITY = re.compile(r"&(#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);")
@@ -124,6 +125,25 @@ def check_file(path, relative, expected_type, expected_nusach, problems):
             problems.add(where, "condition is null; omit the key instead")
         if "compass" in section and section["compass"] is not True:
             problems.add(where, "compass must be true when present")
+        if "group" in section:
+            group = section["group"]
+            if not isinstance(group, str) or not GROUP_ID.match(group):
+                problems.add(where, "group must be a non-empty string matching ^[a-z0-9_]+$")
+        if "groupTitle" in section:
+            if not isinstance(section["groupTitle"], str) or not section["groupTitle"].strip():
+                problems.add(where, "groupTitle must be a non-empty string")
+            if "group" not in section:
+                problems.add(where, "groupTitle requires group")
+        if "groupTitleEn" in section:
+            if not isinstance(section["groupTitleEn"], str) or not section["groupTitleEn"].strip():
+                problems.add(where, "groupTitleEn must be a non-empty string")
+            if "group" not in section:
+                problems.add(where, "groupTitleEn requires group")
+        if "drawerHidden" in section:
+            if section["drawerHidden"] is not True:
+                problems.add(where, "drawerHidden must be true when present")
+            if "group" in section:
+                problems.add(where, "drawerHidden cannot be combined with group")
         paragraphs = section.get("paragraphs")
         if not isinstance(paragraphs, list) or not paragraphs:
             problems.add(where, "paragraphs must be a non-empty list")

@@ -17,6 +17,7 @@ import '../components/whats_new_dialog.dart';
 import '../theme/app_theme.dart';
 import 'attribution_screen.dart';
 import 'davening_overrides_screen.dart';
+import 'optional_passages_screen.dart';
 import 'preference_widgets.dart';
 
 class PreferencesScreen extends ConsumerWidget {
@@ -44,6 +45,8 @@ class PreferencesScreen extends ConsumerWidget {
     final overrideCount =
         preferences.conditionOverrides.length + (preferences.rainOverride == RainOverride.auto ? 0 : 1);
     final overridesSummary = overrideCount == 0 ? 'Automatic' : '$overrideCount custom';
+    final hiddenPassagesCount = preferences.hiddenPassagesCountFor(nusach);
+    final optionalSummary = hiddenPassagesCount == 0 ? 'All shown' : '$hiddenPassagesCount hidden';
 
     return Scaffold(
       drawer: const AppDrawer(),
@@ -115,6 +118,15 @@ class PreferencesScreen extends ConsumerWidget {
                             MaterialPageRoute<void>(builder: (_) => const DaveningOverridesScreen()),
                           ),
                         ),
+                      PreferenceLinkRow(
+                        key: const ValueKey('pref-optional-passages'),
+                        label: 'Hide / show sections',
+                        trailing: optionalSummary,
+                        highlighted: hiddenPassagesCount > 0,
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const OptionalPassagesScreen()),
+                        ),
+                      ),
                       PreferenceSwitchRow(
                         key: const ValueKey('pref-show-amidah-compass'),
                         label: 'Show Kotel compass in Amidah',

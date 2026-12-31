@@ -1167,4 +1167,254 @@ void main() {
     expect(find.text('זכירת יציאת מצרים'), findsOneWidget);
     expect(find.text('The Exodus'), findsOneWidget);
   });
+
+  const groupedFixture = Tefilla(
+    type: TefillaType.shacharit,
+    nusach: Nusach.ashkenaz,
+    sections: [
+      TefillaSection(
+        title: 'מודה אני',
+        titleEn: 'Modeh Ani',
+        drawerHidden: true,
+        paragraphs: [TefillaParagraph(he: 'טקסט מודה אני', en: 'Text Modeh Ani')],
+      ),
+      TefillaSection(
+        title: 'אשרי',
+        titleEn: 'Ashrei',
+        group: 'group_songs',
+        groupTitle: 'פסוקי דזמרה',
+        groupTitleEn: "Pesukei D'Zimra",
+        paragraphs: [TefillaParagraph(he: 'טקסט אשרי', en: 'Text Ashrei')],
+      ),
+      TefillaSection(
+        title: 'הללויה',
+        titleEn: 'Halleluyah',
+        group: 'group_songs',
+        groupTitle: 'פסוקי דזמרה',
+        groupTitleEn: "Pesukei D'Zimra",
+        paragraphs: [TefillaParagraph(he: 'טקסט הללויה', en: 'Text Halleluyah')],
+      ),
+      TefillaSection(
+        title: 'שמע',
+        titleEn: 'Shema',
+        group: 'group_shema',
+        paragraphs: [TefillaParagraph(he: 'טקסט שמע', en: 'Text Shema')],
+      ),
+    ],
+  );
+
+  testWidgets('grouped sections collapse in SectionDrawer and drawerHidden stays off drawer', (tester) async {
+    await pumpScreen(
+      tester,
+      tefilla: groupedFixture,
+      preferences: {PreferenceKeys.showTranslation: true},
+    );
+
+    expect(find.text('מודה אני'), findsOneWidget);
+    expect(find.text('טקסט מודה אני'), findsOneWidget);
+    expect(find.text('אשרי'), findsOneWidget);
+    expect(find.text('טקסט אשרי'), findsOneWidget);
+    expect(find.text('הללויה'), findsOneWidget);
+    expect(find.text('טקסט הללויה'), findsOneWidget);
+    expect(find.text('שמע'), findsOneWidget);
+    expect(find.text('טקסט שמע'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+
+    final drawer = find.byType(SectionDrawer);
+    expect(drawer, findsOneWidget);
+    expect(find.descendant(of: drawer, matching: find.text('מודה אני')), findsNothing);
+    expect(find.descendant(of: drawer, matching: find.text('פסוקי דזמרה')), findsOneWidget);
+    expect(find.descendant(of: drawer, matching: find.text("Pesukei D'Zimra")), findsOneWidget);
+    expect(find.descendant(of: drawer, matching: find.text('אשרי')), findsNothing);
+    expect(find.descendant(of: drawer, matching: find.text('הללויה')), findsNothing);
+    expect(find.descendant(of: drawer, matching: find.text('שמע')), findsOneWidget);
+  });
+
+  testWidgets('drawer Edit mode toggles groups off and back on with persistence', (tester) async {
+    final harness = await pumpScreen(
+      tester,
+      tefilla: groupedFixture,
+      preferences: {PreferenceKeys.showHiddenSectionStubs: false},
+    );
+
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+
+    final editButton = find.byKey(const ValueKey('section-drawer-edit'));
+    expect(find.descendant(of: editButton, matching: find.text('Edit')), findsOneWidget);
+    await tester.tap(editButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Edit sections'), findsOneWidget);
+    expect(find.descendant(of: editButton, matching: find.text('Done')), findsOneWidget);
+
+    final songsSwitch = find.byKey(const ValueKey('drawer-toggle-group_songs'));
+    final shemaSwitch = find.byKey(const ValueKey('drawer-toggle-group_shema'));
+    expect(songsSwitch, findsOneWidget);
+    expect(shemaSwitch, findsOneWidget);
+    expect(tester.widget<Switch>(songsSwitch).value, isTrue);
+    expect(tester.widget<Switch>(shemaSwitch).value, isTrue);
+
+    await tester.tap(songsSwitch);
+    await tester.pumpAndSettle();
+
+    expect(harness.container.read(preferencesProvider).hiddenSections, contains('group_songs'));
+    expect(songsSwitch, findsOneWidget);
+    expect(tester.widget<Switch>(songsSwitch).value, isFalse);
+
+    await tester.tap(editButton);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byType(SectionDrawer), matching: find.text('פסוקי דזמרה')), findsNothing);
+
+    Navigator.of(tester.element(find.byType(SectionDrawer))).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('אשרי'), findsNothing);
+    expect(find.text('טקסט אשרי'), findsNothing);
+    expect(find.text('הללויה'), findsNothing);
+    expect(find.text('טקסט הללויה'), findsNothing);
+    expect(find.byKey(const ValueKey('hidden-stub-group_songs')), findsNothing);
+    expect(find.text('שמע'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+    await tester.tap(editButton);
+    await tester.pumpAndSettle();
+    expect(songsSwitch, findsOneWidget);
+    expect(tester.widget<Switch>(songsSwitch).value, isFalse);
+
+    await tester.tap(songsSwitch);
+    await tester.pumpAndSettle();
+    expect(harness.container.read(preferencesProvider).hiddenSections, isEmpty);
+    expect(tester.widget<Switch>(songsSwitch).value, isTrue);
+
+    Navigator.of(tester.element(find.byType(SectionDrawer))).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('אשרי'), findsOneWidget);
+    expect(find.text('טקסט אשרי'), findsOneWidget);
+    expect(find.text('הללויה'), findsOneWidget);
+    expect(find.text('טקסט הללויה'), findsOneWidget);
+  });
+
+  testWidgets('hidden group stub expands inline and collapses back without changing preferences', (tester) async {
+    final harness = await pumpScreen(
+      tester,
+      tefilla: groupedFixture,
+      preferences: {
+        PreferenceKeys.showHiddenSectionStubs: true,
+        PreferenceKeys.hiddenSections: 'group_songs',
+      },
+    );
+
+    final stub = find.byKey(const ValueKey('hidden-stub-group_songs'));
+    final collapseBar = find.byKey(const ValueKey('collapse-hidden-group_songs'));
+    expect(stub, findsOneWidget);
+    expect(collapseBar, findsNothing);
+    expect(find.text('אשרי'), findsNothing);
+    expect(find.text('טקסט אשרי'), findsNothing);
+    expect(find.text('הללויה'), findsNothing);
+    expect(find.text('טקסט הללויה'), findsNothing);
+    expect(find.text('שמע'), findsOneWidget);
+
+    await tester.tap(stub);
+    await tester.pumpAndSettle();
+
+    expect(stub, findsNothing);
+    expect(collapseBar, findsOneWidget);
+    expect(find.text('אשרי'), findsOneWidget);
+    expect(find.text('טקסט אשרי'), findsOneWidget);
+    expect(find.text('הללויה'), findsOneWidget);
+    expect(find.text('טקסט הללויה'), findsOneWidget);
+    expect(harness.container.read(preferencesProvider).hiddenSections, contains('group_songs'));
+
+    await tester.tap(collapseBar);
+    await tester.pumpAndSettle();
+
+    expect(collapseBar, findsNothing);
+    expect(stub, findsOneWidget);
+    expect(find.text('אשרי'), findsNothing);
+    expect(find.text('טקסט אשרי'), findsNothing);
+    expect(find.text('הללויה'), findsNothing);
+    expect(find.text('טקסט הללויה'), findsNothing);
+  });
+
+  testWidgets('multi-section groups expand into a submenu in SectionDrawer and jump to sub-sections', (tester) async {
+    await pumpScreen(
+      tester,
+      tefilla: groupedFixture,
+      preferences: {PreferenceKeys.showTranslation: true},
+    );
+
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+
+    final drawer = find.byType(SectionDrawer);
+    expect(find.byKey(const ValueKey('section-expand-group_songs')), findsOneWidget);
+    expect(find.byKey(const ValueKey('section-expand-group_shema')), findsNothing);
+    expect(find.descendant(of: drawer, matching: find.text('אשרי')), findsNothing);
+    expect(find.descendant(of: drawer, matching: find.text('הללויה')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('section-expand-group_songs')));
+    await tester.pumpAndSettle();
+
+    expect(find.descendant(of: drawer, matching: find.text('אשרי')), findsOneWidget);
+    expect(find.descendant(of: drawer, matching: find.text('הללויה')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('section-sub-group_songs::הללויה')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SectionDrawer), findsNothing);
+    expect(find.text('טקסט הללויה'), findsOneWidget);
+  });
+
+  testWidgets('drawer Edit mode expands submenus to toggle individual sub-sections', (tester) async {
+    final harness = await pumpScreen(
+      tester,
+      tefilla: groupedFixture,
+      preferences: {PreferenceKeys.showHiddenSectionStubs: false},
+    );
+
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('section-drawer-edit')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('drawer-edit-expand-group_songs')));
+    await tester.pumpAndSettle();
+
+    final halleluyahSwitch = find.byKey(const ValueKey('drawer-toggle-group_songs::הללויה'));
+    final ashreiSwitch = find.byKey(const ValueKey('drawer-toggle-group_songs::אשרי'));
+    expect(halleluyahSwitch, findsOneWidget);
+    expect(ashreiSwitch, findsOneWidget);
+
+    await tester.tap(halleluyahSwitch);
+    await tester.pumpAndSettle();
+
+    expect(harness.container.read(preferencesProvider).hiddenSections, contains('group_songs::הללויה'));
+    expect(tester.widget<Switch>(halleluyahSwitch).value, isFalse);
+    expect(tester.widget<Switch>(ashreiSwitch).value, isTrue);
+
+    Navigator.of(tester.element(find.byType(SectionDrawer))).pop();
+    await tester.pumpAndSettle();
+
+    expect(find.text('טקסט אשרי'), findsOneWidget);
+    expect(find.text('טקסט הללויה'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('section-drawer-edit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('drawer-toggle-group_songs')));
+    await tester.pumpAndSettle();
+
+    expect(harness.container.read(preferencesProvider).hiddenSections, equals({'group_songs'}));
+
+    await tester.tap(find.byKey(const ValueKey('drawer-edit-expand-group_songs')));
+    await tester.pumpAndSettle();
+    await tester.tap(ashreiSwitch);
+    await tester.pumpAndSettle();
+
+    expect(harness.container.read(preferencesProvider).hiddenSections, equals({'group_songs::הללויה'}));
+  });
 }

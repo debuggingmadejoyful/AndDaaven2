@@ -1,4 +1,5 @@
 import 'package:davening/data/tefilla/nusach.dart';
+import 'package:davening/data/tefilla/optional_passages.dart';
 import 'package:davening/data/tefilla/tefilla.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/data/tefilla/tefilla_repository.dart';
@@ -217,5 +218,107 @@ void main() {
     expect(heading.heading, isTrue);
     expect(heading.instruction, isFalse);
     expect(heading.hidden, isFalse);
+  });
+
+  test('TefillaSection parses grouping fields, drawerHidden, and effective fallbacks', () {
+    final grouped = TefillaSection.fromJson({
+      'title': 'ברכות התורה',
+      'titleEn': 'Torah Blessings',
+      'group': 'shacharit_birkot_hashachar',
+      'groupTitle': 'ברכות השחר',
+      'groupTitleEn': 'Morning Blessings',
+      'drawerHidden': true,
+    });
+    expect(grouped.group, 'shacharit_birkot_hashachar');
+    expect(grouped.groupTitle, 'ברכות השחר');
+    expect(grouped.groupTitleEn, 'Morning Blessings');
+    expect(grouped.drawerHidden, isTrue);
+    expect(grouped.effectiveGroupId(TefillaType.shacharit), 'shacharit_birkot_hashachar');
+    expect(grouped.effectiveGroupTitle, 'ברכות השחר');
+    expect(grouped.effectiveGroupTitleEn, 'Morning Blessings');
+
+    final ungrouped = TefillaSection.fromJson({
+      'title': 'עלינו',
+      'titleEn': 'Aleinu',
+      'group': '',
+      'groupTitle': '',
+      'groupTitleEn': '',
+    });
+    expect(ungrouped.group, isNull);
+    expect(ungrouped.groupTitle, isNull);
+    expect(ungrouped.groupTitleEn, isNull);
+    expect(ungrouped.drawerHidden, isFalse);
+    expect(ungrouped.effectiveGroupId(TefillaType.mincha), 'mincha:עלינו');
+    expect(ungrouped.effectiveGroupTitle, 'עלינו');
+    expect(ungrouped.effectiveGroupTitleEn, 'Aleinu');
+  });
+
+  test('optionalPassagesForNusach filters by nusach and displayLabelForGroupId formats IDs', () {
+    final ashIds = optionalPassagesForNusach(Nusach.ashkenaz).map((p) => p.id).toList();
+    expect(ashIds, contains('maariv_bedtime_shema'));
+    expect(ashIds, isNot(contains('shacharit_petichat_eliyahu')));
+    expect(ashIds, isNot(contains('shacharit_prayer_before')));
+
+    final sefIds = optionalPassagesForNusach(Nusach.sefard).map((p) => p.id).toList();
+    expect(sefIds, containsAll(['shacharit_prayer_before', 'mincha_korbanot']));
+    expect(sefIds, isNot(contains('maariv_bedtime_shema')));
+    expect(sefIds, isNot(contains('shacharit_chana')));
+
+    final edotIds = optionalPassagesForNusach(Nusach.edotHamizrach).map((p) => p.id).toList();
+    expect(edotIds, containsAll(['shacharit_petichat_eliyahu', 'shacharit_chana', 'mincha_korbanot']));
+    expect(edotIds, isNot(contains('shacharit_shesh_zechirot')));
+
+    expect(displayLabelForGroupId('shacharit_akeidah'), 'Shacharit · Akeidah');
+    expect(displayLabelForGroupId('mincha_korbanot'), 'Mincha · Korbanot');
+    expect(displayLabelForGroupId('shacharit:פרשה'), 'פרשה');
+    expect(displayLabelForGroupId('custom_unmapped_id'), 'custom_unmapped_id');
+  });
+
+  test('bundled assets verify section groups and folded Half Kaddish drawerHidden across nusachim', () async {
+    final assetsRepo = TefillaRepository(bundle: DiskAssetBundle('assets'), basePath: 'texts');
+
+    for (final nusach in Nusach.values) {
+      final shacharit = await assetsRepo.load(TefillaType.shacharit, nusach);
+      final groupIds = shacharit.sections.map((s) => s.effectiveGroupId(TefillaType.shacharit)).toSet();
+      expect(
+        groupIds,
+        containsAll(['shacharit_akeidah', 'shacharit_korbanot', 'shacharit_amidah']),
+        reason: '$nusach shacharit missing expected groups',
+      );
+
+      final foldedHalfKaddish = shacharit.sections
+          .where((s) => s.title == 'חצי קדיש' && s.group == null)
+          .toList();
+      expect(foldedHalfKaddish, isNotEmpty, reason: '$nusach shacharit folded Half Kaddish');
+      expect(
+        foldedHalfKaddish.every((s) => s.drawerHidden),
+        isTrue,
+        reason: '$nusach shacharit folded Half Kaddish drawerHidden',
+      );
+    }
+
+    for (final nusach in [Nusach.sefard, Nusach.edotHamizrach]) {
+      final mincha = await assetsRepo.load(TefillaType.mincha, nusach);
+      final minchaGroups = mincha.sections.map((s) => s.effectiveGroupId(TefillaType.mincha)).toSet();
+      expect(
+        minchaGroups,
+        containsAll(['mincha_korbanot', 'mincha_ashrei']),
+        reason: '$nusach mincha should keep mincha_korbanot and mincha_ashrei separate',
+      );
+      final korbanotSections = mincha.sections.where((s) => s.group == 'mincha_korbanot').toList();
+      final ashreiSections = mincha.sections.where((s) => s.group == 'mincha_ashrei').toList();
+      expect(korbanotSections, isNotEmpty);
+      expect(ashreiSections, isNotEmpty);
+      expect(
+        korbanotSections.every((s) => !ashreiSections.contains(s)),
+        isTrue,
+      );
+    }
+
+    final sefMaariv = await assetsRepo.load(TefillaType.maariv, Nusach.sefard);
+    expect(
+      sefMaariv.sections.any((s) => s.effectiveGroupId(TefillaType.maariv) == 'maariv_aleinu'),
+      isTrue,
+    );
   });
 }

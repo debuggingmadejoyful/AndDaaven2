@@ -24,6 +24,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["appLabel"] = "Ner Tefilla"
     }
 
     signingConfigs {
@@ -39,6 +40,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            manifestPlaceholders["appLabel"] = "Ner Tefilla Debug"
+        }
         release {
             val hasUploadKeystore = !project.findProperty("NERTEFILLA_UPLOAD_STORE_FILE")?.toString().isNullOrBlank()
             signingConfig = if (hasUploadKeystore) {
@@ -58,4 +63,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+tasks.matching { it.name.endsWith("DebugGoogleServices") }.configureEach {
+    enabled = false
 }

@@ -52,16 +52,27 @@ class TefillaSection {
     this.titleEn,
     this.condition,
     this.compass = false,
+    this.group,
+    this.groupTitle,
+    this.groupTitleEn,
+    this.drawerHidden = false,
     this.paragraphs = const [],
   });
 
   factory TefillaSection.fromJson(Map<String, dynamic> json) {
     final paragraphs = json['paragraphs'] as List<dynamic>? ?? const [];
+    final group = json['group'] as String?;
+    final groupTitle = json['groupTitle'] as String?;
+    final groupTitleEn = json['groupTitleEn'] as String?;
     return TefillaSection(
       title: json['title'] as String? ?? '',
       titleEn: json['titleEn'] as String?,
       condition: TefillaCondition.fromKey(json['condition'] as String?),
       compass: json['compass'] as bool? ?? false,
+      group: group == null || group.isEmpty ? null : group,
+      groupTitle: groupTitle == null || groupTitle.isEmpty ? null : groupTitle,
+      groupTitleEn: groupTitleEn == null || groupTitleEn.isEmpty ? null : groupTitleEn,
+      drawerHidden: json['drawerHidden'] as bool? ?? false,
       paragraphs: [
         for (final paragraph in paragraphs)
           TefillaParagraph.fromJson(paragraph as Map<String, dynamic>),
@@ -73,7 +84,17 @@ class TefillaSection {
   final String? titleEn;
   final TefillaCondition? condition;
   final bool compass;
+  final String? group;
+  final String? groupTitle;
+  final String? groupTitleEn;
+  final bool drawerHidden;
   final List<TefillaParagraph> paragraphs;
+
+  String effectiveGroupId(TefillaType type) => group ?? '${type.key.toLowerCase()}:$title';
+
+  String get effectiveGroupTitle => groupTitle ?? title;
+
+  String? get effectiveGroupTitleEn => groupTitleEn ?? titleEn;
 
   TefillaCondition? effectiveCondition(TefillaParagraph paragraph) =>
       paragraph.condition ?? condition;

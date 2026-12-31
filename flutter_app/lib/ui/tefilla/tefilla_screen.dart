@@ -18,6 +18,7 @@ import '../components/app_drawer.dart';
 import '../components/book_glyph.dart';
 import '../components/hebrew_text.dart';
 import '../navigation.dart';
+import '../preferences/optional_passages_screen.dart';
 import 'pinch_zoom.dart';
 import 'section_drawer.dart';
 import 'tefilla_list_model.dart';
@@ -53,12 +54,14 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
   final Map<int, BuildContext> _registry = {};
   final Set<int> _revealed = {};
   final Set<TefillaParagraph> _expandedInstructions = Set<TefillaParagraph>.identity();
+  final Set<String> _expandedHiddenGroups = {};
 
   TefillaListModel? _model;
   Object? _layoutSignature;
   int? _menuTarget;
   _Anchor? _lastObservedAnchor;
   int? _currentSectionIndex;
+  String? _currentSubSectionId;
   TefillaType? _restoredForType;
   double _pinchStartSize = AppPreferences.defaultTextSize;
   _Anchor? _pinchAnchor;
@@ -123,9 +126,11 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
       }
       _revealed.clear();
       _expandedInstructions.clear();
+      _expandedHiddenGroups.clear();
       _layoutSignature = null;
       _lastObservedAnchor = null;
       _currentSectionIndex = null;
+      _currentSubSectionId = null;
       _restoredForType = null;
       if (ref.read(tefillaScrollMemoryProvider.notifier).positionFor(widget.type) == null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -209,14 +214,34 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
     return current;
   }
 
+  String? _subSectionIdForOrder(TefillaListModel model, int? sectionIndex, int order) {
+    if (sectionIndex == null || sectionIndex < 0 || sectionIndex >= model.sections.length) return null;
+    final children = model.sections[sectionIndex].children;
+    if (children.isEmpty) return null;
+    String? current;
+    for (final child in children) {
+      final childOrder = model.items[child.itemIndex].order;
+      if (childOrder <= order) {
+        current = child.groupId;
+      } else {
+        break;
+      }
+    }
+    return current;
+  }
+
   void _updateCurrentSection() {
     final model = _model;
     if (model == null || model.sections.isEmpty) return;
     final anchor = _captureAnchor();
     final order = anchor?.order ?? _lastObservedAnchor?.order ?? model.items.first.order;
     final next = _sectionIndexForOrder(model, order);
-    if (next != _currentSectionIndex) {
-      setState(() => _currentSectionIndex = next);
+    final nextSub = _subSectionIdForOrder(model, next, order);
+    if (next != _currentSectionIndex || nextSub != _currentSubSectionId) {
+      setState(() {
+        _currentSectionIndex = next;
+        _currentSubSectionId = nextSub;
+      });
     }
   }
 
@@ -312,6 +337,12 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
     });
   }
 
+  void _toggleExpandedHiddenGroup(String groupId) {
+    setState(() {
+      if (!_expandedHiddenGroups.remove(groupId)) _expandedHiddenGroups.add(groupId);
+    });
+  }
+
   void _jumpToSection(SectionEntry entry) {
     _scaffoldKey.currentState?.closeEndDrawer();
     if (!_listController.isAttached || !_scrollController.hasClients) return;
@@ -321,12 +352,23 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
       final order = model.items[entry.itemIndex].order;
       _lastObservedAnchor = _Anchor(order, 0);
       ref.read(tefillaScrollMemoryProvider.notifier).save(widget.type, order, top: 0);
-      final sectionIndex = model.sections.indexOf(entry);
-      if (sectionIndex >= 0 && sectionIndex != _currentSectionIndex) {
-        setState(() => _currentSectionIndex = sectionIndex);
+      final sectionIndex = _sectionIndexForOrder(model, order);
+      final subSectionId = _subSectionIdForOrder(model, sectionIndex, order);
+      if (sectionIndex != _currentSectionIndex || subSectionId != _currentSubSectionId) {
+        setState(() {
+          _currentSectionIndex = sectionIndex;
+          _currentSubSectionId = subSectionId;
+        });
       }
       _restoreAnchor(_Anchor(order, 0), attempts: 3);
     }
+  }
+
+  void _openOptionalPassages() {
+    _scaffoldKey.currentState?.closeEndDrawer();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const OptionalPassagesScreen()),
+    );
   }
 
   void _showLiturgyInfo() {
@@ -341,14 +383,30 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
     );
   }
 
-  TefillaListModel _modelFor(VisibleTefilla visible, bool showInstructions) {
+  TefillaListModel _modelFor(VisibleTefilla visible, AppPreferences preferences) {
     final current = _model;
-    if (current != null && current.isFor(visible, showInstructions)) return current;
+    if (current != null &&
+        current.isFor(
+          visible,
+          preferences.showInstructions,
+          hiddenGroups: preferences.hiddenSections,
+          showHiddenStubs: preferences.showHiddenSectionStubs,
+          expandedHiddenGroups: _expandedHiddenGroups,
+        )) {
+      return current;
+    }
     if (current != null && !identical(current.visible.tefilla, visible.tefilla)) {
       _revealed.clear();
       _expandedInstructions.clear();
+      _expandedHiddenGroups.clear();
     }
-    return _model = TefillaListModel.build(visible, showInstructions: showInstructions);
+    return _model = TefillaListModel.build(
+      visible,
+      showInstructions: preferences.showInstructions,
+      hiddenGroups: preferences.hiddenSections,
+      showHiddenStubs: preferences.showHiddenSectionStubs,
+      expandedHiddenGroups: _expandedHiddenGroups,
+    );
   }
 
   @override
@@ -362,7 +420,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
     final preferences = ref.watch(preferencesProvider);
     final async = ref.watch(visibleTefillaProvider(widget.type));
     final visible = async.value;
-    final model = visible == null ? null : _modelFor(visible, preferences.showInstructions);
+    final model = visible == null ? null : _modelFor(visible, preferences);
 
     if (model != null) {
       if (_restoredForType != widget.type) {
@@ -416,7 +474,29 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
                 hebrewFont: preferences.hebrewFont,
                 showTranslation: preferences.showTranslation,
                 currentSectionIndex: _currentSectionIndex,
+                currentSubSectionId: _currentSubSectionId,
                 onSelected: _jumpToSection,
+                groups: model.groups,
+                onToggleGroupHidden: (groupId, hidden) {
+                  if (!hidden) {
+                    _expandedHiddenGroups.remove(groupId);
+                    _expandedHiddenGroups.removeWhere((id) => id.startsWith('$groupId::'));
+                  }
+                  ref.read(preferencesProvider.notifier).setSectionHidden(groupId, hidden);
+                },
+                onToggleSubSectionHidden: (parent, child, hidden) {
+                  if (!hidden) {
+                    _expandedHiddenGroups.remove(parent.groupId);
+                    _expandedHiddenGroups.remove(child.groupId);
+                  }
+                  ref.read(preferencesProvider.notifier).setSubSectionHidden(
+                        parentGroupId: parent.groupId,
+                        subSectionId: child.groupId,
+                        allSubSectionIds: [for (final item in parent.children) item.groupId],
+                        hidden: hidden,
+                      );
+                },
+                onOpenOptionalPassages: _openOptionalPassages,
               ),
         onEndDrawerChanged: (isOpen) {
           if (isOpen) _updateCurrentSection();
@@ -435,6 +515,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
               onToggleInstructions: () =>
                   ref.read(preferencesProvider.notifier).setShowInstructions(!preferences.showInstructions),
               onShowLiturgyInfo: _showLiturgyInfo,
+              onOpenOptionalPassages: _openOptionalPassages,
             ),
             IconButton(
               tooltip: 'Open sections list',
@@ -522,12 +603,14 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
 
   Widget _buildItem(TefillaListItem item, AppPreferences preferences) {
     final child = switch (item) {
-      SectionHeaderItem(:final section) => _sized(
+      SectionHeaderItem(:final section, :final collapsibleGroupId) => _sized(
           (size) => TefillaSectionHeader(
             section: section,
             textSize: size,
             hebrewFont: preferences.hebrewFont,
             showCompass: preferences.showAmidahCompass,
+            collapseKey: collapsibleGroupId == null ? null : ValueKey('collapse-hidden-$collapsibleGroupId'),
+            onCollapse: collapsibleGroupId == null ? null : () => _toggleExpandedHiddenGroup(collapsibleGroupId),
           ),
         ),
       OrphanInstructionsItem(:final paragraphs) => _sized(
@@ -544,6 +627,30 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
         ),
       ParagraphItem(:final paragraph) => _buildParagraph(item.order, paragraph, preferences),
       FooterItem(:final text) => TefillaSourceFooter(text: text),
+      HiddenGroupStubItem(:final groupId, :final title, :final titleEn) => _sized(
+          (size) => HiddenGroupStubBar(
+            key: ValueKey('hidden-stub-$groupId'),
+            groupId: groupId,
+            title: title,
+            titleEn: titleEn,
+            textSize: size,
+            hebrewFont: preferences.hebrewFont,
+            showTranslation: preferences.showTranslation,
+            onExpand: () => _toggleExpandedHiddenGroup(groupId),
+          ),
+        ),
+      ExpandedHiddenBannerItem(:final groupId, :final title, :final titleEn) => _sized(
+          (size) => ExpandedHiddenGroupBar(
+            key: ValueKey('collapse-hidden-$groupId'),
+            groupId: groupId,
+            title: title,
+            titleEn: titleEn,
+            textSize: size,
+            hebrewFont: preferences.hebrewFont,
+            showTranslation: preferences.showTranslation,
+            onCollapse: () => _toggleExpandedHiddenGroup(groupId),
+          ),
+        ),
     };
     return _RegisteredItem(
       key: ValueKey<int>(item.order),
@@ -645,6 +752,7 @@ class _OverflowMenu extends StatelessWidget {
     required this.onToggleTranslation,
     required this.onToggleInstructions,
     required this.onShowLiturgyInfo,
+    required this.onOpenOptionalPassages,
   });
 
   final bool hasTranslation;
@@ -654,6 +762,7 @@ class _OverflowMenu extends StatelessWidget {
   final VoidCallback onToggleTranslation;
   final VoidCallback onToggleInstructions;
   final VoidCallback onShowLiturgyInfo;
+  final VoidCallback onOpenOptionalPassages;
 
   @override
   Widget build(BuildContext context) => MenuAnchor(
@@ -670,6 +779,11 @@ class _OverflowMenu extends StatelessWidget {
           MenuItemButton(
             onPressed: onShowLiturgyInfo,
             child: Text(todaysPrayerLabel),
+          ),
+          MenuItemButton(
+            key: const ValueKey('menu-optional-passages'),
+            onPressed: onOpenOptionalPassages,
+            child: const Text('Hide / show sections'),
           ),
         ],
         builder: (context, controller, _) => IconButton(
