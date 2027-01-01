@@ -1454,12 +1454,12 @@ void main() {
     expect(tester.widget<Text>(subtitle).data, 'שמע');
   });
 
-  testWidgets('fast-scroll thumb scrubs through long tefilla and shows floating section bubble', (tester) async {
+  testWidgets('fast-scroll thumb stays hidden during normal reading scroll and appears on fast fling', (tester) async {
     final longTefilla = Tefilla(
       type: TefillaType.shacharit,
       nusach: Nusach.ashkenaz,
       sections: [
-        for (var i = 0; i < 12; i++)
+        for (var i = 0; i < 16; i++)
           TefillaSection(
             title: 'קטע $i',
             group: 'group_$i',
@@ -1474,22 +1474,40 @@ void main() {
 
     await pumpScreen(tester, tefilla: longTefilla);
 
-    final track = find.byKey(const ValueKey('fast-scroll-track'));
-    expect(track, findsOneWidget);
+    final thumbOpacity = find.byKey(const ValueKey('fast-scroll-thumb-opacity'));
+    final bubbleOpacity = find.byKey(const ValueKey('fast-scroll-bubble-opacity'));
+    expect(tester.widget<AnimatedOpacity>(thumbOpacity).opacity, 0);
+    expect(tester.widget<AnimatedOpacity>(bubbleOpacity).opacity, 0);
 
+    await tester.timedDrag(
+      find.byType(SuperListView),
+      const Offset(0, -180),
+      const Duration(milliseconds: 600),
+    );
+    await tester.pump();
+    expect(tester.widget<AnimatedOpacity>(thumbOpacity).opacity, 0);
+    expect(tester.widget<AnimatedOpacity>(bubbleOpacity).opacity, 0);
+
+    await tester.fling(find.byType(SuperListView), const Offset(0, -1400), 4000);
+    await tester.pump(const Duration(milliseconds: 120));
+    expect(tester.widget<AnimatedOpacity>(thumbOpacity).opacity, 1);
+    expect(tester.widget<AnimatedOpacity>(bubbleOpacity).opacity, 1);
+
+    final track = find.byKey(const ValueKey('fast-scroll-track'));
     final trackRect = tester.getRect(track);
     final gesture = await tester.startGesture(Offset(trackRect.center.dx, trackRect.top + 30));
     await tester.pump();
     await gesture.moveTo(Offset(trackRect.center.dx, trackRect.bottom - 30));
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(milliseconds: 100));
 
-    final bubble = find.byKey(const ValueKey('fast-scroll-bubble'));
-    expect(bubble, findsOneWidget);
+    expect(find.byKey(const ValueKey('fast-scroll-bubble')), findsOneWidget);
     final subtitleText = tester.widget<Text>(find.byKey(const ValueKey('tefilla-current-section'))).data!;
     expect(subtitleText, isNot('חלק 0 · קטע 0'));
 
     await gesture.up();
     await tester.pump(const Duration(milliseconds: 1400));
     await tester.pumpAndSettle();
+    expect(tester.widget<AnimatedOpacity>(thumbOpacity).opacity, 0);
+    expect(tester.widget<AnimatedOpacity>(bubbleOpacity).opacity, 0);
   });
 }

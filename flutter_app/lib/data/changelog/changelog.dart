@@ -14,7 +14,7 @@ class ChangelogRelease {
 
 const List<ChangelogRelease> changelogReleases = [
   ChangelogRelease(
-    buildNumber: 13,
+    buildNumber: 14,
     version: '1.0.7',
     changes: [
       'Replaced the side navigation drawer with a bottom navigation bar (Siddur, Zmanim, Compass, Settings) and added Other prayers directly on Home',
