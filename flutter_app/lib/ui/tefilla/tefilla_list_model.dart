@@ -11,10 +11,18 @@ sealed class TefillaListItem {
 }
 
 class SectionHeaderItem extends TefillaListItem {
-  const SectionHeaderItem(super.order, this.section, {this.collapsibleGroupId});
+  const SectionHeaderItem(
+    super.order,
+    this.section, {
+    this.collapsibleGroupId,
+    this.isGroupStart = false,
+    this.groupBannerTitle,
+  });
 
   final VisibleSection section;
   final String? collapsibleGroupId;
+  final bool isGroupStart;
+  final String? groupBannerTitle;
 }
 
 class OrphanInstructionsItem extends TefillaListItem {
@@ -214,6 +222,7 @@ class TefillaListModel {
         } else if (!isGroupHidden && isSubExpanded) {
           headerCollapsibleId = subId;
         }
+        final isFirstInGroup = acc.visibleChildren.isEmpty;
         acc.firstItemIndex ??= sectionFirstIndex;
         acc.visibleChildren.add(
           SectionEntry(section.title, sectionFirstIndex, titleEn: section.titleEn, groupId: subId),
@@ -227,7 +236,17 @@ class TefillaListModel {
             hidden: isSubHidden,
           ),
         );
-        items.add(SectionHeaderItem(base, section, collapsibleGroupId: headerCollapsibleId));
+        items.add(
+          SectionHeaderItem(
+            base,
+            section,
+            collapsibleGroupId: headerCollapsibleId,
+            isGroupStart: isFirstInGroup,
+            groupBannerTitle: isFirstInGroup && groupTitle != section.title && !(isGroupHidden && isGroupExpanded)
+                ? groupTitle
+                : null,
+          ),
+        );
       } else {
         items.add(SectionHeaderItem(base, section));
       }

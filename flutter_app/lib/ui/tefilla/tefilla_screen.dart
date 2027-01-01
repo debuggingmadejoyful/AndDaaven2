@@ -14,11 +14,11 @@ import '../../data/preferences/preferences_repository.dart';
 import '../../data/providers.dart';
 import '../../data/tefilla/tefilla.dart';
 import '../../data/tefilla/tefilla_type.dart';
-import '../components/app_drawer.dart';
-import '../components/book_glyph.dart';
 import '../components/hebrew_text.dart';
 import '../navigation.dart';
 import '../preferences/optional_passages_screen.dart';
+import '../theme/hebrew_typeface.dart';
+import 'fast_scroller.dart';
 import 'pinch_zoom.dart';
 import 'section_drawer.dart';
 import 'tefilla_list_model.dart';
@@ -49,6 +49,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final MenuController _paragraphMenu = MenuController();
   final ValueNotifier<bool> _pinching = ValueNotifier(false);
+  final ValueNotifier<ScrollSectionLabel?> _currentSectionLabel = ValueNotifier(null);
   late final ValueNotifier<double> _textSize;
   late final PinchLockScrollPhysics _physics = PinchLockScrollPhysics(locked: _pinching);
   final Map<int, BuildContext> _registry = {};
@@ -67,6 +68,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
   _Anchor? _pinchAnchor;
   double _pinchScale = 1;
   bool _pinchCorrectionPending = false;
+  bool _postFrameAnchorPending = false;
   DateTime _pinchEndedAt = DateTime.fromMillisecondsSinceEpoch(0);
 
   @override
@@ -158,6 +160,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
     _scrollController.dispose();
     _listController.dispose();
     _pinching.dispose();
+    _currentSectionLabel.dispose();
     _textSize.dispose();
     super.dispose();
   }
@@ -214,15 +217,15 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
     return current;
   }
 
-  String? _subSectionIdForOrder(TefillaListModel model, int? sectionIndex, int order) {
+  SectionEntry? _subSectionForOrder(TefillaListModel model, int? sectionIndex, int order) {
     if (sectionIndex == null || sectionIndex < 0 || sectionIndex >= model.sections.length) return null;
     final children = model.sections[sectionIndex].children;
     if (children.isEmpty) return null;
-    String? current;
+    SectionEntry? current;
     for (final child in children) {
       final childOrder = model.items[child.itemIndex].order;
       if (childOrder <= order) {
-        current = child.groupId;
+        current = child;
       } else {
         break;
       }
@@ -230,11 +233,83 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
     return current;
   }
 
+  String? _subSectionIdForOrder(TefillaListModel model, int? sectionIndex, int order) =>
+      _subSectionForOrder(model, sectionIndex, order)?.groupId;
+
+  ScrollSectionLabel? _sectionLabelForOrder(TefillaListModel model, int order) {
+    final index = _sectionIndexForOrder(model, order);
+    if (index == null || index < 0 || index >= model.sections.length) return null;
+    final group = model.sections[index];
+    final sub = _subSectionForOrder(model, index, order);
+    return ScrollSectionLabel(
+      groupTitle: group.title,
+      subTitle: sub != null && sub.title != group.title ? sub.title : null,
+    );
+  }
+
+  void _syncLiveSectionLabel(TefillaListModel model, int order) {
+    final next = _sectionLabelForOrder(model, order);
+    if (next != _currentSectionLabel.value) {
+      _currentSectionLabel.value = next;
+    }
+  }
+
+  void _onScrubFraction(double fraction) {
+    final model = _model;
+    if (model == null || model.items.isEmpty || !_listController.isAttached || !_scrollController.hasClients) return;
+    final targetIndex = (fraction * (model.items.length - 1)).round().clamp(0, model.items.length - 1);
+    final order = model.items[targetIndex].order;
+    _listController.jumpToItem(index: targetIndex, scrollController: _scrollController, alignment: 0);
+    _lastObservedAnchor = _Anchor(order, 0);
+    _syncLiveSectionLabel(model, order);
+  }
+
+  void _handleScrollNotification(ScrollNotification notification, TefillaListModel model) {
+    if (notification is! ScrollUpdateNotification && notification is! ScrollEndNotification) return;
+    final saveOnEnd = notification is ScrollEndNotification;
+    void captureAndUpdate() {
+      if (!mounted) return;
+      final anchor = _captureAnchor();
+      if (anchor == null) return;
+      _lastObservedAnchor = anchor;
+      _syncLiveSectionLabel(model, anchor.order);
+      if (saveOnEnd) {
+        ref.read(tefillaScrollMemoryProvider.notifier).save(widget.type, anchor.order, top: anchor.top);
+      }
+    }
+
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      if (_postFrameAnchorPending && !saveOnEnd) return;
+      _postFrameAnchorPending = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _postFrameAnchorPending = false;
+        captureAndUpdate();
+      });
+      return;
+    }
+    captureAndUpdate();
+  }
+  void _onScrubEnd() {
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _onScrubEnd();
+      });
+      return;
+    }
+    final anchor = _captureAnchor() ?? _lastObservedAnchor;
+    if (anchor == null) return;
+    _lastObservedAnchor = anchor;
+    ref.read(tefillaScrollMemoryProvider.notifier).save(widget.type, anchor.order, top: anchor.top);
+    final model = _model;
+    if (model != null) _syncLiveSectionLabel(model, anchor.order);
+  }
+
   void _updateCurrentSection() {
     final model = _model;
     if (model == null || model.sections.isEmpty) return;
     final anchor = _captureAnchor();
     final order = anchor?.order ?? _lastObservedAnchor?.order ?? model.items.first.order;
+    _syncLiveSectionLabel(model, order);
     final next = _sectionIndexForOrder(model, order);
     final nextSub = _subSectionIdForOrder(model, next, order);
     if (next != _currentSectionIndex || nextSub != _currentSubSectionId) {
@@ -354,6 +429,7 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
       ref.read(tefillaScrollMemoryProvider.notifier).save(widget.type, order, top: 0);
       final sectionIndex = _sectionIndexForOrder(model, order);
       final subSectionId = _subSectionIdForOrder(model, sectionIndex, order);
+      _syncLiveSectionLabel(model, order);
       if (sectionIndex != _currentSectionIndex || subSectionId != _currentSubSectionId) {
         setState(() {
           _currentSectionIndex = sectionIndex;
@@ -431,6 +507,13 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
           _lastObservedAnchor = anchor;
           _restoreAnchor(anchor, attempts: 6);
         }
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          final currentModel = _model;
+          if (currentModel == null || currentModel.items.isEmpty) return;
+          final order = _captureAnchor()?.order ?? _lastObservedAnchor?.order ?? currentModel.items.first.order;
+          _syncLiveSectionLabel(currentModel, order);
+        });
       }
       final signature = (
         model,
@@ -466,7 +549,6 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
       },
       child: Scaffold(
         key: _scaffoldKey,
-        drawer: const AppDrawer(),
         endDrawer: model == null
             ? null
             : SectionDrawer(
@@ -502,9 +584,44 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
           if (isOpen) _updateCurrentSection();
         },
         appBar: AppBar(
-          leading: const DrawerMenuButton(),
-          title: Text(widget.type.englishName),
+          title: ValueListenableBuilder<ScrollSectionLabel?>(
+            valueListenable: _currentSectionLabel,
+            builder: (context, label, _) {
+              if (label == null) return Text(widget.type.englishName);
+              final theme = Theme.of(context);
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(widget.type.englishName),
+                  Text(
+                    label.combined,
+                    key: const ValueKey('tefilla-current-section'),
+                    textDirection: TextDirection.rtl,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: preferences.hebrewFont.labelStyle(
+                      theme.textTheme.bodySmall!.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        letterSpacing: 0,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
           actions: [
+            IconButton(
+              key: const ValueKey('tefilla-sections-button'),
+              tooltip: 'Open sections list',
+              icon: const Icon(Icons.toc),
+              onPressed: model == null
+                  ? null
+                  : () {
+                      _updateCurrentSection();
+                      _scaffoldKey.currentState?.openEndDrawer();
+                    },
+            ),
             _OverflowMenu(
               hasTranslation: visible?.hasTranslation ?? false,
               showTranslation: preferences.showTranslation,
@@ -516,16 +633,6 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
                   ref.read(preferencesProvider.notifier).setShowInstructions(!preferences.showInstructions),
               onShowLiturgyInfo: _showLiturgyInfo,
               onOpenOptionalPassages: _openOptionalPassages,
-            ),
-            IconButton(
-              tooltip: 'Open sections list',
-              icon: const Icon(Icons.format_list_bulleted),
-              onPressed: model == null
-                  ? null
-                  : () {
-                      _updateCurrentSection();
-                      _scaffoldKey.currentState?.openEndDrawer();
-                    },
             ),
           ],
         ),
@@ -557,38 +664,26 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
         onEnd: _onPinchEnd,
         child: SizedBox.expand(
           key: _viewportKey,
-          child: NotificationListener<ScrollNotification>(
-            onNotification: (notification) {
-              if (notification is ScrollUpdateNotification || notification is ScrollEndNotification) {
-                final anchor = _captureAnchor();
-                if (anchor != null) {
-                  _lastObservedAnchor = anchor;
-                  if (notification is ScrollEndNotification) {
-                    final type = widget.type;
-                    final order = anchor.order;
-                    final top = anchor.top;
-                    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (mounted) {
-                          ref.read(tefillaScrollMemoryProvider.notifier).save(type, order, top: top);
-                        }
-                      });
-                    } else {
-                      ref.read(tefillaScrollMemoryProvider.notifier).save(type, order, top: top);
-                    }
-                  }
-                }
-              }
-              return false;
-            },
-            child: SuperListView.builder(
-              controller: _scrollController,
-              listController: _listController,
-              physics: _physics,
-              padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 24),
-              itemCount: model.items.length,
-              findChildIndexCallback: (key) => key is ValueKey<int> ? model.indexOfOrder(key.value) : null,
-              itemBuilder: (context, index) => _buildItem(model.items[index], preferences),
+          child: TefillaFastScroller(
+            scrollController: _scrollController,
+            sectionLabel: _currentSectionLabel,
+            hebrewFont: preferences.hebrewFont,
+            onScrubFraction: _onScrubFraction,
+            onScrubEnd: _onScrubEnd,
+            child: NotificationListener<ScrollNotification>(
+              onNotification: (notification) {
+                _handleScrollNotification(notification, model);
+                return false;
+              },
+              child: SuperListView.builder(
+                controller: _scrollController,
+                listController: _listController,
+                physics: _physics,
+                padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 24),
+                itemCount: model.items.length,
+                findChildIndexCallback: (key) => key is ValueKey<int> ? model.indexOfOrder(key.value) : null,
+                itemBuilder: (context, index) => _buildItem(model.items[index], preferences),
+              ),
             ),
           ),
         ),
@@ -603,12 +698,14 @@ class _TefillaScreenState extends ConsumerState<TefillaScreen> with WidgetsBindi
 
   Widget _buildItem(TefillaListItem item, AppPreferences preferences) {
     final child = switch (item) {
-      SectionHeaderItem(:final section, :final collapsibleGroupId) => _sized(
+      SectionHeaderItem(:final section, :final collapsibleGroupId, :final isGroupStart, :final groupBannerTitle) => _sized(
           (size) => TefillaSectionHeader(
             section: section,
             textSize: size,
             hebrewFont: preferences.hebrewFont,
             showCompass: preferences.showAmidahCompass,
+            isGroupStart: isGroupStart,
+            groupBannerTitle: groupBannerTitle,
             collapseKey: collapsibleGroupId == null ? null : ValueKey('collapse-hidden-$collapsibleGroupId'),
             onCollapse: collapsibleGroupId == null ? null : () => _toggleExpandedHiddenGroup(collapsibleGroupId),
           ),

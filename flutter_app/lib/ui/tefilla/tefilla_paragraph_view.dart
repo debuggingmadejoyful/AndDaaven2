@@ -419,6 +419,8 @@ class TefillaSectionHeader extends StatelessWidget {
     required this.textSize,
     required this.hebrewFont,
     this.showCompass = true,
+    this.isGroupStart = false,
+    this.groupBannerTitle,
     this.collapseKey,
     this.onCollapse,
   });
@@ -427,6 +429,8 @@ class TefillaSectionHeader extends StatelessWidget {
   final double textSize;
   final HebrewFont hebrewFont;
   final bool showCompass;
+  final bool isGroupStart;
+  final String? groupBannerTitle;
   final Key? collapseKey;
   final VoidCallback? onCollapse;
 
@@ -434,41 +438,93 @@ class TefillaSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final iconSize = (textSize * 1.15).clamp(18.0, 28.0);
-    final headerContent = Container(
-      padding: const EdgeInsets.only(bottom: 6),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: scheme.outlineVariant, width: 1)),
-      ),
-      child: Row(
-        textDirection: TextDirection.rtl,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Text(
-              section.title,
-              textAlign: TextAlign.start,
-              textDirection: TextDirection.rtl,
-              style: hebrewFont.applyTo(_plainStyle(context, textSize)),
+    final banner = groupBannerTitle;
+    final Widget headerContent;
+    if (isGroupStart) {
+      headerContent = Container(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        decoration: BoxDecoration(
+          color: scheme.primaryContainer.withValues(alpha: 0.42),
+          borderRadius: BorderRadius.circular(10),
+          border: Border(right: BorderSide(color: scheme.primary, width: 3.5)),
+        ),
+        child: Row(
+          textDirection: TextDirection.rtl,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (banner != null && banner.isNotEmpty)
+                    Text(
+                      banner,
+                      textAlign: TextAlign.start,
+                      textDirection: TextDirection.rtl,
+                      style: hebrewFont
+                          .applyTo(_plainStyle(context, textSize * 1.06, color: scheme.primary))
+                          .copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  Text(
+                    section.title,
+                    textAlign: TextAlign.start,
+                    textDirection: TextDirection.rtl,
+                    style: banner != null && banner.isNotEmpty
+                        ? hebrewFont.applyTo(_plainStyle(context, textSize * 0.88, color: scheme.onSurfaceVariant))
+                        : hebrewFont
+                            .applyTo(_plainStyle(context, textSize * 1.06, color: scheme.primary))
+                            .copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
             ),
-          ),
-          if (onCollapse != null) ...[
-            const SizedBox(width: 8),
-            Icon(Icons.expand_more, size: iconSize, color: scheme.primary),
+            if (onCollapse != null) ...[
+              const SizedBox(width: 8),
+              Icon(Icons.expand_more, size: iconSize, color: scheme.primary),
+            ],
           ],
-        ],
-      ),
-    );
+        ),
+      );
+    } else {
+      headerContent = Container(
+        padding: const EdgeInsets.only(bottom: 6),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: scheme.primary.withValues(alpha: 0.35), width: 1.5)),
+        ),
+        child: Row(
+          textDirection: TextDirection.rtl,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Text(
+                section.title,
+                textAlign: TextAlign.start,
+                textDirection: TextDirection.rtl,
+                style: hebrewFont
+                    .applyTo(_plainStyle(context, textSize, color: scheme.primary))
+                    .copyWith(fontWeight: FontWeight.w600),
+              ),
+            ),
+            if (onCollapse != null) ...[
+              const SizedBox(width: 8),
+              Icon(Icons.expand_more, size: iconSize, color: scheme.primary),
+            ],
+          ],
+        ),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          padding: EdgeInsets.fromLTRB(16, isGroupStart ? 20 : 16, 16, 8),
           child: onCollapse == null
               ? headerContent
               : InkWell(
                   key: collapseKey,
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(isGroupStart ? 10 : 4),
                   onTap: onCollapse,
                   child: headerContent,
                 ),

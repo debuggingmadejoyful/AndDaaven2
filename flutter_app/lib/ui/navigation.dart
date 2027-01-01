@@ -52,6 +52,13 @@ void _setActiveTefilla(BuildContext context, TefillaType? type) {
   unawaited(container.read(preferencesRepositoryProvider).setActiveTefilla(type, now));
 }
 
+Route<void> _tabRoute(String name, Widget screen) => PageRouteBuilder<void>(
+      settings: RouteSettings(name: name),
+      transitionDuration: Duration.zero,
+      reverseTransitionDuration: Duration.zero,
+      pageBuilder: (_, _, _) => screen,
+    );
+
 void _replaceAboveHome(BuildContext context, Route<void> route) {
   Navigator.of(context).pushAndRemoveUntil(route, (existing) => existing.isFirst);
 }
@@ -78,25 +85,13 @@ void openTefilla(BuildContext context, TefillaType type) {
 void openZmanim(BuildContext context) {
   _logScreenView(context, 'zmanim');
   _setActiveTefilla(context, null);
-  _replaceAboveHome(
-    context,
-    MaterialPageRoute<void>(
-      settings: const RouteSettings(name: Destinations.zmanim),
-      builder: (_) => const ZmanimScreen(),
-    ),
-  );
+  _replaceAboveHome(context, _tabRoute(Destinations.zmanim, const ZmanimScreen()));
 }
 
 void openCompass(BuildContext context) {
   _logScreenView(context, 'compass');
   _setActiveTefilla(context, null);
-  _replaceAboveHome(
-    context,
-    MaterialPageRoute<void>(
-      settings: const RouteSettings(name: Destinations.compass),
-      builder: (_) => const CompassScreen(),
-    ),
-  );
+  _replaceAboveHome(context, _tabRoute(Destinations.compass, const CompassScreen()));
 }
 
 void pushCompass(BuildContext context) {
@@ -112,11 +107,5 @@ void pushCompass(BuildContext context) {
 void openPreferences(BuildContext context) {
   _logScreenView(context, 'preferences');
   _setActiveTefilla(context, null);
-  _replaceAboveHome(
-    context,
-    MaterialPageRoute<void>(
-      settings: const RouteSettings(name: Destinations.preferences),
-      builder: (_) => const PreferencesScreen(),
-    ),
-  );
+  _replaceAboveHome(context, _tabRoute(Destinations.preferences, const PreferencesScreen()));
 }

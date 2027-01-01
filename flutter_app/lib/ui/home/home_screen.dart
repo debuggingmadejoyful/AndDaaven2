@@ -7,7 +7,7 @@ import '../../data/liturgy/liturgy_summary.dart';
 import '../../data/preferences/preference_enums.dart';
 import '../../data/providers.dart';
 import '../../data/tefilla/tefilla_type.dart';
-import '../components/app_drawer.dart';
+import '../components/app_bottom_nav.dart';
 import '../components/book_glyph.dart';
 import '../components/hebrew_text.dart';
 import '../components/home_zmanim_picker.dart';
@@ -34,28 +34,21 @@ class HomeScreen extends ConsumerWidget {
     final suggested = suggestedTefilla(now, zmanim);
     final badges = day == null ? const <String>[] : liturgicalBadges(day, shacharitRuling, minchaRuling);
     final occasions = day == null ? const <TefillaType>[] : seasonalOccasionTefillot(day);
+    final available = ref.watch(availableTefillotProvider).value ?? const <TefillaType>[];
+    const primaryTypes = {
+      TefillaType.shacharit,
+      TefillaType.mincha,
+      TefillaType.maariv,
+      TefillaType.berachot,
+    };
+    final otherPrayers = [
+      for (final type in available)
+        if (!primaryTypes.contains(type) && !occasions.contains(type)) type,
+    ];
 
     return Scaffold(
-      drawer: const AppDrawer(),
-      appBar: BrandTopAppBar(
-        title: 'Ner Tefilla',
-        actions: [
-          MenuAnchor(
-            alignmentOffset: const Offset(-64, 0),
-            menuChildren: [
-              MenuItemButton(
-                onPressed: () => openPreferences(context),
-                child: const Text('Settings'),
-              ),
-            ],
-            builder: (context, controller, _) => IconButton(
-              tooltip: 'Settings menu',
-              icon: const Icon(Icons.more_vert),
-              onPressed: () => controller.isOpen ? controller.close() : controller.open(),
-            ),
-          ),
-        ],
-      ),
+      appBar: const BrandTopAppBar(title: 'Ner Tefilla', showLogo: true),
+      bottomNavigationBar: const AppBottomNav(currentIndex: 0),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(
@@ -130,6 +123,39 @@ class HomeScreen extends ConsumerWidget {
                             style: FilledButton.styleFrom(
                               shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
                               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                            ),
+                            onPressed: () => openTefilla(context, type),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(type.englishName),
+                                const SizedBox(width: 8),
+                                HebrewText(type.hebrewName),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                  if (otherPrayers.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      'Other prayers',
+                      style: theme.textTheme.labelLarge?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final type in otherPrayers)
+                          FilledButton.tonal(
+                            key: ValueKey('home-${type.key}'),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: scheme.surfaceContainer,
+                              foregroundColor: scheme.onSurface,
+                              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                             ),
                             onPressed: () => openTefilla(context, type),
                             child: Row(

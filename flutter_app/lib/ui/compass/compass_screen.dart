@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/compass/compass_sensor.dart';
 import '../../data/compass/kotel_compass.dart';
 import '../../data/providers.dart';
-import '../components/app_drawer.dart';
+import '../components/app_bottom_nav.dart';
 import '../components/book_glyph.dart';
 import '../navigation.dart';
 
@@ -186,10 +186,10 @@ class _CompassScreenState extends ConsumerState<CompassScreen> {
     }
 
     return Scaffold(
-      drawer: widget.showBackButton ? null : const AppDrawer(),
       appBar: widget.showBackButton
           ? AppBar(title: const Text('Kotel compass'))
           : const BrandTopAppBar(title: 'Kotel compass'),
+      bottomNavigationBar: widget.showBackButton ? null : const AppBottomNav(currentIndex: 2),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(

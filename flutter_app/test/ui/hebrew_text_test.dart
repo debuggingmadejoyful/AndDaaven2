@@ -1,5 +1,4 @@
 import 'package:davening/data/preferences/preference_enums.dart';
-import 'package:davening/ui/components/app_drawer.dart';
 import 'package:davening/ui/components/hebrew_text.dart';
 import 'package:davening/ui/home/home_screen.dart';
 import 'package:davening/ui/zmanim/zmanim_screen.dart';
@@ -34,13 +33,13 @@ void main() {
     expect(renderedHebrew(tester, home).style!.fontFamily, isNull);
   });
 
-  testWidgets('the drawer header and Zmanim Hebrew texts use the chosen font', (tester) async {
+  testWidgets('Home and Zmanim Hebrew texts use the chosen font', (tester) async {
     final preferences = await preferencesWith({'onboarding_done': true, 'hebrew_font': 'TAAMEY_D'});
     await pumpApp(tester, preferences);
-    await openDrawer(tester);
-    expect(renderedHebrew(tester, find.byType(DrawerLogoHeader)).style!.fontFamily, 'TaameyD');
-    await tester.tap(find.descendant(of: find.byType(Drawer), matching: find.text('Zmanim')));
-    await settleApp(tester);
+    final home = find.byType(HomeScreen);
+    expect(renderedHebrew(tester, home).style!.fontFamily, 'TaameyD');
+
+    await tapNavTab(tester, 'nav-zmanim');
     final zmanim = find.byType(ZmanimScreen);
     final hebrew = find.descendant(of: zmanim, matching: find.byType(HebrewText));
     expect(hebrew, findsWidgets);

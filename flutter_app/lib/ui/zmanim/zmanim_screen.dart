@@ -8,7 +8,7 @@ import '../../data/calendar/kosher_support.dart';
 import '../../data/calendar/zmanim_calculator.dart';
 import '../../data/preferences/preference_enums.dart';
 import '../../data/providers.dart';
-import '../components/app_drawer.dart';
+import '../components/app_bottom_nav.dart';
 import '../components/book_glyph.dart';
 import '../components/hebrew_text.dart';
 import '../navigation.dart';
@@ -42,8 +42,8 @@ class _ZmanimScreenState extends ConsumerState<ZmanimScreen> {
     final nextIndex = (_dayOffset == 0 && table != null) ? ZmanimCalculator.nextZmanIndex(table, now) : null;
 
     return Scaffold(
-      drawer: const AppDrawer(),
       appBar: const BrandTopAppBar(title: 'Zmanim'),
+      bottomNavigationBar: const AppBottomNav(currentIndex: 1),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(

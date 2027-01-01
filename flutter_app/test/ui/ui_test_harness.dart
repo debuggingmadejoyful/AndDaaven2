@@ -2,11 +2,11 @@ import 'package:davening/app.dart';
 import 'package:davening/data/calendar/civil_time.dart';
 import 'package:davening/data/calendar/location_repository.dart';
 import 'package:davening/data/changelog/changelog.dart';
+import 'package:davening/data/compass/compass_sensor.dart';
 import 'package:davening/data/preferences/preferences_repository.dart';
 import 'package:davening/data/providers.dart';
 import 'package:davening/data/tefilla/tefilla_repository.dart';
 import 'package:davening/data/tefilla/tefilla_type.dart';
-import 'package:davening/ui/components/app_drawer.dart';
 import 'package:davening/ui/navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +14,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/disk_asset_bundle.dart';
+
+class UnavailableCompassSource implements CompassSensorSource {
+  @override
+  Stream<CompassState> watch({double? latitude, double? longitude}) =>
+      Stream.value(const CompassUnavailable());
+}
 
 class NoDeviceLocation implements DeviceLocationSource {
   int permissionRequests = 0;
@@ -56,17 +62,7 @@ class RouteStackObserver extends NavigatorObserver {
 }
 
 Widget fakeTefillaScreen(TefillaType type) => Scaffold(
-      drawer: const AppDrawer(),
-      appBar: AppBar(
-        leading: Builder(
-          builder: (context) => IconButton(
-            tooltip: 'Open navigation drawer',
-            icon: const Icon(Icons.menu),
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
-        ),
-        title: Text('Fake ${type.englishName}'),
-      ),
+      appBar: AppBar(title: Text('Fake ${type.englishName}')),
     );
 
 Future<PreferencesRepository> preferencesWith(Map<String, Object> values) async {
@@ -94,6 +90,7 @@ Future<void> pumpApp(
           TefillaRepository(bundle: DiskAssetBundle('test/fixtures'), basePath: 'texts'),
         ),
         locationRepositoryProvider.overrideWithValue(LocationRepository(deviceSource: device ?? NoDeviceLocation())),
+        compassSourceProvider.overrideWithValue(UnavailableCompassSource()),
         clockProvider.overrideWithValue(() => now),
         tefillaScreenBuilderProvider.overrideWithValue(fakeTefillaScreen),
       ],
@@ -104,20 +101,14 @@ Future<void> pumpApp(
 }
 
 Future<void> settleApp(WidgetTester tester) async {
-  for (var i = 0; i < 5; i++) {
+  for (var i = 0; i < 12; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-    await tester.pumpAndSettle();
   }
+  await tester.pumpAndSettle();
 }
 
-Future<void> openDrawer(WidgetTester tester) async {
-  final scaffolds = tester.stateList<ScaffoldState>(find.byType(Scaffold));
-  scaffolds.last.openDrawer();
-  await settleApp(tester);
-}
-
-Future<void> tapDrawerItem(WidgetTester tester, Finder item) async {
-  await openDrawer(tester);
-  await tester.tap(find.descendant(of: find.byType(Drawer), matching: item));
+Future<void> tapNavTab(WidgetTester tester, String keyName) async {
+  await tester.tap(find.byKey(ValueKey(keyName)));
   await settleApp(tester);
 }

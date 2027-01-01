@@ -55,7 +55,7 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
 
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Settings')), findsOneWidget);
     expect(find.byKey(const ValueKey('pref-translation-layout')), findsNothing);
@@ -120,7 +120,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     final relaunched = await PreferencesRepository.load();
     await pumpApp(tester, relaunched);
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
     expect(find.text('Sefard'), findsOneWidget);
     expect(find.text('Side by side — Hebrew left'), findsOneWidget);
     expect(find.text('3 custom'), findsOneWidget);
@@ -151,7 +151,7 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
     final row = find.byKey(const ValueKey('pref-hebrew-font'));
     await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
     expect(find.descendant(of: row, matching: find.textContaining('Shofar')), findsOneWidget);
@@ -177,7 +177,7 @@ void main() {
 
   testWidgets('the text sources entry shows the bundled attribution notes', (tester) async {
     await pumpApp(tester, await preferencesWith({'onboarding_done': true}));
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
     final entry = find.byKey(const ValueKey('pref-attribution'));
     await tester.scrollUntilVisible(entry, 200, scrollable: find.byType(Scrollable).first);
     await tester.tap(entry);
@@ -227,7 +227,7 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
 
     final row = find.byKey(const ValueKey('pref-location'));
     await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
@@ -256,7 +256,7 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
 
     expect(find.text('Davening overrides'), findsOneWidget);
     expect(find.text('Keep screen on while davening'), findsOneWidget);
@@ -280,7 +280,7 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true, 'hebrew_font': 'KETER_YG'});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
 
     final sliderRow = find.byKey(const ValueKey('pref-text-size'));
     await tester.scrollUntilVisible(sliderRow, 200, scrollable: find.byType(Scrollable).first);
@@ -291,7 +291,7 @@ void main() {
 
   testWidgets("What's new entry in Settings opens the full changelog screen", (tester) async {
     await pumpApp(tester, await preferencesWith({'onboarding_done': true}));
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
     final entry = find.byKey(const ValueKey('pref-whats-new'));
     await tester.scrollUntilVisible(entry, 200, scrollable: find.byType(Scrollable).first);
     await tester.tap(entry);
@@ -330,7 +330,7 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
 
     final optionalRow = find.byKey(const ValueKey('pref-optional-passages'));
     await tester.scrollUntilVisible(optionalRow, 200, scrollable: find.byType(Scrollable).first);
@@ -356,7 +356,7 @@ void main() {
 
     final preferences = await preferencesWith({'onboarding_done': true});
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
 
     final optionalRow = find.byKey(const ValueKey('pref-optional-passages'));
     await tester.scrollUntilVisible(optionalRow, 200, scrollable: find.byType(Scrollable).first);
@@ -415,7 +415,7 @@ void main() {
       PreferenceKeys.conditionOverrides: 'STATE_OF_ISRAEL=HIDE',
     });
     await pumpApp(tester, preferences);
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-settings');
 
     final optionalRow = find.byKey(const ValueKey('pref-optional-passages'));
     await tester.scrollUntilVisible(optionalRow, 200, scrollable: find.byType(Scrollable).first);

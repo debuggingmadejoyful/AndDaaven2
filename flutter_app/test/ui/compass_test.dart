@@ -13,7 +13,7 @@ import 'package:davening/data/tefilla/tefilla_repository.dart';
 import 'package:davening/data/tefilla/tefilla_type.dart';
 import 'package:davening/ui/compass/amidah_compass_banner.dart';
 import 'package:davening/ui/compass/compass_screen.dart';
-import 'package:davening/ui/components/book_glyph.dart';
+import 'package:davening/ui/components/app_bottom_nav.dart';
 import 'package:davening/ui/navigation.dart';
 import 'package:davening/ui/preferences/preferences_screen.dart';
 import 'package:davening/ui/tefilla/tefilla_screen.dart';
@@ -64,7 +64,7 @@ Future<void> _pumpCompassApp(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('drawer shows Kotel compass directly below Zmanim and opens CompassScreen', (tester) async {
+  testWidgets('bottom nav opens CompassScreen and marks Compass tab selected', (tester) async {
     final observer = RouteStackObserver();
     final prefs = await preferencesWith({'onboarding_done': true, 'manual_city': 'JOHANNESBURG'});
     await _pumpCompassApp(
@@ -74,27 +74,12 @@ void main() {
       observer: observer,
     );
 
-    await openDrawer(tester);
-    final drawer = find.byType(Drawer);
-    final zmanimItem = find.descendant(of: drawer, matching: find.text('Zmanim'));
-    final compassItem = find.byKey(const ValueKey('drawer-compass'));
-    final settingsItem = find.descendant(of: drawer, matching: find.text('Settings'));
-
-    expect(compassItem, findsOneWidget);
-    expect(tester.getRect(zmanimItem).bottom, lessThanOrEqualTo(tester.getRect(compassItem).top));
-    expect(tester.getRect(compassItem).bottom, lessThanOrEqualTo(tester.getRect(settingsItem).top));
-
-    await tester.tap(compassItem);
-    await settleApp(tester);
+    await tapNavTab(tester, 'nav-compass');
 
     expect(find.byType(CompassScreen), findsOneWidget);
     expect(observer.names, [Destinations.home, Destinations.compass]);
-
-    await openDrawer(tester);
-    final selectedMaterial = tester.widget<Material>(
-      find.descendant(of: find.byKey(const ValueKey('drawer-compass')), matching: find.byType(Material)).first,
-    );
-    expect(selectedMaterial.color, isNot(Colors.transparent));
+    expect(find.byType(AppBottomNav), findsOneWidget);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 2);
   });
 
   testWidgets('CompassScreen without location shows location request and Settings button', (tester) async {
@@ -107,7 +92,7 @@ void main() {
       device: device,
     );
 
-    await tapDrawerItem(tester, find.byKey(const ValueKey('drawer-compass')));
+    await tapNavTab(tester, 'nav-compass');
     expect(find.byType(CompassScreen), findsOneWidget);
     expect(find.text('Use device location'), findsOneWidget);
     expect(find.text('Choose city in Settings'), findsOneWidget);
@@ -130,7 +115,7 @@ void main() {
       compassSource: _FakeCompassSource(Stream.value(const CompassUnavailable())),
     );
 
-    await tapDrawerItem(tester, find.byKey(const ValueKey('drawer-compass')));
+    await tapNavTab(tester, 'nav-compass');
     expect(find.text('Johannesburg'), findsOneWidget);
     expect(find.text('Face 7° N'), findsOneWidget);
     expect(find.text('Compass sensor unavailable. Showing fixed bearing from North.'), findsOneWidget);
@@ -148,7 +133,7 @@ void main() {
       compassSource: _FakeCompassSource(controller.stream),
     );
 
-    await tapDrawerItem(tester, find.byKey(const ValueKey('drawer-compass')));
+    await tapNavTab(tester, 'nav-compass');
     expect(find.text('Face 54° NE'), findsOneWidget);
     expect(find.text('Waiting for compass sensor…'), findsOneWidget);
 
@@ -223,7 +208,7 @@ void main() {
     expect(find.byType(CompassScreen), findsOneWidget);
     final screen = tester.widget<CompassScreen>(find.byType(CompassScreen));
     expect(screen.showBackButton, isTrue);
-    expect(find.byType(DrawerMenuButton), findsNothing);
+    expect(find.byType(AppBottomNav), findsNothing);
     expect(find.byType(BackButton), findsOneWidget);
     expect(observer.names.last, Destinations.compass);
 

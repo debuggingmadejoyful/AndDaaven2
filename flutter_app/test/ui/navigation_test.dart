@@ -6,6 +6,7 @@ import 'package:davening/data/preferences/preference_enums.dart';
 import 'package:davening/data/preferences/preferences_repository.dart';
 import 'package:davening/data/providers.dart';
 import 'package:davening/data/tefilla/tefilla_repository.dart';
+import 'package:davening/ui/compass/compass_screen.dart';
 import 'package:davening/ui/components/hebrew_text.dart';
 import 'package:davening/ui/home/home_screen.dart';
 import 'package:davening/ui/navigation.dart';
@@ -45,6 +46,7 @@ Future<void> _pumpConfiguredApp(
   TelemetryService? telemetry,
   DeviceLocationSource? device,
   RouteStackObserver? observer,
+  TefillaScreenBuilder? tefillaBuilder,
 }) async {
   TimeZones.ensureInitialized();
   final now = clock ?? DateTime.utc(2026, 11, 11, 10);
@@ -56,8 +58,9 @@ Future<void> _pumpConfiguredApp(
           TefillaRepository(bundle: DiskAssetBundle('test/fixtures'), basePath: 'texts'),
         ),
         locationRepositoryProvider.overrideWithValue(LocationRepository(deviceSource: device ?? NoDeviceLocation())),
+        compassSourceProvider.overrideWithValue(UnavailableCompassSource()),
         clockProvider.overrideWithValue(() => now),
-        tefillaScreenBuilderProvider.overrideWithValue(fakeTefillaScreen),
+        tefillaScreenBuilderProvider.overrideWithValue(tefillaBuilder ?? fakeTefillaScreen),
         if (telemetry != null) telemetryServiceProvider.overrideWithValue(telemetry),
       ],
       child: DaveningApp(navigatorObservers: [?observer]),
@@ -69,77 +72,93 @@ Future<void> _pumpConfiguredApp(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('drawer destinations replace whatever is above Home', (tester) async {
+  testWidgets('bottom nav switches destinations above Home and tapping the selected tab is a no-op',
+      (tester) async {
     final observer = RouteStackObserver();
     await pumpApp(tester, await preferencesWith({'onboarding_done': true}), observer: observer);
     expect(observer.names, [Destinations.home]);
+    expect(find.byType(Drawer), findsNothing);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 0);
 
-    await tapDrawerItem(tester, find.text('Shacharit'));
-    expect(find.text('Fake Shacharit'), findsOneWidget);
-    expect(observer.names, [Destinations.home, Destinations.tefilla]);
+    await tapNavTab(tester, 'nav-home');
+    expect(observer.names, [Destinations.home]);
+    expect(find.byType(HomeScreen), findsOneWidget);
 
-    await tapDrawerItem(tester, find.text('Mincha'));
-    expect(find.text('Fake Mincha'), findsOneWidget);
-    expect(find.text('Fake Shacharit'), findsNothing);
-    expect(observer.names, [Destinations.home, Destinations.tefilla]);
-
-    await tapDrawerItem(tester, find.text('Kiddush Levana'));
-    expect(find.text('Fake Kiddush Levana'), findsOneWidget);
-    expect(observer.names, [Destinations.home, Destinations.tefilla]);
-
-    await tapDrawerItem(tester, find.text('Zmanim'));
+    await tapNavTab(tester, 'nav-zmanim');
     expect(find.byType(ZmanimScreen), findsOneWidget);
     expect(observer.names, [Destinations.home, Destinations.zmanim]);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 1);
 
-    await tapDrawerItem(tester, find.text('Settings'));
+    await tapNavTab(tester, 'nav-zmanim');
+    expect(observer.names, [Destinations.home, Destinations.zmanim]);
+
+    await tapNavTab(tester, 'nav-compass');
+    expect(find.byType(CompassScreen), findsOneWidget);
+    expect(observer.names, [Destinations.home, Destinations.compass]);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 2);
+
+    await tapNavTab(tester, 'nav-settings');
     expect(find.byType(PreferencesScreen), findsOneWidget);
     expect(observer.names, [Destinations.home, Destinations.preferences]);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 3);
 
-    await tapDrawerItem(tester, find.text('Shacharit'));
-    expect(observer.names, [Destinations.home, Destinations.tefilla]);
-
-    await tapDrawerItem(tester, find.text('Home'));
+    await tapNavTab(tester, 'nav-home');
     expect(observer.names, [Destinations.home]);
     expect(find.byKey(const ValueKey('home-SHACHARIT')), findsOneWidget);
     expect(find.text('Shacharit'), findsOneWidget);
-  });
-
-  testWidgets('choosing the open destination again only closes the drawer', (tester) async {
-    final observer = RouteStackObserver();
-    await pumpApp(tester, await preferencesWith({'onboarding_done': true}), observer: observer);
-
-    await tapDrawerItem(tester, find.text('Mincha'));
-    await tapDrawerItem(tester, find.text('Mincha'));
-    expect(observer.names, [Destinations.home, Destinations.tefilla]);
-    expect(find.byType(Drawer), findsNothing);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 0);
   });
 
   testWidgets('home buttons open tefillot and back returns to Home', (tester) async {
     final observer = RouteStackObserver();
     await pumpApp(tester, await preferencesWith({'onboarding_done': true}), observer: observer);
 
-    await tester.tap(find.byKey(const ValueKey('home-MAARIV')));
-    await settleApp(tester);
-    expect(find.text('Fake Maariv'), findsOneWidget);
-    expect(observer.names, [Destinations.home, Destinations.tefilla]);
+    for (final (key, title) in [
+      ('home-SHACHARIT', 'Fake Shacharit'),
+      ('home-MINCHA', 'Fake Mincha'),
+      ('home-MAARIV', 'Fake Maariv'),
+      ('home-KIDDUSH_LEVANA', 'Fake Kiddush Levana'),
+    ]) {
+      await tester.ensureVisible(find.byKey(ValueKey(key)));
+      await tester.tap(find.byKey(ValueKey(key)));
+      await settleApp(tester);
+      expect(find.text(title), findsOneWidget);
+      expect(observer.names, [Destinations.home, Destinations.tefilla]);
 
-    await tester.binding.handlePopRoute();
-    await settleApp(tester);
-    expect(observer.names, [Destinations.home]);
+      await tester.binding.handlePopRoute();
+      await settleApp(tester);
+      expect(observer.names, [Destinations.home]);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    }
   });
 
-  testWidgets('the drawer marks the current destination as selected', (tester) async {
-    await pumpApp(tester, await preferencesWith({'onboarding_done': true}));
-    await tapDrawerItem(tester, find.text('Zmanim'));
-    await openDrawer(tester);
-    final zmanim = tester.widget<Material>(
-      find.ancestor(of: find.text('Zmanim').last, matching: find.byType(Material)).first,
+  testWidgets("home shows Other prayers without duplicating Today's occasions and uses chosen Hebrew font",
+      (tester) async {
+    await _pumpConfiguredApp(
+      tester,
+      await preferencesWith({'onboarding_done': true, 'hebrew_font': 'TAAMEY_D'}),
+      clock: DateTime.utc(2026, 11, 11, 10),
     );
-    final home = tester.widget<Material>(
-      find.ancestor(of: find.text('Home'), matching: find.byType(Material)).first,
+
+    expect(find.text("Today's occasions"), findsNothing);
+    expect(find.text('Other prayers'), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-KIDDUSH_LEVANA')), findsOneWidget);
+
+    final shacharitButton = find.byKey(const ValueKey('home-SHACHARIT'));
+    final hebrewWidget = find.descendant(of: shacharitButton, matching: find.byType(HebrewText));
+    expect(hebrewWidget, findsOneWidget);
+    final textWidget = tester.widget<Text>(find.descendant(of: hebrewWidget, matching: find.byType(Text)));
+    expect(textWidget.style?.fontFamily, 'TaameyD');
+
+    await _pumpConfiguredApp(
+      tester,
+      await preferencesWith({'onboarding_done': true}),
+      clock: DateTime.utc(2026, 11, 16, 10),
     );
-    expect(zmanim.color, isNot(Colors.transparent));
-    expect(home.color, Colors.transparent);
+
+    expect(find.text("Today's occasions"), findsOneWidget);
+    expect(find.text('Other prayers'), findsNothing);
+    expect(find.byKey(const ValueKey('home-KIDDUSH_LEVANA')), findsOneWidget);
   });
 
   testWidgets('navigation logs screen views through telemetry', (tester) async {
@@ -152,22 +171,14 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('home-SHACHARIT')));
     await settleApp(tester);
-    await tapDrawerItem(tester, find.text('Zmanim'));
-    await tapDrawerItem(tester, find.text('Settings'));
-    await tapDrawerItem(tester, find.text('Home'));
+    await tester.binding.handlePopRoute();
+    await settleApp(tester);
+    await tapNavTab(tester, 'nav-zmanim');
+    await tapNavTab(tester, 'nav-compass');
+    await tapNavTab(tester, 'nav-settings');
+    await tapNavTab(tester, 'nav-home');
 
-    expect(telemetry.screenViews, ['tefilla_shacharit', 'zmanim', 'preferences', 'home']);
-  });
-
-  testWidgets('drawer tefilla Hebrew labels use the chosen Hebrew font', (tester) async {
-    await pumpApp(tester, await preferencesWith({'onboarding_done': true, 'hebrew_font': 'TAAMEY_D'}));
-    await openDrawer(tester);
-
-    final shacharitDrawerItem = find.byKey(const ValueKey('drawer-SHACHARIT'));
-    final hebrewWidget = find.descendant(of: shacharitDrawerItem, matching: find.byType(HebrewText));
-    expect(hebrewWidget, findsOneWidget);
-    final textWidget = tester.widget<Text>(find.descendant(of: hebrewWidget, matching: find.byType(Text)));
-    expect(textWidget.style?.fontFamily, 'TaameyD');
+    expect(telemetry.screenViews, ['tefilla_shacharit', 'zmanim', 'compass', 'preferences', 'home']);
   });
 
   testWidgets('home highlights current prayer without Suggested pill, shows quick zmanim, and supports customization',
@@ -248,7 +259,7 @@ void main() {
       clock: DateTime.utc(2026, 11, 11, 8, 0),
     );
 
-    await tapDrawerItem(tester, find.text('Zmanim'));
+    await tapNavTab(tester, 'nav-zmanim');
     expect(find.text('Wednesday, 11 November 2026'), findsOneWidget);
     expect(find.text('Today'), findsNothing);
 
@@ -281,7 +292,7 @@ void main() {
     });
     await _pumpConfiguredApp(tester, prefs, clock: DateTime.utc(2026, 11, 11, 8, 0));
 
-    await tapDrawerItem(tester, find.text('Zmanim'));
+    await tapNavTab(tester, 'nav-zmanim');
     expect(find.textContaining('AM'), findsWidgets);
     expect(find.textContaining('PM'), findsWidgets);
 
@@ -299,7 +310,7 @@ void main() {
       device: _PermittedNoPositionDeviceLocation(),
     );
 
-    await tapDrawerItem(tester, find.text('Zmanim'));
+    await tapNavTab(tester, 'nav-zmanim');
     expect(find.text('Retry location'), findsOneWidget);
     expect(find.text('Use my location'), findsNothing);
 
@@ -315,11 +326,11 @@ void main() {
       'last_seen_changelog_version': 999,
       'manual_city': 'JERUSALEM',
     });
-    await _pumpConfiguredApp(tester, prefs, clock: start);
+    await _pumpConfiguredApp(tester, prefs, clock: start, tefillaBuilder: buildTefillaScreen);
 
     await tester.tap(find.byKey(const ValueKey('home-MINCHA')));
     await settleApp(tester);
-    expect(find.text('Fake Mincha'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Mincha')), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
@@ -328,10 +339,12 @@ void main() {
       tester,
       await PreferencesRepository.load(),
       clock: start.add(const Duration(minutes: 20)),
+      tefillaBuilder: buildTefillaScreen,
     );
-    expect(find.text('Fake Mincha'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Mincha')), findsOneWidget);
 
-    await tapDrawerItem(tester, find.text('Home'));
+    await tester.binding.handlePopRoute();
+    await settleApp(tester);
     expect(find.byType(HomeScreen), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
@@ -341,13 +354,14 @@ void main() {
       tester,
       await PreferencesRepository.load(),
       clock: start.add(const Duration(minutes: 25)),
+      tefillaBuilder: buildTefillaScreen,
     );
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.text('Fake Mincha'), findsNothing);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Mincha')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('home-SHACHARIT')));
     await settleApp(tester);
-    expect(find.text('Fake Shacharit'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Shacharit')), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
@@ -356,8 +370,9 @@ void main() {
       tester,
       await PreferencesRepository.load(),
       clock: start.add(const Duration(hours: 3)),
+      tefillaBuilder: buildTefillaScreen,
     );
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.text('Fake Shacharit'), findsNothing);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Shacharit')), findsNothing);
   });
 }

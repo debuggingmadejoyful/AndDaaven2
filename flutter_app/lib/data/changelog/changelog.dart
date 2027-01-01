@@ -14,6 +14,15 @@ class ChangelogRelease {
 
 const List<ChangelogRelease> changelogReleases = [
   ChangelogRelease(
+    buildNumber: 13,
+    version: '1.0.7',
+    changes: [
+      'Replaced the side navigation drawer with a bottom navigation bar (Siddur, Zmanim, Compass, Settings) and added Other prayers directly on Home',
+      'Updated the prayer reader top bar with a standard Back button and clearer [Sections] [More] icon order',
+      'Added a live current-section subtitle in the reader top bar, bolder section landmarks, and a fade-in fast-scroll thumb with a floating section label while scrolling',
+    ],
+  ),
+  ChangelogRelease(
     buildNumber: 12,
     version: '1.0.6',
     changes: [

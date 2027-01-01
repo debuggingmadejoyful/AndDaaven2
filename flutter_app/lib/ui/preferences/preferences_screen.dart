@@ -10,7 +10,7 @@ import '../../data/preferences/app_preferences.dart';
 import '../../data/preferences/preference_enums.dart';
 import '../../data/providers.dart';
 import '../../data/tefilla/nusach.dart';
-import '../components/app_drawer.dart';
+import '../components/app_bottom_nav.dart';
 import '../components/book_glyph.dart';
 import '../components/home_zmanim_picker.dart';
 import '../components/whats_new_dialog.dart';
@@ -49,8 +49,8 @@ class PreferencesScreen extends ConsumerWidget {
     final optionalSummary = hiddenPassagesCount == 0 ? 'All shown' : '$hiddenPassagesCount hidden';
 
     return Scaffold(
-      drawer: const AppDrawer(),
       appBar: const BrandTopAppBar(title: 'Settings'),
+      bottomNavigationBar: const AppBottomNav(currentIndex: 3),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(

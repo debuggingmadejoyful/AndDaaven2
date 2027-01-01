@@ -11,7 +11,6 @@ import 'package:davening/data/tefilla/nusach.dart';
 import 'package:davening/data/tefilla/tefilla.dart';
 import 'package:davening/data/tefilla/tefilla_condition.dart';
 import 'package:davening/data/tefilla/tefilla_type.dart';
-import 'package:davening/ui/components/book_glyph.dart';
 import 'package:davening/ui/tefilla/section_drawer.dart';
 import 'package:davening/ui/tefilla/tefilla_paragraph_view.dart';
 import 'package:davening/ui/tefilla/tefilla_screen.dart';
@@ -107,7 +106,7 @@ void main() {
   testWidgets('renders title, sections, paragraphs and the source footer', (tester) async {
     await pumpScreen(tester, preferences: {PreferenceKeys.showTranslation: true});
     expect(find.text('Shacharit'), findsOneWidget);
-    expect(find.text('מודה אני'), findsOneWidget);
+    expect(find.descendant(of: find.byType(TefillaSectionHeader), matching: find.text('מודה אני')), findsOneWidget);
     expect(find.text('מודה אני לפניך'), findsOneWidget);
     expect(find.text('I give thanks'), findsOneWidget);
     await tester.scrollUntilVisible(
@@ -373,7 +372,7 @@ void main() {
       preferences: {PreferenceKeys.showTranslation: true, 'hebrew_font': 'TAAMEY_DAVID_CLM'},
     );
     expectHebrewFamily(tester, 'TaameyDavidCLM');
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     final drawerTitle = tester.widget<Text>(
       find.descendant(of: find.byType(SectionDrawer), matching: find.text('גבורות')),
@@ -397,7 +396,7 @@ void main() {
   testWidgets('sections not said today are absent from the list and the section drawer', (tester) async {
     await pumpScreen(tester, liturgy: ruling(notSaid: {TefillaCondition.tachanun}));
     expect(find.text('ויאמר דוד'), findsNothing);
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     final drawer = find.byType(SectionDrawer);
     expect(drawer, findsOneWidget);
@@ -424,7 +423,7 @@ void main() {
       preferences: {PreferenceKeys.showTranslation: true},
     );
     expect(find.text('פרק 35'), findsNothing);
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 35')),
@@ -434,10 +433,13 @@ void main() {
     await tester.tap(find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 35')));
     await tester.pumpAndSettle();
     expect(find.byType(SectionDrawer), findsNothing);
-    final header = find.text('פרק 35');
+    final header = find.descendant(of: find.byType(TefillaSectionHeader), matching: find.text('פרק 35'));
     expect(header, findsOneWidget);
     final appBarBottom = tester.getRect(find.byType(AppBar)).bottom;
-    expect(tester.getRect(header).top, closeTo(appBarBottom + 16, 2));
+    expect(
+      tester.getRect(find.ancestor(of: header, matching: find.byType(TefillaSectionHeader))).top,
+      closeTo(appBarBottom, 2),
+    );
   });
 
   testWidgets('pinch zooms live and persists the size once at the end', (tester) async {
@@ -559,13 +561,23 @@ void main() {
     expect(attempts, greaterThanOrEqualTo(2));
   });
 
-  testWidgets('uses a single Scaffold and constrains reading width on wide screens', (tester) async {
+  testWidgets('uses a single Scaffold without left drawer or bottom nav, places sections button left of overflow, and constrains reading width', (tester) async {
     tester.view.physicalSize = const Size(1200, 900);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
     await pumpScreen(tester);
     expect(find.byType(Scaffold), findsOneWidget);
+    final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+    expect(scaffold.drawer, isNull);
+    expect(scaffold.bottomNavigationBar, isNull);
+    expect(find.byType(NavigationBar), findsNothing);
+
+    final sectionsButton = find.byKey(const ValueKey('tefilla-sections-button'));
+    final overflowButton = find.byIcon(Icons.more_vert);
+    expect(sectionsButton, findsOneWidget);
+    expect(overflowButton, findsOneWidget);
+    expect(tester.getRect(sectionsButton).right, lessThanOrEqualTo(tester.getRect(overflowButton).left));
 
     final paragraphRect = tester.getRect(find.byType(TefillaParagraphView).first);
     expect(paragraphRect.width, lessThanOrEqualTo(720));
@@ -600,7 +612,7 @@ void main() {
       tefilla: withTitles,
       preferences: {PreferenceKeys.showTranslation: true},
     );
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
 
     final drawer = find.byType(SectionDrawer);
@@ -619,7 +631,7 @@ void main() {
 
     await tester.tap(find.descendant(of: drawer, matching: find.text('Ashrei')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     final updatedSecond = tester.widget<Material>(
       find.ancestor(of: find.text('Ashrei'), matching: find.byType(Material)).first,
@@ -630,7 +642,7 @@ void main() {
     await tester.pumpAndSettle();
     await harness.container.read(preferencesProvider.notifier).setShowTranslation(false);
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byType(SectionDrawer), matching: find.text('Modeh Ani')), findsNothing);
   });
@@ -666,7 +678,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     final section20 = find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 20'));
     await tester.scrollUntilVisible(
@@ -729,7 +741,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     final section20 = find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 20'));
     await tester.scrollUntilVisible(
@@ -761,7 +773,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('פרק 20'), findsOneWidget);
+    expect(find.descendant(of: find.byType(TefillaSectionHeader), matching: find.text('פרק 20')), findsOneWidget);
   });
 
   testWidgets('hiding translation keeps anchored section visible near top of viewport', (tester) async {
@@ -787,7 +799,7 @@ void main() {
       tefilla: long,
       preferences: {PreferenceKeys.showTranslation: true},
     );
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     final targetDrawerItem = find.descendant(of: find.byType(SectionDrawer), matching: find.text('פרק 10'));
     await tester.scrollUntilVisible(
@@ -810,9 +822,10 @@ void main() {
 
     expect(find.text('Translation line 10 0'), findsNothing);
     final viewportTop = tester.getRect(find.byType(AppBar)).bottom;
-    expect(find.textContaining('פסוק 10'), findsWidgets);
-    final visibleFirst = tester.getRect(find.textContaining('פסוק 10').first);
-    expect(visibleFirst.bottom, greaterThan(viewportTop));
+    final matches = find.textContaining('פסוק 10');
+    expect(matches, findsWidgets);
+    final rects = [for (final element in matches.evaluate()) tester.getRect(find.byWidget(element.widget))];
+    expect(rects.any((rect) => rect.bottom > viewportTop && rect.top < viewportTop + 120), isTrue);
   });
 
   testWidgets('pinch ignores a third finger and stays locked until both pinch fingers lift', (tester) async {
@@ -923,7 +936,6 @@ void main() {
       matching: find.byType(TefillaParagraphView),
     );
     expect(find.descendant(of: revealedParagraph, matching: find.byType(Positioned)), findsNothing);
-    expect(find.byType(BookGlyph), findsOneWidget);
   });
 
   testWidgets('concise instructions expand and collapse inline in English-only mode', (tester) async {
@@ -1210,16 +1222,16 @@ void main() {
       preferences: {PreferenceKeys.showTranslation: true},
     );
 
-    expect(find.text('מודה אני'), findsOneWidget);
+    expect(find.descendant(of: find.byType(TefillaSectionHeader), matching: find.text('מודה אני')), findsOneWidget);
     expect(find.text('טקסט מודה אני'), findsOneWidget);
     expect(find.text('אשרי'), findsOneWidget);
     expect(find.text('טקסט אשרי'), findsOneWidget);
     expect(find.text('הללויה'), findsOneWidget);
     expect(find.text('טקסט הללויה'), findsOneWidget);
-    expect(find.text('שמע'), findsOneWidget);
+    expect(find.descendant(of: find.byType(TefillaSectionHeader), matching: find.text('שמע')), findsOneWidget);
     expect(find.text('טקסט שמע'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
 
     final drawer = find.byType(SectionDrawer);
@@ -1239,7 +1251,7 @@ void main() {
       preferences: {PreferenceKeys.showHiddenSectionStubs: false},
     );
 
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
 
     final editButton = find.byKey(const ValueKey('section-drawer-edit'));
@@ -1275,9 +1287,9 @@ void main() {
     expect(find.text('הללויה'), findsNothing);
     expect(find.text('טקסט הללויה'), findsNothing);
     expect(find.byKey(const ValueKey('hidden-stub-group_songs')), findsNothing);
-    expect(find.text('שמע'), findsOneWidget);
+    expect(find.descendant(of: find.byType(TefillaSectionHeader), matching: find.text('שמע')), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     await tester.tap(editButton);
     await tester.pumpAndSettle();
@@ -1315,7 +1327,7 @@ void main() {
     expect(find.text('טקסט אשרי'), findsNothing);
     expect(find.text('הללויה'), findsNothing);
     expect(find.text('טקסט הללויה'), findsNothing);
-    expect(find.text('שמע'), findsOneWidget);
+    expect(find.descendant(of: find.byType(TefillaSectionHeader), matching: find.text('שמע')), findsOneWidget);
 
     await tester.tap(stub);
     await tester.pumpAndSettle();
@@ -1346,7 +1358,7 @@ void main() {
       preferences: {PreferenceKeys.showTranslation: true},
     );
 
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
 
     final drawer = find.byType(SectionDrawer);
@@ -1375,7 +1387,7 @@ void main() {
       preferences: {PreferenceKeys.showHiddenSectionStubs: false},
     );
 
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('section-drawer-edit')));
     await tester.pumpAndSettle();
@@ -1401,7 +1413,7 @@ void main() {
     expect(find.text('טקסט אשרי'), findsOneWidget);
     expect(find.text('טקסט הללויה'), findsNothing);
 
-    await tester.tap(find.byIcon(Icons.format_list_bulleted));
+    await tester.tap(find.byIcon(Icons.toc));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('section-drawer-edit')));
     await tester.pumpAndSettle();
@@ -1416,5 +1428,68 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(harness.container.read(preferencesProvider).hiddenSections, equals({'group_songs::הללויה'}));
+  });
+
+  testWidgets('AppBar shows live current section subtitle and updates on section jump', (tester) async {
+    await pumpScreen(tester, tefilla: groupedFixture);
+
+    final subtitle = find.byKey(const ValueKey('tefilla-current-section'));
+    expect(subtitle, findsOneWidget);
+    expect(tester.widget<Text>(subtitle).data, 'פסוקי דזמרה');
+
+    await tester.tap(find.byIcon(Icons.toc));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('section-expand-group_songs')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('section-sub-group_songs::הללויה')));
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<Text>(subtitle).data, 'פסוקי דזמרה · הללויה');
+
+    await tester.tap(find.byIcon(Icons.toc));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: find.byType(SectionDrawer), matching: find.text('שמע')));
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<Text>(subtitle).data, 'שמע');
+  });
+
+  testWidgets('fast-scroll thumb scrubs through long tefilla and shows floating section bubble', (tester) async {
+    final longTefilla = Tefilla(
+      type: TefillaType.shacharit,
+      nusach: Nusach.ashkenaz,
+      sections: [
+        for (var i = 0; i < 12; i++)
+          TefillaSection(
+            title: 'קטע $i',
+            group: 'group_$i',
+            groupTitle: 'חלק $i',
+            paragraphs: [
+              for (var p = 0; p < 5; p++)
+                TefillaParagraph(he: 'טקסט ארוך לפסקה $p בתוך קטע $i של התפילה היומית'),
+            ],
+          ),
+      ],
+    );
+
+    await pumpScreen(tester, tefilla: longTefilla);
+
+    final track = find.byKey(const ValueKey('fast-scroll-track'));
+    expect(track, findsOneWidget);
+
+    final trackRect = tester.getRect(track);
+    final gesture = await tester.startGesture(Offset(trackRect.center.dx, trackRect.top + 30));
+    await tester.pump();
+    await gesture.moveTo(Offset(trackRect.center.dx, trackRect.bottom - 30));
+    await tester.pump(const Duration(milliseconds: 200));
+
+    final bubble = find.byKey(const ValueKey('fast-scroll-bubble'));
+    expect(bubble, findsOneWidget);
+    final subtitleText = tester.widget<Text>(find.byKey(const ValueKey('tefilla-current-section'))).data!;
+    expect(subtitleText, isNot('חלק 0 · קטע 0'));
+
+    await gesture.up();
+    await tester.pump(const Duration(milliseconds: 1400));
+    await tester.pumpAndSettle();
   });
 }
