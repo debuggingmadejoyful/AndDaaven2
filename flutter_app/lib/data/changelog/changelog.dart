@@ -21,6 +21,7 @@ const List<ChangelogRelease> changelogReleases = [
       'Updated the prayer reader top bar with a standard Back button and clearer [Sections] [More] icon order',
       'Added a live current-section subtitle in the reader top bar, bolder section landmarks, and a fade-in fast-scroll thumb with a floating section label while scrolling',
     ],
+    note: 'Thanks to Meir R. for the feedback.',
   ),
   ChangelogRelease(
     buildNumber: 12,
